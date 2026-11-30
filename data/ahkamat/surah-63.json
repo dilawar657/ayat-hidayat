@@ -1,8 +1,91 @@
 {
-    "surahNumber":  63,
-    "surahNameArabic":  "المنافقون",
-    "surahNameEnglish":  "Al-Munafiqun",
-    "ahkamat":  [
-
-                ]
+  "surahNumber": 63,
+  "surahNameArabic": "المنافقون",
+  "surahNameEnglish": "Al-Munafiqun",
+  "editorialNote": {
+    "ur": "اردو اور انگریزی مفاہیم مختصر اداریاتی خلاصے ہیں، کسی شائع شدہ ترجمے کے لفظ بہ لفظ اقتباس نہیں۔ قرآنی عربی اور حوالوں کی تصدیق درج کردہ مصادر سے کی گئی ہے۔",
+    "en": "Urdu and English meanings are concise editorial renderings, not verbatim quotations from published translations. Quranic Arabic and references were checked against the listed sources."
+  },
+  "ahkamat": [
+    {
+      "id": "munafiqun-oaths-as-shield-obstruct-path-002",
+      "topicUrdu": "قسموں کو ڈھال بنا کر اللہ کی راہ سے روکنا",
+      "topicEnglish": "Using Oaths as a Shield and Hindering Others from Allah's Path",
+      "references": ["63:2"],
+      "ayahs": [
+        {
+          "reference": "63:2",
+          "arabic": "ٱتَّخَذُوٓا۟ أَيْمَـٰنَهُمْ جُنَّةً فَصَدُّوا۟ عَن سَبِيلِ ٱللَّهِ ۚ إِنَّهُمْ سَآءَ مَا كَانُوا۟ يَعْمَلُونَ",
+          "urduMeaning": "انہوں نے اپنی قسموں کو ڈھال بنا رکھا ہے، پھر لوگوں کو اللہ کی راہ سے روکتے ہیں؛ جو کچھ وہ کرتے ہیں بہت برا ہے۔",
+          "englishMeaning": "They use their oaths as a shield and hinder others from Allah's path; evil indeed is what they do."
+        }
+      ],
+      "editorialNoteUrdu": "یہ بیان سورۃ کے سیاق میں منافقین کے طرزِ عمل سے متعلق ہے۔",
+      "sources": [
+        "https://quran.com/63/2",
+        "https://quran.com/al-munafiqun/translations/ur",
+        "https://quran.com/al-munafiqun/translations/en?translations=20"
+      ]
+    },
+    {
+      "id": "munafiqun-arrogant-turning-away-from-forgiveness-005",
+      "topicUrdu": "استغفار کی دعوت پر تکبر سے منہ موڑنا",
+      "topicEnglish": "Arrogantly Turning Away from a Call to Seek Forgiveness",
+      "references": ["63:5"],
+      "ayahs": [
+        {
+          "reference": "63:5",
+          "arabic": "وَإِذَا قِيلَ لَهُمْ تَعَالَوْا۟ يَسْتَغْفِرْ لَكُمْ رَسُولُ ٱللَّهِ لَوَّوْا۟ رُءُوسَهُمْ وَرَأَيْتَهُمْ يَصُدُّونَ وَهُم مُّسْتَكْبِرُونَ",
+          "urduMeaning": "جب ان سے کہا جاتا ہے کہ آؤ، اللہ کے رسول تمہارے لیے مغفرت طلب کریں گے، تو وہ سر پھیر لیتے ہیں؛ آپ انہیں تکبر کرتے ہوئے منہ موڑتے دیکھتے ہیں۔",
+          "englishMeaning": "When they are told to come so that Allah's Messenger may seek forgiveness for them, they turn their heads away; you see them refusing in arrogance."
+        }
+      ],
+      "editorialNoteUrdu": "یہ آیت منافقین کے سیاق میں استغفار کی دعوت سے تکبر کے ساتھ انکار کو بیان کرتی ہے۔",
+      "sources": [
+        "https://quran.com/63/5",
+        "https://quran.com/al-munafiqun/translations/ur",
+        "https://quran.com/al-munafiqun/translations/en?translations=20"
+      ]
+    },
+    {
+      "id": "munafiqun-context-disobedient-not-guided-006",
+      "topicUrdu": "منافقین کے سیاق میں اللہ کی طرف سے فاسقوں کو ہدایت نہ ملنا",
+      "topicEnglish": "Allah Does Not Guide the Defiantly Disobedient in This Context",
+      "references": ["63:6"],
+      "ayahs": [
+        {
+          "reference": "63:6",
+          "arabic": "سَوَآءٌ عَلَيْهِمْ أَسْتَغْفَرْتَ لَهُمْ أَمْ لَمْ تَسْتَغْفِرْ لَهُمْ لَن يَغْفِرَ ٱللَّهُ لَهُمْ ۚ إِنَّ ٱللَّهَ لَا يَهْدِى ٱلْقَوْمَ ٱلْفَـٰسِقِينَ",
+          "urduMeaning": "ان کے لیے برابر ہے کہ آپ ان کے لیے مغفرت طلب کریں یا نہ کریں؛ اللہ انہیں ہرگز نہیں بخشے گا۔ بے شک اللہ نافرمانی پر اڑے ہوئے لوگوں کو ہدایت نہیں دیتا۔",
+          "englishMeaning": "It makes no difference whether you seek forgiveness for them or not; Allah will never forgive them. Allah does not guide the defiantly disobedient people."
+        }
+      ],
+      "editorialNoteUrdu": "یہ آیت پچھلی آیت میں مذکور منافقین اور ان کے تکبر سے انکار کے سیاق میں ہے؛ اسے ہر نافرمان شخص کے بارے میں غیر مشروط عمومی بیان نہ سمجھا جائے۔",
+      "sources": [
+        "https://quran.com/63/5",
+        "https://quran.com/63/6",
+        "https://quran.com/al-munafiqun/translations/ur",
+        "https://quran.com/al-munafiqun/translations/en?translations=20"
+      ]
+    },
+    {
+      "id": "munafiqun-wealth-children-not-distract-remembrance-009",
+      "topicUrdu": "مال اور اولاد اللہ کی یاد سے غافل نہ کریں",
+      "topicEnglish": "Do Not Let Wealth and Children Distract You from Remembering Allah",
+      "references": ["63:9"],
+      "ayahs": [
+        {
+          "reference": "63:9",
+          "arabic": "يَـٰٓأَيُّهَا ٱلَّذِينَ ءَامَنُوا۟ لَا تُلْهِكُمْ أَمْوَٰلُكُمْ وَلَآ أَوْلَـٰدُكُمْ عَن ذِكْرِ ٱللَّهِ ۚ وَمَن يَفْعَلْ ذَٰلِكَ فَأُو۟لَـٰٓئِكَ هُمُ ٱلْخَـٰسِرُونَ",
+          "urduMeaning": "اے ایمان والو! تمہارے مال اور تمہاری اولاد تمہیں اللہ کی یاد سے غافل نہ کریں؛ جو ایسا کریں گے وہی خسارہ اٹھانے والے ہیں۔",
+          "englishMeaning": "Believers, do not let your wealth or children distract you from remembering Allah; those who do so are the losers."
+        }
+      ],
+      "sources": [
+        "https://quran.com/63/9",
+        "https://quran.com/al-munafiqun/translations/ur",
+        "https://quran.com/al-munafiqun/translations/en?translations=20"
+      ]
+    }
+  ]
 }

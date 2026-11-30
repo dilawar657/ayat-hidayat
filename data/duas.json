@@ -260,7 +260,7 @@
           "url": "https://sunnah.com/abudawud:5090"
         }
       ],
-      "authenticity": "Hasan in chain (Al-Albani, Sunan Abi Dawud 5090). A Da'if grade is also attributed to Zubair Ali Zai by Hadith.net's grader listing; its primary grading citation is not shown there, so that attribution remains unverified.",
+      "authenticity": "Hasan in chain (Al-Albani, Sunan Abi Dawud 5090). Hadits.net currently displays both Hasan Isnaad and Daif entries under an al-Albani heading, but does not show a primary citation for the Daif entry or display a Zubair Ali Zai attribution. The Daif entry's exact source attribution therefore remains unverified.",
       "classification": [
         "Prophet ﷺ taught"
       ]
@@ -1053,12 +1053,12 @@
         }
       ],
       "narrator": "Anas ibn Malik",
-      "authenticity": "Sahih (Al-Albani, Sunan Abi Dawud 1554); Da'if (Zubair Ali Zai, as reported by Tohed, citing Anwar al-Sahifa, p. 61; Tohed notes Qatadah's 'an'anah). These are differing scholar-specific grades, not a consensus label.",
+      "authenticity": "Sahih (Al-Albani, Sunan Abi Dawud 1554); Tohed reports Da'if (Zubair Ali Zai), citing Anwar al-Sahifa, p. 61 and Qatadah's 'an'anah. The primary citation was not independently checked; these are reported scholar-specific assessments, not a consensus grade.",
       "classification": [
         "Prophet ﷺ recited",
         "Prophet ﷺ taught"
       ],
-      "gradingNote": "The supplied research notes disagreement; do not present this narration as unanimously Sahih."
+      "gradingNote": "Tohed reports the Da'if attribution to Zubair Ali Zai, citing Anwar al-Sahifa, p. 61 and Qatadah's 'an'anah; the cited primary source was not independently checked. Treat this as a secondary-source report, not an independently verified grade."
     }
   ]
 }

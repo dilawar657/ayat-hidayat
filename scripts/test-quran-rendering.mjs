@@ -5,6 +5,19 @@ import { join } from 'node:path'
 const root = fileURLToPath(new URL('../', import.meta.url))
 const endpoint = process.env.PWA_CDP_URL || 'http://127.0.0.1:9334'
 const origin = (process.env.PWA_TEST_ORIGIN || 'http://127.0.0.1:8765').replace(/\/$/u, '')
+const requestedSurahNumbers = [18, 19, 63, 87, 95, 105, 108, 111]
+const newRecords = []
+for (const surahNumber of requestedSurahNumbers) {
+  const source = JSON.parse(await readFile(join(root, `data/ahkamat/surah-${surahNumber}.json`), 'utf8'))
+  newRecords.push(...source.ahkamat.map((commandment) => ({ surahNumber, commandment })))
+}
+const newRecordIds = new Set(newRecords.map(({ commandment }) => commandment.id))
+const dailyIndex = JSON.parse(await readFile(join(root, 'data/daily-guidance-index.json'), 'utf8'))
+const missingDailyIds = newRecords
+  .map(({ commandment }) => commandment.id)
+  .filter((id) => !dailyIndex.records.some((record) => record.id === id))
+if (missingDailyIds.length) throw new Error(`New commandments missing from Daily Guidance index: ${missingDailyIds.join(', ')}`)
+if (newRecords.length !== 34) throw new Error(`Expected 34 new commandment records, found ${newRecords.length}`)
 const targets = await (await fetch(`${endpoint}/json/list`)).json()
 const page = targets.find((target) => target.type === 'page' && target.url.startsWith(origin))
 if (!page) throw new Error('Open the local site in headless Chrome with remote debugging port 9334 first.')
@@ -79,6 +92,16 @@ try {
   await waitFor("document.documentElement.lang === 'en'", 'keyboard language toggle reset')
   console.log('PASS keyboard activation of the language toggle')
   await waitFor("document.querySelector('.daily-featured-card')", 'Daily Guidance on homepage')
+  const displayedDailyDate = await evaluate(`(()=>{
+    const time=document.querySelector('.daily-featured-card time')
+    const parts=new Intl.DateTimeFormat('en-US',{timeZone:'Asia/Karachi',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date())
+    const values=Object.fromEntries(parts.filter(part=>part.type!=='literal').map(part=>[part.type,part.value]))
+    return {date:time?.dateTime,label:time?.textContent.trim(),expected:\`\${values.year}-\${values.month}-\${values.day}\`}
+  })()`)
+  if (displayedDailyDate.date !== displayedDailyDate.expected || !displayedDailyDate.label.includes('Asia/Karachi')) {
+    throw new Error(`Daily Guidance date is not the current Asia/Karachi date: ${JSON.stringify(displayedDailyDate)}`)
+  }
+  console.log(`PASS Daily Guidance index includes all ${newRecords.length} new records and displays the Asia/Karachi date`)
 
   const routeChecks = [
     ['#/surahs', '.directory-grid', 'Surah directory'],
@@ -108,7 +131,7 @@ try {
     await waitFor(`document.querySelectorAll('.ahkam-card').length === ${source.ahkamat.length}`, `populated Surah ${number}`)
     populatedSurahs.push(number)
   }
-  if (populatedSurahs.length !== 12) throw new Error(`Expected 12 populated Surahs, rendered ${populatedSurahs.length}`)
+  if (populatedSurahs.length !== 20) throw new Error(`Expected 20 populated Surahs, rendered ${populatedSurahs.length}`)
   console.log(`PASS all populated Surah routes render their expected card counts: ${populatedSurahs.join(', ')}`)
 
   await command('Emulation.setDeviceMetricsOverride', { width: 390, height: 844, deviceScaleFactor: 1, mobile: true })
@@ -121,7 +144,7 @@ try {
   await waitFor("document.querySelector('#mobile-menu-toggle')?.getAttribute('aria-expanded') === 'false'", 'closed mobile navigation')
   console.log('PASS mobile navigation opens and Escape closes it')
 
-  for (const number of [8, 45]) {
+  for (const number of [8, 45, ...requestedSurahNumbers]) {
     const source = JSON.parse(await readFile(join(root, `data/ahkamat/surah-${number}.json`), 'utf8'))
     const expected = source.ahkamat
     await command('Page.navigate', { url: `${origin}/#/surah/${number}` })
@@ -163,46 +186,96 @@ try {
     console.log(`PASS desktop Surah ${number}: ${rendered.length} cards and ${rendered.reduce((n, c) => n + c.ayahs.length, 0)} complete RTL/LTR Ayah blocks render in source order`)
   }
 
-  await command('Page.navigate', { url: `${origin}/#/surah/8` })
-  await waitFor("document.getElementById('commandment-anfal-battlefield-steadfastness-015-016')", 'battlefield multi-Ayah entry')
-  await evaluate("document.querySelector('[data-share-commandment=\\\"anfal-taqwa-reconcile-obey-001\\\"]').click()", false)
+  await command('Page.navigate', { url: `${origin}/#/surah/19` })
+  await waitFor("document.getElementById('commandment-maryam-worship-allah-persevere-065')", 'Maryam before language switch')
+  const englishContent = await evaluate(`(()=>{
+    const card=document.getElementById('commandment-maryam-worship-allah-persevere-065')
+    return {heading:card.querySelector('.ahkam-title')?.textContent.trim(),arabic:card.querySelector('.quran-text')?.textContent.trim(),urdu:card.querySelector('.translation-block[lang="ur"] p:last-child')?.textContent.trim(),english:card.querySelector('.translation-block[lang="en"] p:last-child')?.textContent.trim()}
+  })()`)
+  await evaluate("document.querySelector('.language-toggle').click()", false)
+  await waitFor("document.documentElement.lang === 'ur' && document.getElementById('commandment-maryam-worship-allah-persevere-065')", 'Urdu Surah language switch')
+  const urduContent = await evaluate(`(()=>{
+    const card=document.getElementById('commandment-maryam-worship-allah-persevere-065')
+    return {heading:card.querySelector('.ahkam-title')?.textContent.trim(),arabic:card.querySelector('.quran-text')?.textContent.trim(),urdu:card.querySelector('.translation-block[lang="ur"] p:last-child')?.textContent.trim(),english:card.querySelector('.translation-block[lang="en"] p:last-child')?.textContent.trim(),direction:document.documentElement.dir}
+  })()`)
+  if (urduContent.heading !== englishContent.heading || urduContent.arabic !== englishContent.arabic || urduContent.urdu !== englishContent.urdu || urduContent.english !== englishContent.english || urduContent.direction !== 'rtl') {
+    throw new Error('Language switching changed commandment content or failed to set Urdu RTL direction')
+  }
+  await evaluate("document.querySelector('.language-toggle').click()", false)
+  await waitFor("document.documentElement.lang === 'en'", 'English Surah language switch')
+  console.log('PASS English/Urdu switching preserves the new Ayah text and sets Urdu RTL layout')
+
+  await command('Page.navigate', { url: `${origin}/#/surah/19` })
+  await waitFor("document.getElementById('commandment-maryam-worship-allah-persevere-065')", 'new Surah share-card entry')
+  await evaluate("document.querySelector('[data-share-commandment=\\\"maryam-worship-allah-persevere-065\\\"]').click()", false)
   await waitFor("document.querySelector('#share-card-preview')?.complete && document.querySelector('#share-card-preview')?.naturalWidth > 0", 'Unicode share card image')
-  console.log('PASS shareable card image renders with the restored Arabic and Urdu content')
+  console.log('PASS shareable card image renders for a new Ayah with Arabic and Urdu content')
   await evaluate("document.querySelector('#share-card-modal .share-modal-close')?.click()", false)
 
-  for (const number of [8, 45]) {
-    const source = JSON.parse(await readFile(join(root, `data/ahkamat/surah-${number}.json`), 'utf8'))
-    const record = source.ahkamat[0]
-    const queries = [record.ayahs[0].arabic.split(/\s+/u).slice(0, 2).join(' '), record.topicUrdu.split(/\s+/u).slice(0, 3).join(' '), record.ayahs[0].englishMeaning.split(/\s+/u).slice(0, 3).join(' ')]
-    for (const query of queries) {
-      const url = `${origin}/#/search?q=${encodeURIComponent(query)}`
-      await command('Page.navigate', { url })
-      await waitFor(`document.getElementById('commandment-${record.id}')`, `Surah ${number} search for ${query.slice(0, 18)}`)
+  await command('Page.navigate', { url: `${origin}/#/search` })
+  await waitFor("document.getElementById('commandment-search-input')", 'commandment search')
+  for (const { surahNumber, commandment } of newRecords) {
+    const queries = [
+      ['Arabic', commandment.ayahs[0].arabic.split(/\s+/u).slice(0, 2).join(' ')],
+      ['Urdu', commandment.topicUrdu.split(/\s+/u).slice(0, 3).join(' ')],
+      ['English', commandment.ayahs[0].englishMeaning.split(/\s+/u).slice(0, 3).join(' ')]
+    ]
+    for (const [language, query] of queries) {
+      await evaluate(`(()=>{
+        const input=document.getElementById('commandment-search-input')
+        input.value=${JSON.stringify(query)}
+        input.dispatchEvent(new Event('input',{bubbles:true}))
+      })()`, false)
+      await waitFor(`document.getElementById('commandment-${commandment.id}')`, `Surah ${surahNumber} ${language} search`)
     }
-    console.log(`PASS Surah ${number} searches find its Arabic, Urdu, and English entry`)
   }
+  console.log(`PASS all ${newRecords.length} new records are searchable in Arabic, Urdu, and English`)
 
-  await command('Page.navigate', { url: `${origin}/#/topic/worship-faith` })
-  await waitFor("document.getElementById('commandment-jathiyah-gratitude-to-allah-012')", 'mapped Al-Jathiyah topic entry')
-  await waitFor("document.getElementById('commandment-anfal-taqwa-reconcile-obey-001')", 'mapped Al-Anfal topic entry')
-  console.log('PASS topic detail renders mapped entries from both Surahs')
+  const topicData = JSON.parse(await readFile(join(root, 'data/topics.json'), 'utf8'))
+  const topicsWithNewMappings = topicData.topics
+    .map((topic) => ({ topic, links: topic.commandments.filter((link) => newRecordIds.has(link.id)) }))
+    .filter(({ links }) => links.length)
+  await command('Page.navigate', { url: `${origin}/#/topics` })
+  await waitFor(`document.querySelectorAll('.topic-card').length === ${topicData.topics.length}`, 'topic directory')
+  const renderedTopicCounts = await evaluate(`([...document.querySelectorAll('.topic-card')].map(card=>card.querySelector('.topic-card-count')?.textContent.trim()))`)
+  if (renderedTopicCounts.length !== topicData.topics.length || renderedTopicCounts.some((count, index) => !count.startsWith(String(topicData.topics[index].commandments.length)))) {
+    throw new Error(`Topic directory counts differ from topic mappings: ${JSON.stringify(renderedTopicCounts)}`)
+  }
+  for (const { topic, links } of topicsWithNewMappings) {
+    await command('Page.navigate', { url: `${origin}/#/topic/${encodeURIComponent(topic.id)}` })
+    const expectedIds = links.map((link) => link.id)
+    await waitFor(`${JSON.stringify(expectedIds)}.every(id=>document.getElementById('commandment-'+id))`, `new entries in topic ${topic.id}`)
+    const renderedLinks = await evaluate(`(${JSON.stringify(expectedIds)}).map(id=>{
+      const card=document.getElementById('commandment-'+id)
+      return {id,source:card?.closest('.topic-entry')?.querySelector('.topic-source > span')?.textContent.trim(),surahHref:card?.closest('.topic-entry')?.querySelector('.topic-source a')?.getAttribute('href')}
+    })`)
+    for (const link of renderedLinks) {
+      const record = newRecords.find(({ commandment }) => commandment.id === link.id)
+      const expectedReferences = record.commandment.ayahs.map((ayah) => ayah.reference).join(' · ')
+      if (link.source !== expectedReferences || !link.surahHref.includes(`/surah/${record.surahNumber}`)) {
+        throw new Error(`Topic detail source mismatch for ${link.id}: ${JSON.stringify(link)}`)
+      }
+    }
+  }
+  console.log(`PASS topic directory counts and all new mapped entries in ${topicsWithNewMappings.length} topic detail pages`)
 
   for (const width of [320, 375, 390, 430, 768, 1024, 1440]) {
     const mobile = width <= 430
     await command('Emulation.setDeviceMetricsOverride', { width, height: 900, deviceScaleFactor: 1, mobile })
-    for (const number of [8, 45]) {
+    for (const number of [8, 45, ...requestedSurahNumbers]) {
       await command('Page.navigate', { url: `${origin}/#/surah/${number}` })
       await waitFor(`document.querySelectorAll('.ahkam-card').length > 0`, `Surah ${number} at ${width}px`)
       const layout = await evaluate(`(()=>({cards:document.querySelectorAll('.ahkam-card').length,width:innerWidth,scrollWidth:document.documentElement.scrollWidth,arabic:getComputedStyle(document.querySelector('.quran-text')).direction,urdu:getComputedStyle(document.querySelector('.translation-block[lang="ur"]')).direction,overflow:[...document.querySelectorAll('body *')].map(e=>({tag:e.tagName,cls:typeof e.className==='string'?e.className:'',id:e.id,left:Math.round(e.getBoundingClientRect().left),right:Math.round(e.getBoundingClientRect().right),width:Math.round(e.getBoundingClientRect().width)})).filter(e=>e.right>innerWidth+1||e.left< -1).slice(0,8)}))()`)
       if (layout.cards === 0 || layout.scrollWidth > layout.width || layout.arabic !== 'rtl' || layout.urdu !== 'rtl') throw new Error(`Surah ${number} layout failed at ${width}px: ${JSON.stringify(layout)}`)
     }
-    console.log(`PASS Al-Anfal and Al-Jathiyah layout at ${width}px: no horizontal overflow, Arabic and Urdu RTL`)
+    console.log(`PASS all target Surah layouts at ${width}px: no horizontal overflow, Arabic and Urdu RTL`)
   }
   const responsiveRoutes = [
     ['#/', '.community-section', 'home'],
     ['#/surahs', '.directory-grid', 'Surah directory'],
     ['#/surah/8', '.ahkam-card', 'Al-Anfal'],
     ['#/surah/45', '.ahkam-card', 'Al-Jathiyah'],
+    ...requestedSurahNumbers.map((number) => [`#/surah/${number}`, '.ahkam-card', `Surah ${number}`]),
     ['#/topics', '.topic-card', 'topic directory'],
     ['#/topic/worship-faith', '.topic-detail-heading', 'topic detail'],
     ['#/duas', '.duas-page-heading h1', 'Duas'],

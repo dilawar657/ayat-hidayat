@@ -1,8 +1,293 @@
 {
-    "surahNumber":  18,
-    "surahNameArabic":  "الكهف",
-    "surahNameEnglish":  "Al-Kahf",
-    "ahkamat":  [
-
-                ]
+  "surahNumber": 18,
+  "surahNameArabic": "الكهف",
+  "surahNameEnglish": "Al-Kahf",
+  "editorialNote": {
+    "ur": "اردو اور انگریزی مفاہیم مختصر اداریاتی خلاصے ہیں، کسی شائع شدہ ترجمے کے لفظ بہ لفظ اقتباس نہیں۔ قرآنی عربی اور حوالوں کی تصدیق درج کردہ مصادر سے کی گئی ہے۔",
+    "en": "Urdu and English meanings are concise editorial renderings, not verbatim quotations from published translations. Quranic Arabic and references were checked against the listed sources."
+  },
+  "ahkamat": [
+    {
+      "id": "kahf-straight-book-warning-good-news-001-002",
+      "topicUrdu": "قرآن سیدھی کتاب ہے، تنبیہ اور بشارت کے لیے",
+      "topicEnglish": "The Straight Book Brings Warning and Good News",
+      "references": ["18:1", "18:2"],
+      "ayahs": [
+        {
+          "reference": "18:1",
+          "arabic": "ٱلْحَمْدُ لِلَّهِ ٱلَّذِىٓ أَنزَلَ عَلَىٰ عَبْدِهِ ٱلْكِتَـٰبَ وَلَمْ يَجْعَل لَّهُۥ عِوَجَا ۜ",
+          "urduMeaning": "سب تعریف اللہ کے لیے ہے جس نے اپنے بندے پر کتاب نازل کی اور اس میں کوئی کجی نہیں رکھی۔",
+          "englishMeaning": "All praise belongs to Allah, who sent down the Book to His servant and placed no crookedness in it."
+        },
+        {
+          "reference": "18:2",
+          "arabic": "قَيِّمًا لِّيُنذِرَ بَأْسًا شَدِيدًا مِّن لَّدُنْهُ وَيُبَشِّرَ ٱلْمُؤْمِنِينَ ٱلَّذِينَ يَعْمَلُونَ ٱلصَّـٰلِحَـٰتِ أَنَّ لَهُمْ أَجْرًا حَسَنًا",
+          "urduMeaning": "اس کتاب کو بالکل سیدھا رکھا، تاکہ وہ اللہ کی طرف سے سخت عذاب سے خبردار کرے اور نیک عمل کرنے والے مومنوں کو اچھے اجر کی خوشخبری دے۔",
+          "englishMeaning": "He made it upright, to warn of severe punishment from Him and to give believers who do good deeds the good news of a fine reward."
+        }
+      ],
+      "sources": [
+        "https://quran.com/18/1",
+        "https://quran.com/18/2",
+        "https://quran.com/al-kahf/translations/ur",
+        "https://quran.com/al-kahf/translations/en?translations=20"
+      ]
+    },
+    {
+      "id": "kahf-wrongful-claim-against-allah-015",
+      "topicUrdu": "اللہ پر جھوٹ باندھنے سے بڑھ کر ظلم نہیں",
+      "topicEnglish": "There Is No Greater Wrong than Lying about Allah",
+      "references": ["18:15"],
+      "ayahs": [
+        {
+          "reference": "18:15",
+          "arabic": "هَـٰٓؤُلَآءِ قَوْمُنَا ٱتَّخَذُوا۟ مِن دُونِهِۦٓ ءَالِهَةً ۖ لَّوْلَا يَأْتُونَ عَلَيْهِم بِسُلْطَـٰنٍۭ بَيِّنٍ ۖ فَمَنْ أَظْلَمُ مِمَّنِ ٱفْتَرَىٰ عَلَى ٱللَّهِ كَذِبًا",
+          "urduMeaning": "یہ ہماری قوم ہے جس نے اللہ کے سوا معبود بنا لیے ہیں؛ وہ ان کے حق میں کوئی واضح دلیل کیوں نہیں لاتے؟ اس سے بڑھ کر ظالم کون ہے جو اللہ پر جھوٹ باندھے؟",
+          "englishMeaning": "These are our people, who have taken gods besides Him. Why do they not bring clear proof for them? Who could be more unjust than one who invents a lie about Allah?"
+        }
+      ],
+      "sources": [
+        "https://quran.com/18/15",
+        "https://quran.com/al-kahf/translations/ur",
+        "https://quran.com/al-kahf/translations/en?translations=20"
+      ]
+    },
+    {
+      "id": "kahf-say-inshaallah-remember-allah-023-024",
+      "topicUrdu": "آئندہ کام کے لیے ان شاء اللہ کہنا اور اللہ کو یاد رکھنا",
+      "topicEnglish": "Say “If Allah Wills” about Future Plans",
+      "references": ["18:23", "18:24"],
+      "ayahs": [
+        {
+          "reference": "18:23",
+          "arabic": "وَلَا تَقُولَنَّ لِشَا۟ىْءٍ إِنِّى فَاعِلٌ ذَٰلِكَ غَدًا",
+          "urduMeaning": "کسی کام کے بارے میں ہرگز یہ نہ کہیں کہ میں اسے کل ضرور کرلوں گا،",
+          "englishMeaning": "Never say of anything, “I will certainly do that tomorrow,”"
+        },
+        {
+          "reference": "18:24",
+          "arabic": "إِلَّآ أَن يَشَآءَ ٱللَّهُ ۚ وَٱذْكُر رَّبَّكَ إِذَا نَسِيتَ وَقُلْ عَسَىٰٓ أَن يَهْدِيَنِ رَبِّى لِأَقْرَبَ مِنْ هَـٰذَا رَشَدًا",
+          "urduMeaning": "مگر یہ کہ اللہ چاہے۔ اور جب بھول جائیں تو اپنے رب کو یاد کریں اور کہیں: امید ہے میرا رب مجھے اس سے زیادہ قریب درست راستے کی رہنمائی دے گا۔",
+          "englishMeaning": "Unless Allah wills. Remember your Lord when you forget, and say, “I hope my Lord will guide me to what is nearer to the right way than this.”"
+        }
+      ],
+      "sources": [
+        "https://quran.com/18/23",
+        "https://quran.com/18/24",
+        "https://quran.com/al-kahf/translations/ur",
+        "https://quran.com/al-kahf/translations/en?translations=20"
+      ]
+    },
+    {
+      "id": "kahf-keep-company-with-those-who-remember-028",
+      "topicUrdu": "اللہ کو صبح و شام پکارنے والوں کی صحبت اختیار کرنا",
+      "topicEnglish": "Keep Company with Those Who Remember Allah",
+      "references": ["18:28"],
+      "ayahs": [
+        {
+          "reference": "18:28",
+          "arabic": "وَٱصْبِرْ نَفْسَكَ مَعَ ٱلَّذِينَ يَدْعُونَ رَبَّهُم بِٱلْغَدَوٰةِ وَٱلْعَشِىِّ يُرِيدُونَ وَجْهَهُۥ ۖ وَلَا تَعْدُ عَيْنَاكَ عَنْهُمْ تُرِيدُ زِينَةَ ٱلْحَيَوٰةِ ٱلدُّنْيَا ۖ وَلَا تُطِعْ مَنْ أَغْفَلْنَا قَلْبَهُۥ عَن ذِكْرِنَا وَٱتَّبَعَ هَوَىٰهُ وَكَانَ أَمْرُهُۥ فُرُطًا",
+          "urduMeaning": "اپنے آپ کو ان لوگوں کے ساتھ ثابت قدم رکھیں جو صبح و شام اپنے رب کو اس کی رضا کے لیے پکارتے ہیں۔ دنیا کی زینت کی خواہش میں ان سے نگاہ نہ پھیریں، اور اس شخص کی بات نہ مانیں جس کا دل ہماری یاد سے غافل اور جو اپنی خواہش کے پیچھے چلا۔",
+          "englishMeaning": "Stay patiently with those who call upon their Lord morning and evening, seeking His pleasure. Do not look away from them for worldly adornment or obey one whose heart is heedless of Allah's remembrance and follows desire."
+        }
+      ],
+      "sources": [
+        "https://quran.com/18/28",
+        "https://quran.com/al-kahf/translations/ur",
+        "https://quran.com/al-kahf/translations/en?translations=20"
+      ]
+    },
+    {
+      "id": "kahf-faith-good-deeds-reward-not-lost-030",
+      "topicUrdu": "ایمان اور نیک عمل کرنے والوں کا اجر ضائع نہیں ہوگا",
+      "topicEnglish": "The Reward of Those Who Do Good Is Never Lost",
+      "references": ["18:30"],
+      "ayahs": [
+        {
+          "reference": "18:30",
+          "arabic": "إِنَّ ٱلَّذِينَ ءَامَنُوا۟ وَعَمِلُوا۟ ٱلصَّـٰلِحَـٰتِ إِنَّا لَا نُضِيعُ أَجْرَ مَنْ أَحْسَنَ عَمَلًا",
+          "urduMeaning": "بے شک جو ایمان لائے اور نیک عمل کرتے رہے، ہم اچھے عمل کرنے والے کا اجر ضائع نہیں کرتے۔",
+          "englishMeaning": "Those who believe and do righteous deeds will find that Allah never lets the reward of anyone who does good go to waste."
+        }
+      ],
+      "sources": [
+        "https://quran.com/18/30",
+        "https://quran.com/al-kahf/translations/ur",
+        "https://quran.com/al-kahf/translations/en?translations=20"
+      ]
+    },
+    {
+      "id": "kahf-say-mashaallah-garden-context-039",
+      "topicUrdu": "باغ میں داخل ہوتے وقت اللہ کی مشیت اور قدرت کا اقرار",
+      "topicEnglish": "Acknowledge Allah's Will and Power upon Entering a Garden",
+      "references": ["18:39"],
+      "ayahs": [
+        {
+          "reference": "18:39",
+          "arabic": "وَلَوْلَآ إِذْ دَخَلْتَ جَنَّتَكَ قُلْتَ مَا شَآءَ ٱللَّهُ لَا قُوَّةَ إِلَّا بِٱللَّهِ ۚ إِن تَرَنِ أَنَا۠ أَقَلَّ مِنكَ مَالًا وَوَلَدًا",
+          "urduMeaning": "جب تم اپنے باغ میں داخل ہوئے تو تم نے کیوں نہ کہا: ماشاء اللہ، اللہ کے سوا کوئی طاقت نہیں؟ اگرچہ تم مجھے مال اور اولاد میں اپنے سے کم دیکھتے ہو۔",
+          "englishMeaning": "When you entered your garden, why did you not say, “What Allah wills; there is no power except through Allah”? You may see me as having less wealth and children than you."
+        }
+      ],
+      "sources": [
+        "https://quran.com/18/39",
+        "https://quran.com/al-kahf/translations/ur",
+        "https://quran.com/al-kahf/translations/en?translations=20"
+      ]
+    },
+    {
+      "id": "kahf-worldly-adornment-lasting-good-deeds-046",
+      "topicUrdu": "مال اور اولاد دنیا کی زینت، باقی رہنے والے اعمال بہتر ہیں",
+      "topicEnglish": "Worldly Adornments and Lasting Good Deeds",
+      "references": ["18:46"],
+      "ayahs": [
+        {
+          "reference": "18:46",
+          "arabic": "ٱلْمَالُ وَٱلْبَنُونَ زِينَةُ ٱلْحَيَوٰةِ ٱلدُّنْيَا ۖ وَٱلْبَـٰقِيَـٰتُ ٱلصَّـٰلِحَـٰتُ خَيْرٌ عِندَ رَبِّكَ ثَوَابًا وَخَيْرٌ أَمَلًا",
+          "urduMeaning": "مال اور بیٹے دنیا کی زندگی کی زینت ہیں، مگر باقی رہنے والے نیک اعمال تمہارے رب کے نزدیک ثواب اور امید کے لحاظ سے بہتر ہیں۔",
+          "englishMeaning": "Wealth and children are adornments of worldly life, but lasting good deeds are better with your Lord in reward and hope."
+        }
+      ],
+      "sources": [
+        "https://quran.com/18/46",
+        "https://quran.com/al-kahf/translations/ur",
+        "https://quran.com/al-kahf/translations/en?translations=20"
+      ]
+    },
+    {
+      "id": "kahf-human-contentious-nature-054",
+      "topicUrdu": "انسان کی بہت زیادہ جھگڑنے والی طبیعت",
+      "topicEnglish": "The Human Tendency to Argue",
+      "references": ["18:54"],
+      "ayahs": [
+        {
+          "reference": "18:54",
+          "arabic": "وَلَقَدْ صَرَّفْنَا فِى هَـٰذَا ٱلْقُرْءَانِ لِلنَّاسِ مِن كُلِّ مَثَلٍ ۚ وَكَانَ ٱلْإِنسَـٰنُ أَكْثَرَ شَىْءٍ جَدَلًا",
+          "urduMeaning": "ہم نے اس قرآن میں لوگوں کے لیے ہر طرح کی مثالیں بار بار بیان کیں، پھر بھی انسان ہر چیز سے بڑھ کر جھگڑنے والا ہے۔",
+          "englishMeaning": "Allah has presented every kind of example for people in this Quran, yet the human being is more argumentative than anything."
+        }
+      ],
+      "sources": [
+        "https://quran.com/18/54",
+        "https://quran.com/al-kahf/translations/ur",
+        "https://quran.com/al-kahf/translations/en?translations=20"
+      ]
+    },
+    {
+      "id": "kahf-warning-turning-away-from-reminder-057",
+      "topicUrdu": "رب کی نصیحت سے منہ موڑنے اور اپنے اعمال بھولنے سے خبردار رہنا",
+      "topicEnglish": "A Warning against Turning Away from the Lord's Reminder",
+      "references": ["18:57"],
+      "ayahs": [
+        {
+          "reference": "18:57",
+          "arabic": "وَمَنْ أَظْلَمُ مِمَّن ذُكِّرَ بِـَٔايَـٰتِ رَبِّهِۦ فَأَعْرَضَ عَنْهَا وَنَسِىَ مَا قَدَّمَتْ يَدَاهُ ۚ إِنَّا جَعَلْنَا عَلَىٰ قُلُوبِهِمْ أَكِنَّةً أَن يَفْقَهُوهُ وَفِىٓ ءَاذَانِهِمْ وَقْرًا ۖ وَإِن تَدْعُهُمْ إِلَى ٱلْهُدَىٰ فَلَن يَهْتَدُوٓا۟ إِذًا أَبَدًا",
+          "urduMeaning": "اس سے بڑھ کر ظالم کون جسے اس کے رب کی آیات سے نصیحت کی گئی، پھر اس نے منہ موڑ لیا اور اپنے کیے ہوئے اعمال بھول گیا؟ ان کے دلوں پر پردے اور کانوں میں بوجھ ہے؛ انہیں ہدایت کی طرف بلائیں تو بھی وہ کبھی راہ نہیں پائیں گے۔",
+          "englishMeaning": "Who is more unjust than one reminded of the signs of their Lord who then turns away and forgets what they have done? Their hearts are veiled and their ears are burdened; even if called to guidance, they will never follow it."
+        }
+      ],
+      "sources": [
+        "https://quran.com/18/57",
+        "https://quran.com/al-kahf/translations/ur",
+        "https://quran.com/al-kahf/translations/en?translations=20"
+      ]
+    },
+    {
+      "id": "kahf-dhul-qarnayn-warning-wrongdoers-087",
+      "topicUrdu": "ذوالقرنین کا ظلم کرنے والوں کے لیے سزا کا اعلان",
+      "topicEnglish": "Dhul-Qarnayn's Warning to Wrongdoers",
+      "references": ["18:87"],
+      "ayahs": [
+        {
+          "reference": "18:87",
+          "arabic": "قَالَ أَمَّا مَن ظَلَمَ فَسَوْفَ نُعَذِّبُهُۥ ثُمَّ يُرَدُّ إِلَىٰ رَبِّهِۦ فَيُعَذِّبُهُۥ عَذَابًا نُّكْرًا",
+          "urduMeaning": "ذوالقرنین نے کہا: جو ظلم کرے گا، ہم اسے سزا دیں گے؛ پھر وہ اپنے رب کی طرف لوٹایا جائے گا اور وہ اسے سخت عذاب دے گا۔",
+          "englishMeaning": "Dhul-Qarnayn said that whoever does wrong will be punished by them, then returned to their Lord, who will punish them with a severe punishment."
+        }
+      ],
+      "editorialNoteUrdu": "یہ آیت ذوالقرنین کے واقعے میں ان کے فیصلے کو بیان کرتی ہے؛ اسے افراد کے لیے خود سزا نافذ کرنے کا اختیار نہ سمجھا جائے۔",
+      "sources": [
+        "https://quran.com/18/87",
+        "https://quran.com/al-kahf/translations/ur",
+        "https://quran.com/al-kahf/translations/en?translations=20"
+      ]
+    },
+    {
+      "id": "kahf-belief-righteous-deeds-best-reward-088",
+      "topicUrdu": "ایمان اور نیک عمل والوں کے لیے بہترین جزا",
+      "topicEnglish": "The Best Reward for Those Who Believe and Do Good",
+      "references": ["18:88"],
+      "ayahs": [
+        {
+          "reference": "18:88",
+          "arabic": "وَأَمَّا مَنْ ءَامَنَ وَعَمِلَ صَـٰلِحًا فَلَهُۥ جَزَآءً ٱلْحُسْنَىٰ ۖ وَسَنَقُولُ لَهُۥ مِنْ أَمْرِنَا يُسْرًا",
+          "urduMeaning": "اور جو ایمان لائے اور نیک عمل کرے، اس کے لیے بہترین جزا ہے؛ ہم اسے اپنے حکم میں آسان بات کہیں گے۔",
+          "englishMeaning": "As for the one who believes and does good, the finest reward is theirs, and they will be given an easy command."
+        }
+      ],
+      "sources": [
+        "https://quran.com/18/88",
+        "https://quran.com/al-kahf/translations/ur",
+        "https://quran.com/al-kahf/translations/en?translations=20"
+      ]
+    },
+    {
+      "id": "kahf-denial-mockery-final-punishment-106",
+      "topicUrdu": "اللہ کی آیات اور رسولوں کا مذاق اڑانے والوں کا انجام",
+      "topicEnglish": "The Consequence of Denying and Mocking Allah's Signs and Messengers",
+      "references": ["18:106"],
+      "ayahs": [
+        {
+          "reference": "18:106",
+          "arabic": "ذَٰلِكَ جَزَآؤُهُمْ جَهَنَّمُ بِمَا كَفَرُوا۟ وَٱتَّخَذُوٓا۟ ءَايَـٰتِى وَرُسُلِى هُزُوًا",
+          "urduMeaning": "ان کا بدلہ جہنم ہے، کیونکہ انہوں نے کفر کیا اور میری آیات اور میرے رسولوں کو مذاق بنا لیا۔",
+          "englishMeaning": "Their recompense is Hell because they disbelieved and treated Allah's signs and messengers as a mockery."
+        }
+      ],
+      "editorialNoteUrdu": "یہ وعید ان لوگوں کے انجام کے بارے میں ہے جن کا ذکر آیت میں ہے؛ اسے دوسروں پر فیصلہ لگانے کے لیے عام نہ کیا جائے۔",
+      "sources": [
+        "https://quran.com/18/106",
+        "https://quran.com/al-kahf/translations/ur",
+        "https://quran.com/al-kahf/translations/en?translations=20"
+      ]
+    },
+    {
+      "id": "kahf-believers-gardens-of-firdaws-107",
+      "topicUrdu": "ایمان اور نیک اعمال والوں کے لیے فردوس کے باغات",
+      "topicEnglish": "Gardens of Firdaws for Those Who Believe and Do Good",
+      "references": ["18:107"],
+      "ayahs": [
+        {
+          "reference": "18:107",
+          "arabic": "إِنَّ ٱلَّذِينَ ءَامَنُوا۟ وَعَمِلُوا۟ ٱلصَّـٰلِحَـٰتِ كَانَتْ لَهُمْ جَنَّـٰتُ ٱلْفِرْدَوْسِ نُزُلًا",
+          "urduMeaning": "بے شک جو ایمان لائے اور نیک عمل کرتے رہے، ان کے لیے فردوس کے باغات مہمانی کے طور پر ہوں گے۔",
+          "englishMeaning": "The gardens of Firdaws will welcome those who believe and do righteous deeds."
+        }
+      ],
+      "sources": [
+        "https://quran.com/18/107",
+        "https://quran.com/al-kahf/translations/ur",
+        "https://quran.com/al-kahf/translations/en?translations=20"
+      ]
+    },
+    {
+      "id": "kahf-righteous-deeds-no-shirk-110",
+      "topicUrdu": "نیک عمل کرنا اور عبادت میں کسی کو شریک نہ کرنا",
+      "topicEnglish": "Do Righteous Deeds and Associate No One in Worship",
+      "references": ["18:110"],
+      "ayahs": [
+        {
+          "reference": "18:110",
+          "arabic": "قُلْ إِنَّمَآ أَنَا۠ بَشَرٌ مِّثْلُكُمْ يُوحَىٰٓ إِلَىَّ أَنَّمَآ إِلَـٰهُكُمْ إِلَـٰهٌ وَٰحِدٌ ۖ فَمَن كَانَ يَرْجُوا۟ لِقَآءَ رَبِّهِۦ فَلْيَعْمَلْ عَمَلًا صَـٰلِحًا وَلَا يُشْرِكْ بِعِبَادَةِ رَبِّهِۦٓ أَحَدًۢا",
+          "urduMeaning": "کہہ دیجیے: میں تمہاری طرح انسان ہوں، مجھ پر وحی کی جاتی ہے کہ تمہارا معبود ایک ہی ہے۔ جو اپنے رب سے ملاقات کی امید رکھتا ہو، اسے نیک عمل کرنا اور اپنے رب کی عبادت میں کسی کو شریک نہ کرنا چاہیے۔",
+          "englishMeaning": "Say: I am a human like you, and it is revealed to me that your God is One. Whoever hopes to meet their Lord should do righteous deeds and associate no one in worship with Him."
+        }
+      ],
+      "sources": [
+        "https://quran.com/18/110",
+        "https://quran.com/al-kahf/translations/ur",
+        "https://quran.com/al-kahf/translations/en?translations=20"
+      ]
+    }
+  ]
 }

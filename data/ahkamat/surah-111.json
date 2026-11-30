@@ -1,8 +1,38 @@
 {
-    "surahNumber":  111,
-    "surahNameArabic":  "المسد",
-    "surahNameEnglish":  "Al-Masad",
-    "ahkamat":  [
-
-                ]
+  "surahNumber": 111,
+  "surahNameArabic": "المسد",
+  "surahNameEnglish": "Al-Masad",
+  "editorialNote": {
+    "ur": "اردو اور انگریزی مفاہیم مختصر اداریاتی خلاصے ہیں، کسی شائع شدہ ترجمے کے لفظ بہ لفظ اقتباس نہیں۔ قرآنی عربی اور حوالوں کی تصدیق درج کردہ مصادر سے کی گئی ہے۔",
+    "en": "Urdu and English meanings are concise editorial renderings, not verbatim quotations from published translations. Quranic Arabic and references were checked against the listed sources."
+  },
+  "ahkamat": [
+    {
+      "id": "masad-abu-lahab-loss-wealth-001-002",
+      "topicUrdu": "ابو لہب کی تباہی اور اس کے مال و کمائی کا بے فائدہ ہونا",
+      "topicEnglish": "Abu Lahab's Ruin and the Failure of His Wealth to Help Him",
+      "references": ["111:1", "111:2"],
+      "ayahs": [
+        {
+          "reference": "111:1",
+          "arabic": "تَبَّتْ يَدَآ أَبِى لَهَبٍ وَتَبَّ",
+          "urduMeaning": "ابو لہب کے دونوں ہاتھ تباہ ہوں، اور وہ خود بھی تباہ ہو گیا۔",
+          "englishMeaning": "May the hands of Abu Lahab perish; he himself is ruined."
+        },
+        {
+          "reference": "111:2",
+          "arabic": "مَآ أَغْنَىٰ عَنْهُ مَالُهُۥ وَمَا كَسَبَ",
+          "urduMeaning": "اس کا مال اور جو کچھ اس نے کمایا، اس کے کچھ کام نہ آیا۔",
+          "englishMeaning": "Neither his wealth nor what he earned benefited him."
+        }
+      ],
+      "editorialNoteUrdu": "یہ ابو لہب کے بارے میں تاریخی وعید ہے، براہِ راست حکم نہیں۔",
+      "sources": [
+        "https://quran.com/111/1",
+        "https://quran.com/111/2",
+        "https://quran.com/al-masad/translations/ur",
+        "https://quran.com/al-masad/translations/en?translations=20"
+      ]
+    }
+  ]
 }

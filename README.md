@@ -19,15 +19,18 @@ To deploy, push the project to GitHub and connect the repository to Netlify. The
 - `index.html`, `styles.css`, and `app.js` are the complete website.
 - The Home, Surahs, Prophetic Duas, Purpose, and About areas are available through hash routes and include English and Urdu interface copy.
 - `data/surahs.json` contains the Surah catalogue.
-- `data/ahkamat/surah-N.json` contains the Ahkamat collection for Surah N. All 114 files are present. Current collections: Al-Fatihah (2), Al-Baqarah (18), An-Nisa (41), Al-Anfal (14), Ibrahim (6), Al-Anbiya (6), An-Nur (6), Luqman (9), Fatir (8), Al-Jathiyah (9), Al-Hujurat (6), and Al-Asr (4).
+- `data/ahkamat/surah-N.json` contains the Ahkamat collection for Surah N. All 114 files are present. Current collections: Al-Fatihah (2), Al-Baqarah (18), An-Nisa (41), Al-Anfal (14), Al-Kahf (14), Ibrahim (6), Maryam (7), Al-Anbiya (6), An-Nur (6), Luqman (9), Fatir (8), Al-Jathiyah (9), Al-Hujurat (6), Al-Munafiqun (4), Al-Asr (4), Al-A'la (5), At-Tin (1), Al-Fil (1), Al-Kawthar (1), and Al-Masad (1).
 - `data/daily-guidance-index.json` is a generated lookup of complete commandment IDs and Surah numbers for Daily Guidance. `scripts/build-daily-guidance-index.mjs` regenerates it from the Surah catalogue and numbered commandment files; do not edit the generated index by hand.
 - `data/duas.json` contains seven dua categories and 38 unique supplications. A dua can be associated with more than one category without duplicating its canonical record.
 - `data/topics.json` contains the manually curated topic directory. Each link stores only a commandment `id` and `surahNumber`; the Arabic verse, meanings, and references continue to come from the existing `data/ahkamat/surah-N.json` record. Topic pages are available at `#/topics` and `#/topic/{topic-id}`.
+- `data/topic-review.json` records entries deliberately left without a topic and the pre-existing entries still awaiting topic review. A commandment is treated as reviewed and mapped when it appears in `data/topics.json`; new entries missing both a mapping and an explicit review status fail validation. Topic assignment is always manual.
 - Commandment search is available from the homepage and header at `#/search?q=...`. Its in-memory index is built once per page session from the Surah catalogue and numbered Ahkamat JSON files; it does not depend on topic membership or duplicate commandment content.
 
 Each Surah file uses `surahNumber`, Surah names, an optional bilingual `editorialNote`, and an `ahkamat` array. Each entry can contain an `id`, Urdu and English topics, references, an `ayahs` array (reference, complete Quranic Arabic, and Urdu and English meanings), an optional Urdu editorial note, and source URLs. Keep Quranic text distinct from editorial meanings and notes. The website displays the supplied content and does not generate Quranic content.
 
 The dua catalog keeps categories and canonical dua records separate. It includes Arabic text, transliteration, Urdu and English meanings, context, references, optional narrator and authenticity notes, evidence classifications, and source-review status. Hadith references and gradings are marked for final source-by-source verification before publication.
+
+Run `node scripts/validate-quran-content.mjs` to check Quran text encoding, Surah references, topic links, and topic-review status before building or publishing. Existing unmapped records are explicitly listed as not yet reviewed; newly added records must be mapped or intentionally marked uncategorized.
 
 ## PWA architecture and offline reading
 

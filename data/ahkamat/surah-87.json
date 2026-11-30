@@ -1,8 +1,106 @@
 {
-    "surahNumber":  87,
-    "surahNameArabic":  "الأعلى",
-    "surahNameEnglish":  "Al-A\u0027la",
-    "ahkamat":  [
-
-                ]
+  "surahNumber": 87,
+  "surahNameArabic": "الأعلى",
+  "surahNameEnglish": "Al-A'la",
+  "editorialNote": {
+    "ur": "اردو اور انگریزی مفاہیم مختصر اداریاتی خلاصے ہیں، کسی شائع شدہ ترجمے کے لفظ بہ لفظ اقتباس نہیں۔ قرآنی عربی اور حوالوں کی تصدیق درج کردہ مصادر سے کی گئی ہے۔",
+    "en": "Urdu and English meanings are concise editorial renderings, not verbatim quotations from published translations. Quranic Arabic and references were checked against the listed sources."
+  },
+  "ahkamat": [
+    {
+      "id": "ala-glorify-name-of-most-high-001",
+      "topicUrdu": "اپنے بلند و بالا رب کے نام کی تسبیح بیان کرنا",
+      "topicEnglish": "Glorify the Name of Your Lord, the Most High",
+      "references": ["87:1"],
+      "ayahs": [
+        {
+          "reference": "87:1",
+          "arabic": "سَبِّحِ ٱسْمَ رَبِّكَ ٱلْأَعْلَى",
+          "urduMeaning": "اپنے سب سے بلند رب کے نام کی تسبیح بیان کریں۔",
+          "englishMeaning": "Glorify the name of your Lord, the Most High."
+        }
+      ],
+      "sources": [
+        "https://quran.com/87/1",
+        "https://quran.com/al-ala/translations/ur",
+        "https://quran.com/al-ala/translations/en?translations=20"
+      ]
+    },
+    {
+      "id": "ala-god-conscious-take-reminder-010",
+      "topicUrdu": "اللہ سے ڈرنے والا نصیحت قبول کرے گا",
+      "topicEnglish": "The God-Conscious Will Take the Reminder",
+      "references": ["87:10"],
+      "ayahs": [
+        {
+          "reference": "87:10",
+          "arabic": "سَيَذَّكَّرُ مَن يَخْشَىٰ",
+          "urduMeaning": "جو اللہ سے ڈرتا ہے وہ نصیحت قبول کرے گا۔",
+          "englishMeaning": "The one who is mindful of Allah will take the reminder."
+        }
+      ],
+      "sources": [
+        "https://quran.com/87/10",
+        "https://quran.com/al-ala/translations/ur",
+        "https://quran.com/al-ala/translations/en?translations=20"
+      ]
+    },
+    {
+      "id": "ala-wretched-turn-away-reminder-011",
+      "topicUrdu": "بدبخت شخص نصیحت سے پہلو تہی کرے گا",
+      "topicEnglish": "The Most Wretched Will Turn Away from the Reminder",
+      "references": ["87:11"],
+      "ayahs": [
+        {
+          "reference": "87:11",
+          "arabic": "وَيَتَجَنَّبُهَا ٱلْأَشْقَى",
+          "urduMeaning": "اور اس نصیحت سے وہی دور رہے گا جو سب سے زیادہ بدبخت ہے۔",
+          "englishMeaning": "The most wretched will turn away from that reminder."
+        }
+      ],
+      "sources": [
+        "https://quran.com/87/11",
+        "https://quran.com/al-ala/translations/ur",
+        "https://quran.com/al-ala/translations/en?translations=20"
+      ]
+    },
+    {
+      "id": "ala-success-through-purification-014",
+      "topicUrdu": "اپنے آپ کو پاک کرنے والا کامیاب ہوا",
+      "topicEnglish": "Success through Purification",
+      "references": ["87:14"],
+      "ayahs": [
+        {
+          "reference": "87:14",
+          "arabic": "قَدْ أَفْلَحَ مَن تَزَكَّىٰ",
+          "urduMeaning": "یقیناً کامیاب ہوا وہ جس نے اپنے آپ کو پاک کیا۔",
+          "englishMeaning": "Successful indeed is the one who purifies themself."
+        }
+      ],
+      "sources": [
+        "https://quran.com/87/14",
+        "https://quran.com/al-ala/translations/ur",
+        "https://quran.com/al-ala/translations/en?translations=20"
+      ]
+    },
+    {
+      "id": "ala-remember-rabb-and-pray-015",
+      "topicUrdu": "اپنے رب کا نام یاد کرنا اور نماز پڑھنا",
+      "topicEnglish": "Remember Your Lord and Pray",
+      "references": ["87:15"],
+      "ayahs": [
+        {
+          "reference": "87:15",
+          "arabic": "وَذَكَرَ ٱسْمَ رَبِّهِۦ فَصَلَّىٰ",
+          "urduMeaning": "اور اپنے رب کا نام یاد کیا، پھر نماز پڑھی۔",
+          "englishMeaning": "And remember the name of their Lord, then pray."
+        }
+      ],
+      "sources": [
+        "https://quran.com/87/15",
+        "https://quran.com/al-ala/translations/ur",
+        "https://quran.com/al-ala/translations/en?translations=20"
+      ]
+    }
+  ]
 }

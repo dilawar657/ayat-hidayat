@@ -1,8 +1,30 @@
 {
-    "surahNumber":  108,
-    "surahNameArabic":  "الكوثر",
-    "surahNameEnglish":  "Al-Kawthar",
-    "ahkamat":  [
-
-                ]
+  "surahNumber": 108,
+  "surahNameArabic": "الكوثر",
+  "surahNameEnglish": "Al-Kawthar",
+  "editorialNote": {
+    "ur": "اردو اور انگریزی مفاہیم مختصر اداریاتی خلاصے ہیں، کسی شائع شدہ ترجمے کے لفظ بہ لفظ اقتباس نہیں۔ قرآنی عربی اور حوالوں کی تصدیق درج کردہ مصادر سے کی گئی ہے۔",
+    "en": "Urdu and English meanings are concise editorial renderings, not verbatim quotations from published translations. Quranic Arabic and references were checked against the listed sources."
+  },
+  "ahkamat": [
+    {
+      "id": "kawthar-pray-and-sacrifice-for-rabb-002",
+      "topicUrdu": "اپنے رب کے لیے نماز پڑھنا اور قربانی کرنا",
+      "topicEnglish": "Pray and Sacrifice for Your Lord",
+      "references": ["108:2"],
+      "ayahs": [
+        {
+          "reference": "108:2",
+          "arabic": "فَصَلِّ لِرَبِّكَ وَٱنْحَرْ",
+          "urduMeaning": "پس اپنے رب کے لیے نماز پڑھیں اور قربانی کریں۔",
+          "englishMeaning": "So pray to your Lord and offer sacrifice."
+        }
+      ],
+      "sources": [
+        "https://quran.com/108/2",
+        "https://quran.com/al-kawthar/translations/ur",
+        "https://quran.com/al-kawthar/translations/en?translations=20"
+      ]
+    }
+  ]
 }

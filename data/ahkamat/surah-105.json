@@ -1,8 +1,59 @@
 {
-    "surahNumber":  105,
-    "surahNameArabic":  "الفيل",
-    "surahNameEnglish":  "Al-Fil",
-    "ahkamat":  [
-
-                ]
+  "surahNumber": 105,
+  "surahNameArabic": "الفيل",
+  "surahNameEnglish": "Al-Fil",
+  "editorialNote": {
+    "ur": "اردو اور انگریزی مفاہیم مختصر اداریاتی خلاصے ہیں، کسی شائع شدہ ترجمے کے لفظ بہ لفظ اقتباس نہیں۔ قرآنی عربی اور حوالوں کی تصدیق درج کردہ مصادر سے کی گئی ہے۔",
+    "en": "Urdu and English meanings are concise editorial renderings, not verbatim quotations from published translations. Quranic Arabic and references were checked against the listed sources."
+  },
+  "ahkamat": [
+    {
+      "id": "fil-elephant-army-failed-plan-birds-001-005",
+      "topicUrdu": "ہاتھی والوں کا واقعہ اور ان کی تدبیر کا ناکام ہونا",
+      "topicEnglish": "The People of the Elephant and the Failure of Their Plan",
+      "references": ["105:1", "105:2", "105:3", "105:4", "105:5"],
+      "ayahs": [
+        {
+          "reference": "105:1",
+          "arabic": "أَلَمْ تَرَ كَيْفَ فَعَلَ رَبُّكَ بِأَصْحَـٰبِ ٱلْفِيلِ",
+          "urduMeaning": "کیا آپ نے نہیں دیکھا کہ آپ کے رب نے ہاتھی والوں کے ساتھ کیا کیا؟",
+          "englishMeaning": "Have you not seen how your Lord dealt with the people of the elephant?"
+        },
+        {
+          "reference": "105:2",
+          "arabic": "أَلَمْ يَجْعَلْ كَيْدَهُمْ فِى تَضْلِيلٍ",
+          "urduMeaning": "کیا اس نے ان کی تدبیر کو ناکام اور بے اثر نہیں کردیا؟",
+          "englishMeaning": "Did He not make their plan fail?"
+        },
+        {
+          "reference": "105:3",
+          "arabic": "وَأَرْسَلَ عَلَيْهِمْ طَيْرًا أَبَابِيلَ",
+          "urduMeaning": "اور ان پر جھنڈ کے جھنڈ پرندے بھیجے۔",
+          "englishMeaning": "He sent against them flocks of birds."
+        },
+        {
+          "reference": "105:4",
+          "arabic": "تَرْمِيهِم بِحِجَارَةٍ مِّن سِجِّيلٍ",
+          "urduMeaning": "وہ پرندے ان پر پکی مٹی کے کنکر پھینکتے تھے۔",
+          "englishMeaning": "The birds pelted them with stones of baked clay."
+        },
+        {
+          "reference": "105:5",
+          "arabic": "فَجَعَلَهُمْ كَعَصْفٍ مَّأْكُولٍۭ",
+          "urduMeaning": "پھر اللہ نے انہیں کھائے ہوئے بھوسے جیسا کردیا۔",
+          "englishMeaning": "Then He made them like chewed-up straw."
+        }
+      ],
+      "editorialNoteUrdu": "یہ ہاتھی والوں کے واقعے کی تاریخی روایت ہے، براہِ راست حکم نہیں۔",
+      "sources": [
+        "https://quran.com/105/1",
+        "https://quran.com/105/2",
+        "https://quran.com/105/3",
+        "https://quran.com/105/4",
+        "https://quran.com/105/5",
+        "https://quran.com/al-fil/translations/ur",
+        "https://quran.com/al-fil/translations/en?translations=20"
+      ]
+    }
+  ]
 }

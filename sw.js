@@ -1,4 +1,4 @@
-const BUILD_ID = 'e12dee5f287736c2'
+const BUILD_ID = '1fd4777a87be05d9'
 const SHELL_CACHE = `ayat-shell-${BUILD_ID}`
 const STATE_CACHE = 'ayat-offline-state-v1'
 const ACTIVE_KEY = new URL('__offline_active__', self.registration.scope).href

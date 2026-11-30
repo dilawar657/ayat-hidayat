@@ -1,8 +1,30 @@
 {
-    "surahNumber":  95,
-    "surahNameArabic":  "التين",
-    "surahNameEnglish":  "At-Tin",
-    "ahkamat":  [
-
-                ]
+  "surahNumber": 95,
+  "surahNameArabic": "التين",
+  "surahNameEnglish": "At-Tin",
+  "editorialNote": {
+    "ur": "اردو اور انگریزی مفاہیم مختصر اداریاتی خلاصے ہیں، کسی شائع شدہ ترجمے کے لفظ بہ لفظ اقتباس نہیں۔ قرآنی عربی اور حوالوں کی تصدیق درج کردہ مصادر سے کی گئی ہے۔",
+    "en": "Urdu and English meanings are concise editorial renderings, not verbatim quotations from published translations. Quranic Arabic and references were checked against the listed sources."
+  },
+  "ahkamat": [
+    {
+      "id": "tin-faith-righteous-deeds-unending-reward-006",
+      "topicUrdu": "ایمان اور نیک عمل والوں کے لیے کبھی نہ ختم ہونے والا اجر",
+      "topicEnglish": "An Unending Reward for Those Who Believe and Do Good",
+      "references": ["95:6"],
+      "ayahs": [
+        {
+          "reference": "95:6",
+          "arabic": "إِلَّا ٱلَّذِينَ ءَامَنُوا۟ وَعَمِلُوا۟ ٱلصَّـٰلِحَـٰتِ فَلَهُمْ أَجْرٌ غَيْرُ مَمْنُونٍ",
+          "urduMeaning": "مگر جو ایمان لائے اور نیک عمل کرتے رہے، ان کے لیے ایسا اجر ہے جو کبھی ختم یا منقطع نہیں ہوگا۔",
+          "englishMeaning": "Those who believe and do righteous deeds will have a reward that never ends."
+        }
+      ],
+      "sources": [
+        "https://quran.com/95/6",
+        "https://quran.com/at-tin/translations/ur",
+        "https://quran.com/at-tin/translations/en?translations=20"
+      ]
+    }
+  ]
 }
