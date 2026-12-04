@@ -170,7 +170,12 @@ async function exportCollection(testCase) {
 try {
   await command('Runtime.enable')
   await command('Log.enable')
+  await command('Network.enable')
   await command('Page.enable')
+  await command('Network.emulateNetworkConditions', { offline: false, latency: 0, downloadThroughput: -1, uploadThroughput: -1, connectionType: 'wifi' })
+  await command('Log.clear')
+  consoleErrors.length = 0
+  runtimeErrors.length = 0
   await command('Emulation.setDeviceMetricsOverride', { width: 1440, height: 1000, deviceScaleFactor: 1, mobile: false })
   await command('Page.setDownloadBehavior', { behavior: 'allow', downloadPath: outputDirectory })
   await evaluate("localStorage.removeItem('locale')", false)

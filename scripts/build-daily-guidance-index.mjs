@@ -74,7 +74,8 @@ const offlineFiles = [
 ]
 const hash = createHash('sha256')
 for (const file of ['index.html', 'app.js', 'styles.css', 'pwa-client.js', 'manifest.webmanifest', 'favicon.svg', 'icons/ayat-icon-192.svg', 'icons/ayat-icon-512.svg', 'icons/ayat-icon-maskable.svg', 'vendor/pdfmake.min.js', 'vendor/fonts-vfs.js', 'scripts/sw-template.js', ...offlineFiles]) {
-  hash.update(file).update('\0').update(await readFile(join(root, file)))
+  const contents = await readFile(join(root, file), 'utf8')
+  hash.update(file).update('\0').update(contents.replace(/\r\n/g, '\n'))
 }
 const buildId = hash.digest('hex').slice(0, 16)
 const offlineManifest = JSON.stringify({ version: buildId, files: offlineFiles }, null, 2) + '\n'
