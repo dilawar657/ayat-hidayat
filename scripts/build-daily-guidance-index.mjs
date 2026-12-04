@@ -69,11 +69,11 @@ await writeFile(join(dataDirectory, 'daily-guidance-index.json'), output, 'utf8'
 process.stdout.write(`Generated Daily Guidance index: ${records.length} records, ${Buffer.byteLength(output)} bytes.\n`)
 
 const offlineFiles = [
-  'data/surahs.json', 'data/duas.json', 'data/topics.json', 'data/daily-guidance-index.json',
+  'data/surahs.json', 'data/duas.json', 'data/duas-in-salah.json', 'data/topics.json', 'data/daily-guidance-index.json',
   ...surahs.map((surah) => `data/ahkamat/surah-${surah.number}.json`)
 ]
 const hash = createHash('sha256')
-for (const file of ['index.html', 'app.js', 'styles.css', 'pwa-client.js', 'manifest.webmanifest', 'favicon.svg', 'icons/ayat-icon-192.svg', 'icons/ayat-icon-512.svg', 'icons/ayat-icon-maskable.svg', 'scripts/sw-template.js', ...offlineFiles]) {
+for (const file of ['index.html', 'app.js', 'styles.css', 'pwa-client.js', 'manifest.webmanifest', 'favicon.svg', 'icons/ayat-icon-192.svg', 'icons/ayat-icon-512.svg', 'icons/ayat-icon-maskable.svg', 'vendor/pdfmake.min.js', 'vendor/fonts-vfs.js', 'scripts/sw-template.js', ...offlineFiles]) {
   hash.update(file).update('\0').update(await readFile(join(root, file)))
 }
 const buildId = hash.digest('hex').slice(0, 16)

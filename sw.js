@@ -1,11 +1,12 @@
-const BUILD_ID = '1fd4777a87be05d9'
+const BUILD_ID = 'cdbcb048779ed224'
 const SHELL_CACHE = `ayat-shell-${BUILD_ID}`
 const STATE_CACHE = 'ayat-offline-state-v1'
 const ACTIVE_KEY = new URL('__offline_active__', self.registration.scope).href
 const OFFLINE_MANIFEST_URL = new URL('data/offline-manifest.json', self.registration.scope).href
 const SHELL_FILES = [
   './', 'index.html', 'styles.css', 'app.js', 'pwa-client.js', 'manifest.webmanifest',
-  'favicon.svg', 'icons/ayat-icon-192.svg', 'icons/ayat-icon-512.svg', 'icons/ayat-icon-maskable.svg'
+  'favicon.svg', 'icons/ayat-icon-192.svg', 'icons/ayat-icon-512.svg', 'icons/ayat-icon-maskable.svg',
+  'vendor/pdfmake.min.js', 'vendor/fonts-vfs.js'
 ]
 
 self.addEventListener('install', (event) => {
@@ -43,12 +44,56 @@ async function validJsonResponse(response) {
   try { await response.clone().json(); return true } catch { return false }
 }
 
+function isRecord(value) {
+  return value !== null && typeof value === 'object' && !Array.isArray(value)
+}
+
+function hasTextFields(value, fields) {
+  return isRecord(value) && fields.every((field) => typeof value[field] === 'string' && value[field].trim())
+}
+
+function isValidDuasInSalah(data) {
+  if (!isRecord(data) ||
+      !hasTextFields(data.title, ['en', 'ur', 'ar']) ||
+      !hasTextFields(data.sourceNote, ['en', 'ur']) ||
+      !Array.isArray(data.positions) ||
+      data.positions.length !== 7) return false
+
+  const supplicationIds = new Set()
+  return data.positions.every((position, index) => {
+    if (!isRecord(position) ||
+        position.number !== index + 1 ||
+        !hasTextFields(position.title, ['en', 'ur', 'ar']) ||
+        !hasTextFields(position.timing, ['en', 'ur']) ||
+        !Array.isArray(position.supplications) ||
+        !position.supplications.length) return false
+
+    return position.supplications.every((supplication) => {
+      if (!isRecord(supplication) ||
+          !hasTextFields(supplication, ['id', 'arabic', 'transliteration', 'english', 'urdu', 'classification']) ||
+          !hasTextFields(supplication.context, ['en', 'ur']) ||
+          !Array.isArray(supplication.references) ||
+          !supplication.references.length ||
+          supplication.references.some((reference) =>
+            !hasTextFields(reference, ['collection', 'number']) ||
+            (reference.url !== undefined && (typeof reference.url !== 'string' || !reference.url.trim())),
+          ) ||
+          !(supplication.option === null || hasTextFields(supplication.option, ['en', 'ur'])) ||
+          supplicationIds.has(supplication.id)) return false
+
+      supplicationIds.add(supplication.id)
+      return true
+    })
+  })
+}
+
 async function validateContentFile(path, response) {
   if (!await validJsonResponse(response)) return false
   let data
   try { data = await response.clone().json() } catch { return false }
   if (path === 'data/surahs.json') return Array.isArray(data) && data.length === 114
   if (path === 'data/duas.json') return Array.isArray(data.categories) && data.categories.length > 0 && Array.isArray(data.duas)
+  if (path === 'data/duas-in-salah.json') return isValidDuasInSalah(data)
   if (path === 'data/topics.json') return Array.isArray(data.topics) && data.topics.length === 12
   if (path === 'data/daily-guidance-index.json') return data.version === 1 && Array.isArray(data.records)
   const match = path.match(/^data\/ahkamat\/surah-(\d+)\.json$/)

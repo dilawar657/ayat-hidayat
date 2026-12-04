@@ -1,8 +1,87 @@
 {
-    "surahNumber":  52,
-    "surahNameArabic":  "الطور",
-    "surahNameEnglish":  "At-Tur",
-    "ahkamat":  [
-
-                ]
+  "surahNumber": 52,
+  "surahNameArabic": "الطور",
+  "surahNameEnglish": "At-Tur",
+  "editorialNote": {
+    "ur": "اردو اور انگریزی عبارتیں ویب سائٹ کے لیے فراہم کردہ مفاہیم ہیں، شائع شدہ تراجم کے لفظ بہ لفظ اقتباسات نہیں۔ قرآنی عربی، آیات کے حوالوں اور مفاہیم کی درج کردہ مصادر سے جانچ کی گئی ہے۔",
+    "en": "Urdu and English text are meanings prepared for this website, not verbatim quotations from published translations. Quranic Arabic, verse references, and meanings were checked against the listed sources."
+  },
+  "ahkamat": [
+    {
+      "id": "tur-woe-to-deniers-011",
+      "topicUrdu": "قیامت کے دن جھٹلانے والوں کے لیے بربادی ہے۔",
+      "topicEnglish": "Woe on the Day of Judgment to the Deniers",
+      "references": ["52:11"],
+      "ayahs": [
+        {
+          "reference": "52:11",
+          "arabic": "فَوَيْلٌ يَوْمَئِذٍ لِّلْمُكَذِّبِينَ ١١",
+          "urduMeaning": "پس اس دن جھٹلانے والوں کے لیے بربادی ہے۔",
+          "englishMeaning": "Woe on that Day to those who deny the truth."
+        }
+      ],
+      "sources": [
+        "https://quran.com/52/11",
+        "https://quran.com/at-tur/translations/ur",
+        "https://quran.com/at-tur/translations/en"
+      ]
+    },
+    {
+      "id": "tur-righteous-gardens-and-bliss-017",
+      "topicUrdu": "متقی لوگ باغات اور نعمتوں میں ہوں گے۔",
+      "topicEnglish": "The Righteous Will Be in Gardens and Bliss",
+      "references": ["52:17"],
+      "ayahs": [
+        {
+          "reference": "52:17",
+          "arabic": "إِنَّ ٱلْمُتَّقِينَ فِي جَنَّٰتٍ وَنَعِيمٍ ١٧",
+          "urduMeaning": "بے شک متقی لوگ باغوں اور نعمتوں میں ہوں گے۔",
+          "englishMeaning": "Indeed, the righteous will be in Gardens and bliss."
+        }
+      ],
+      "sources": [
+        "https://quran.com/52/17",
+        "https://quran.com/at-tur/translations/ur",
+        "https://quran.com/at-tur/translations/en"
+      ]
+    },
+    {
+      "id": "tur-glorify-lord-when-rising-048",
+      "topicUrdu": "جب آپ کھڑے ہوں تو اپنے رب کی حمد کے ساتھ اس کی تسبیح کریں۔",
+      "topicEnglish": "Glorify Your Lord with Praise When You Rise",
+      "references": ["52:48"],
+      "ayahs": [
+        {
+          "reference": "52:48",
+          "arabic": "وَٱصْبِرْ لِحُكْمِ رَبِّكَ فَإِنَّكَ بِأَعْيُنِنَا ۖ وَسَبِّحْ بِحَمْدِ رَبِّكَ حِينَ تَقُومُ ٤٨",
+          "urduMeaning": "اپنے رب کے فیصلے کے لیے صبر کریں، کیونکہ آپ ہماری نگاہ میں ہیں؛ اور جب آپ کھڑے ہوں تو اپنے رب کی حمد کے ساتھ اس کی تسبیح کریں۔",
+          "englishMeaning": "Be patient with your Lord's decree, for you are under Our watchful care; and glorify your Lord with praise when you rise."
+        }
+      ],
+      "sources": [
+        "https://quran.com/52/48",
+        "https://quran.com/at-tur/translations/ur",
+        "https://quran.com/at-tur/translations/en"
+      ]
+    },
+    {
+      "id": "tur-glorify-lord-night-and-fading-stars-049",
+      "topicUrdu": "رات کے ایک حصے میں بھی اپنے رب کی تسبیح کریں، اور ستاروں کے غروب ہونے کے وقت بھی۔",
+      "topicEnglish": "Glorify Your Lord During the Night and at the Fading of the Stars",
+      "references": ["52:49"],
+      "ayahs": [
+        {
+          "reference": "52:49",
+          "arabic": "وَمِنَ ٱلَّيْلِ فَسَبِّحْهُ وَإِدْبَٰرَ ٱلنُّجُومِ ٤٩",
+          "urduMeaning": "رات کے ایک حصے میں بھی اس کی تسبیح کریں، اور ستاروں کے غروب ہونے کے وقت بھی۔",
+          "englishMeaning": "Glorify Him during part of the night and at the fading of the stars."
+        }
+      ],
+      "sources": [
+        "https://quran.com/52/49",
+        "https://quran.com/at-tur/translations/ur",
+        "https://quran.com/at-tur/translations/en"
+      ]
+    }
+  ]
 }

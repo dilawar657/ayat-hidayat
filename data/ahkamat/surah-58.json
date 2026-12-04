@@ -1,8 +1,174 @@
 {
-    "surahNumber":  58,
-    "surahNameArabic":  "المجادلة",
-    "surahNameEnglish":  "Al-Mujadilah",
-    "ahkamat":  [
-
-                ]
+  "surahNumber": 58,
+  "surahNameArabic": "المجادلة",
+  "surahNameEnglish": "Al-Mujadilah",
+  "editorialNote": {
+    "ur": "اردو اور انگریزی عبارتیں ویب سائٹ کے لیے فراہم کردہ مفاہیم ہیں، شائع شدہ تراجم کے لفظ بہ لفظ اقتباسات نہیں۔ قرآنی عربی، آیات کے حوالوں اور مفاہیم کی درج کردہ مصادر سے جانچ کی گئی ہے۔",
+    "en": "Urdu and English text are meanings prepared for this website, not verbatim quotations from published translations. Quranic Arabic, verse references, and meanings were checked against the listed sources."
+  },
+  "ahkamat": [
+    {
+      "id": "mujadila-zihar-wives-not-mothers-002",
+      "topicUrdu": "اپنی بیویوں کو مائیں نہ کہہ بیٹھو۔",
+      "topicEnglish": "Do Not Declare Your Wives to Be Your Mothers",
+      "references": ["58:2"],
+      "ayahs": [
+        {
+          "reference": "58:2",
+          "arabic": "ٱلَّذِينَ يُظَٰهِرُونَ مِنكُم مِّن نِّسَآئِهِم مَّا هُنَّ أُمَّهَٰتِهِمْ ۖ إِنْ أُمَّهَٰتُهُمْ إِلَّا ٱلَّٰٓـِٔي وَلَدْنَهُمْ ۚ وَإِنَّهُمْ لَيَقُولُونَ مُنكَرًا مِّنَ ٱلْقَوْلِ وَزُورًا ۚ وَإِنَّ ٱللَّهَ لَعَفُوٌّ غَفُورٌ ٢",
+          "urduMeaning": "تم میں سے جو لوگ اپنی بیویوں سے ظہار کرتے ہیں، ان کی بیویاں ان کی مائیں نہیں؛ ان کی مائیں تو وہی ہیں جنہوں نے انہیں جنا ہے۔ وہ یقیناً ناپسندیدہ اور جھوٹی بات کہتے ہیں، اور بے شک اللہ بہت معاف کرنے والا، بخشنے والا ہے۔",
+          "englishMeaning": "Those among you who declare their wives to be like their mothers should know that their wives are not their mothers; their mothers are only those who gave birth to them. They utter something abhorrent and false, yet Allah is surely Pardoning and Forgiving."
+        }
+      ],
+      "editorialNoteUrdu": "یہ آیت ظہار کے بارے میں ہے؛ اگلی آیات اس کے بعد رجوع کرنے کی صورت میں کفارے کی تفصیل دیتی ہیں۔",
+      "sources": [
+        "https://quran.com/58/2",
+        "https://quran.com/al-mujadila/translations/ur",
+        "https://quran.com/al-mujadila/translations/en"
+      ]
+    },
+    {
+      "id": "mujadila-zihar-kaffarah-003-004",
+      "topicUrdu": "جو لوگ اپنی بیویوں سے ظہار کر بیٹھیں اور پھر اپنی کہی ہوئی بات سے رجوع کرنا چاہیں، ان کے لیے کفارہ مقرر ہے: ایک غلام آزاد کرنا؛ اگر اس کی استطاعت نہ ہو تو مسلسل دو ماہ کے روزے رکھنا؛ اور اگر اس کی بھی استطاعت نہ ہو تو ساٹھ مسکینوں کو کھانا کھلانا۔",
+      "topicEnglish": "The Prescribed Expiation for Zihar, in Its Stated Order",
+      "references": ["58:3-4"],
+      "ayahs": [
+        {
+          "reference": "58:3",
+          "arabic": "وَٱلَّذِينَ يُظَٰهِرُونَ مِن نِّسَآئِهِمْ ثُمَّ يَعُودُونَ لِمَا قَالُوا۟ فَتَحْرِيرُ رَقَبَةٍ مِّن قَبْلِ أَن يَتَمَآسَّا ۚ ذَٰلِكُمْ تُوعَظُونَ بِهِۦ ۚ وَٱللَّهُ بِمَا تَعْمَلُونَ خَبِيرٌ ٣",
+          "urduMeaning": "جو لوگ اپنی بیویوں سے ظہار کریں، پھر اپنی کہی ہوئی بات سے رجوع کرنا چاہیں، وہ دونوں کے ایک دوسرے کو چھونے سے پہلے ایک غلام آزاد کریں۔ اس کے ذریعے تمہیں نصیحت کی جاتی ہے، اور اللہ تمہارے اعمال سے باخبر ہے۔",
+          "englishMeaning": "Those who make zihar against their wives and then wish to retract what they said must free a slave before the two touch one another. This is an admonition for you, and Allah is fully aware of what you do."
+        },
+        {
+          "reference": "58:4",
+          "arabic": "فَمَن لَّمْ يَجِدْ فَصِيَامُ شَهْرَيْنِ مُتَتَابِعَيْنِ مِن قَبْلِ أَن يَتَمَآسَّا ۖ فَمَن لَّمْ يَسْتَطِعْ فَإِطْعَامُ سِتِّينَ مِسْكِينًا ۚ ذَٰلِكَ لِتُؤْمِنُوا بِٱللَّهِ وَرَسُولِهِۦ ۚ وَتِلْكَ حُدُودُ ٱللَّهِ ۗ وَلِلْكَٰفِرِينَ عَذَابٌ أَلِيمٌ ٤",
+          "urduMeaning": "پھر جسے غلام میسر نہ ہو، وہ دونوں کے ایک دوسرے کو چھونے سے پہلے مسلسل دو ماہ کے روزے رکھے؛ اور جو اس کی استطاعت نہ رکھے، وہ ساٹھ مسکینوں کو کھانا کھلائے۔ یہ اللہ اور اس کے رسول پر ایمان قائم رکھنے کے لیے ہے۔ یہ اللہ کی مقرر کردہ حدیں ہیں، اور منکروں کے لیے دردناک عذاب ہے۔",
+          "englishMeaning": "If someone cannot find a slave, they must fast for two consecutive months before the couple touch one another. If they are unable to do that, they must feed sixty needy people. This is so that you believe in Allah and His Messenger. These are Allah's limits, and the disbelievers will have a painful punishment."
+        }
+      ],
+      "editorialNoteUrdu": "آیات کفارے کی ترتیب اور شرائط واضح کرتی ہیں: پہلے غلام آزاد کرنا، اس کی استطاعت نہ ہو تو مسلسل دو ماہ کے روزے، اور ان کی استطاعت نہ ہو تو ساٹھ مسکینوں کو کھانا کھلانا۔",
+      "sources": [
+        "https://quran.com/58/3",
+        "https://quran.com/58/4",
+        "https://quran.com/al-mujadila/translations/ur",
+        "https://quran.com/al-mujadila/translations/en"
+      ]
+    },
+    {
+      "id": "mujadila-private-talk-righteousness-taqwa-009",
+      "topicUrdu": "گناہ، زیادتی اور رسول اللہ ﷺ کی نافرمانی کی باتوں کے لیے سرگوشیاں نہ کرو؛ نیکی اور تقویٰ کی باتوں کے لیے سرگوشی کرو۔",
+      "topicEnglish": "Keep Private Conversations Away from Sin and Disobedience",
+      "references": ["58:9"],
+      "ayahs": [
+        {
+          "reference": "58:9",
+          "arabic": "يَٰٓأَيُّهَا ٱلَّذِينَ ءَامَنُوٓا إِذَا تَنَٰجَيْتُمْ فَلَا تَتَنَٰجَوْا بِٱلْإِثْمِ وَٱلْعُدْوَٰنِ وَمَعْصِيَتِ ٱلرَّسُولِ وَتَنَٰجَوْا بِٱلْبِرِّ وَٱلتَّقْوَىٰ ۖ وَٱتَّقُوا ٱللَّهَ ٱلَّذِيٓ إِلَيْهِ تُحْشَرُونَ ٩",
+          "urduMeaning": "اے ایمان والو! جب تم آپس میں پوشیدہ بات کرو تو گناہ، زیادتی اور رسول کی نافرمانی کی بات نہ کرو، بلکہ نیکی اور تقویٰ کی بات کرو۔ اللہ سے ڈرو، جس کے حضور تم سب جمع کیے جاؤ گے۔",
+          "englishMeaning": "O believers, when you converse privately, do not discuss sin, aggression, or disobedience to the Messenger; rather, speak of goodness and righteousness. Be mindful of Allah, to whom you will all be gathered."
+        }
+      ],
+      "sources": [
+        "https://quran.com/58/9",
+        "https://quran.com/al-mujadila/translations/ur",
+        "https://quran.com/al-mujadila/translations/en"
+      ]
+    },
+    {
+      "id": "mujadila-believers-trust-allah-010",
+      "topicUrdu": "اہلِ ایمان اللہ ہی پر توکل کریں۔",
+      "topicEnglish": "Believers Should Place Their Trust in Allah",
+      "references": ["58:10"],
+      "ayahs": [
+        {
+          "reference": "58:10",
+          "arabic": "إِنَّمَا ٱلنَّجْوَىٰ مِنَ ٱلشَّيْطَٰنِ لِيَحْزُنَ ٱلَّذِينَ ءَامَنُوا وَلَيْسَ بِضَآرِّهِمْ شَيْـًٔا إِلَّا بِإِذْنِ ٱللَّهِ ۚ وَعَلَى ٱللَّهِ فَلْيَتَوَكَّلِ ٱلْمُؤْمِنُونَ ١٠",
+          "urduMeaning": "بری سرگوشی شیطان کی طرف سے ہے تاکہ وہ ایمان والوں کو رنجیدہ کرے، حالانکہ اللہ کے اذن کے بغیر وہ انہیں کچھ نقصان نہیں پہنچا سکتی۔ پس اہلِ ایمان اللہ ہی پر بھروسا کریں۔",
+          "englishMeaning": "Evil private counsel is from Satan, intended to grieve the believers; yet it cannot harm them except by Allah's permission. So let the believers place their trust in Allah."
+        }
+      ],
+      "sources": [
+        "https://quran.com/58/10",
+        "https://quran.com/al-mujadila/translations/ur",
+        "https://quran.com/al-mujadila/translations/en"
+      ]
+    },
+    {
+      "id": "mujadila-prayer-zakat-obedience-013",
+      "topicUrdu": "نماز قائم کرو، زکوٰۃ ادا کرو، اور اللہ اور اس کے رسول کی اطاعت کرو۔",
+      "topicEnglish": "Establish Prayer, Give Zakat, and Obey Allah and His Messenger",
+      "references": ["58:13"],
+      "ayahs": [
+        {
+          "reference": "58:13",
+          "arabic": "ءَأَشْفَقْتُمْ أَن تُقَدِّمُوا بَيْنَ يَدَيْ نَجْوَىٰكُمْ صَدَقَٰتٍ ۚ فَإِذْ لَمْ تَفْعَلُوا وَتَابَ ٱللَّهُ عَلَيْكُمْ فَأَقِيمُوا ٱلصَّلَوٰةَ وَءَاتُوا ٱلزَّكَوٰةَ وَأَطِيعُوا ٱللَّهَ وَرَسُولَهُۥ ۚ وَٱللَّهُ خَبِيرٌ بِمَا تَعْمَلُونَ ١٣",
+          "urduMeaning": "کیا تم اس بات سے ڈر گئے کہ اپنی سرگوشی سے پہلے صدقہ پیش کرو؟ جب تم نے ایسا نہ کیا اور اللہ نے تم پر مہربانی فرمائی تو نماز قائم کرو، زکوٰۃ ادا کرو، اور اللہ اور اس کے رسول کی اطاعت کرو۔ اللہ تمہارے اعمال سے باخبر ہے۔",
+          "englishMeaning": "Were you afraid to give charity before your private consultation? Since you did not do so and Allah has turned to you in mercy, establish prayer, give zakat, and obey Allah and His Messenger. Allah is fully aware of what you do."
+        }
+      ],
+      "sources": [
+        "https://quran.com/58/13",
+        "https://quran.com/al-mujadila/translations/ur",
+        "https://quran.com/al-mujadila/translations/en"
+      ]
+    },
+    {
+      "id": "mujadila-oaths-as-shield-obstructing-path-016",
+      "topicUrdu": "اپنی قسموں کو ڈھال نہ بناؤ۔",
+      "topicEnglish": "Do Not Use Oaths as a Shield",
+      "references": ["58:16"],
+      "ayahs": [
+        {
+          "reference": "58:16",
+          "arabic": "ٱتَّخَذُوٓا أَيْمَٰنَهُمْ جُنَّةً فَصَدُّوا عَن سَبِيلِ ٱللَّهِ فَلَهُمْ عَذَابٌ مُّهِينٌ ١٦",
+          "urduMeaning": "انہوں نے اپنی قسموں کو ڈھال بنا رکھا ہے اور اس طرح اللہ کی راہ سے روکتے ہیں؛ ان کے لیے رسوا کرنے والا عذاب ہے۔",
+          "englishMeaning": "They have made their oaths a shield and hindered others from Allah's path; they will have a humiliating punishment."
+        }
+      ],
+      "editorialNoteUrdu": "یہ آیت ایسے لوگوں کا طرزِ عمل بیان کرتی ہے جو اپنی قسموں کو اللہ کی راہ سے روکنے کے لیے ڈھال بناتے ہیں۔",
+      "sources": [
+        "https://quran.com/58/16",
+        "https://quran.com/al-mujadila/translations/ur",
+        "https://quran.com/al-mujadila/translations/en"
+      ]
+    },
+    {
+      "id": "mujadila-defy-allah-messenger-humiliated-020",
+      "topicUrdu": "جو لوگ اللہ اور اس کے رسول کی مخالفت کرتے ہیں، وہ ذلیل ترین لوگوں میں ہوں گے۔",
+      "topicEnglish": "Those Who Defy Allah and His Messenger Will Be Among the Most Humiliated",
+      "references": ["58:20"],
+      "ayahs": [
+        {
+          "reference": "58:20",
+          "arabic": "إِنَّ ٱلَّذِينَ يُحَآدُّونَ ٱللَّهَ وَرَسُولَهُۥٓ أُو۟لَٰٓئِكَ فِي ٱلْأَذَلِّينَ ٢٠",
+          "urduMeaning": "بے شک جو لوگ اللہ اور اس کے رسول کی مخالفت کرتے ہیں، وہ ذلیل ترین لوگوں میں ہوں گے۔",
+          "englishMeaning": "Indeed, those who defy Allah and His Messenger will be among the most humbled."
+        }
+      ],
+      "sources": [
+        "https://quran.com/58/20",
+        "https://quran.com/al-mujadila/translations/ur",
+        "https://quran.com/al-mujadila/translations/en"
+      ]
+    },
+    {
+      "id": "mujadila-believers-not-loyal-to-defiers-022",
+      "topicUrdu": "جو لوگ حقیقتاً اللہ پر ایمان رکھتے ہیں، وہ اللہ اور اس کے رسول کی مخالفت کرنے والوں سے محبت نہیں رکھتے، خواہ وہ ان کے قریبی رشتہ دار ہی کیوں نہ ہوں۔",
+      "topicEnglish": "True Believers Do Not Show Loyalty to Those Who Defy Allah and His Messenger",
+      "references": ["58:22"],
+      "ayahs": [
+        {
+          "reference": "58:22",
+          "arabic": "لَّا تَجِدُ قَوْمًا يُؤْمِنُونَ بِٱللَّهِ وَٱلْيَوْمِ ٱلْـَٔاخِرِ يُوَآدُّونَ مَنْ حَآدَّ ٱللَّهَ وَرَسُولَهُۥ وَلَوْ كَانُوٓا ءَابَآءَهُمْ أَوْ أَبْنَآءَهُمْ أَوْ إِخْوَٰنَهُمْ أَوْ عَشِيرَتَهُمْ ۚ أُو۟لَٰٓئِكَ كَتَبَ فِي قُلُوبِهِمُ ٱلْإِيمَٰنَ وَأَيَّدَهُم بِرُوحٍ مِّنْهُ ۖ وَيُدْخِلُهُمْ جَنَّٰتٍ تَجْرِي مِن تَحْتِهَا ٱلْأَنْهَٰرُ خَٰلِدِينَ فِيهَا ۚ رَضِيَ ٱللَّهُ عَنْهُمْ وَرَضُوا عَنْهُ ۚ أُو۟لَٰٓئِكَ حِزْبُ ٱللَّهِ ۚ أَلَآ إِنَّ حِزْبَ ٱللَّهِ هُمُ ٱلْمُفْلِحُونَ ٢٢",
+          "urduMeaning": "آپ ایسے لوگوں کو نہیں پائیں گے جو اللہ اور آخرت پر ایمان رکھتے ہوں اور ان لوگوں سے دلی محبت رکھتے ہوں جو اللہ اور اس کے رسول کی مخالفت کرتے ہیں، خواہ وہ ان کے باپ، بیٹے، بھائی یا قریبی خاندان والے ہوں۔ اللہ نے ایسے لوگوں کے دلوں میں ایمان ثبت کر دیا ہے اور اپنی طرف سے روح کے ذریعے ان کی مدد کی ہے۔ وہ انہیں ایسی جنتوں میں داخل کرے گا جن کے نیچے نہریں بہتی ہیں، جہاں وہ ہمیشہ رہیں گے۔ اللہ ان سے راضی ہے اور وہ اللہ سے راضی ہیں۔ یہی اللہ کا گروہ ہے؛ یقیناً اللہ کا گروہ ہی کامیاب ہے۔",
+          "englishMeaning": "You will not find people who truly believe in Allah and the Last Day showing affection to those who oppose Allah and His Messenger, even if they are their fathers, sons, brothers, or close relatives. Allah has inscribed faith in their hearts and strengthened them with a spirit from Him. He will admit them to Gardens under which rivers flow, where they will remain forever. Allah is pleased with them and they are pleased with Him. They are the party of Allah; surely the party of Allah will succeed."
+        }
+      ],
+      "editorialNoteUrdu": "یہ آیت اللہ اور آخرت پر ایمان رکھنے والوں اور اللہ و رسول کی مخالفت کرنے والوں کے درمیان وفاداری اور دلی محبت کے بارے میں ہے؛ اس کے بیان کو ہر غیر مسلم یا ہر خاندانی اختلاف پر عمومی حکم نہ بنایا جائے۔",
+      "sources": [
+        "https://quran.com/58/22",
+        "https://quran.com/al-mujadila/translations/ur",
+        "https://quran.com/al-mujadila/translations/en"
+      ]
+    }
+  ]
 }

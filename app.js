@@ -170,6 +170,18 @@
       loadingError: 'The Surah content could not be loaded. Please try again later.',
       dataError: 'Surah information could not be loaded. Check that the local JSON file is available.',
       duasTitle: 'Prophetic Duas',
+      salahDuas: 'Duas in Salah',
+      salahDuasUrdu: 'نماز میں مسنون دعائیں',
+      salahDuasTitle: 'Duas in Salah | نماز میں مسنون دعائیں',
+      salahDuasDescription: 'Seven positions in prayer, in the order they occur, with Arabic, transliteration, meanings and supporting references.',
+      salahPosition: 'Position',
+      salahTiming: 'When to recite',
+      salahOption: 'Option',
+      salahDirectory: 'Browse all seven positions',
+      salahBack: 'All positions',
+      salahShare: 'Share / Copy',
+      loadingSalahDuas: 'Loading Duas in Salah…',
+      loadSalahError: 'Duas in Salah could not be loaded. Please try again later.',
       loadingDuas: 'Loading supplications…',
       duasTagline: 'Supplications taught by the Messenger ﷺ or recited by him',
       duasDescription: 'Explore supplications from the Quran and narrations, with attribution and source details kept distinct.',
@@ -194,6 +206,17 @@
       noDuaMatchesText: 'Try a different search or category.',
       backToDuas: 'All Prophetic Duas',
       loadDuasError: 'The dua collection could not be loaded. Please try again later.'
+      ,
+      shareCompleteCollection: 'Share Complete Collection',
+      collectionTitle: 'Collection',
+      includedEntries: 'included entries',
+      downloadPdf: 'Download PDF',
+      createPosters: 'Create PNG Posters',
+      shareCollection: 'Share Collection',
+      generatingCollection: 'Generating collection…',
+      collectionReady: 'Collection is ready.',
+      collectionError: 'The collection could not be generated.',
+      posterDownloads: 'Download poster',
     },
     ur: {
       home: 'صفحۂ اول',
@@ -364,6 +387,18 @@
       loadingError: 'سورت کا مواد لوڈ نہیں ہو سکا۔ براہِ کرم بعد میں دوبارہ کوشش کریں۔',
       dataError: 'سورتوں کی معلومات لوڈ نہیں ہو سکیں۔ مقامی JSON فائل کی دستیابی چیک کریں۔',
       duasTitle: 'أدعية نبوية — نبوی دعائیں',
+      salahDuas: 'نماز کی دعائیں',
+      salahDuasUrdu: 'نماز میں مسنون دعائیں',
+      salahDuasTitle: 'Duas in Salah | نماز میں مسنون دعائیں',
+      salahDuasDescription: 'نماز کی وہ سات پوزیشنیں جو وقوع کے ترتیب سے ہیں، عربی متن، تلفظ، معنی اور حوالوں کے ساتھ۔',
+      salahPosition: 'مقام',
+      salahTiming: 'پڑھنے کا وقت',
+      salahOption: 'انتخاب',
+      salahDirectory: 'ساتوں مقامات دیکھیں',
+      salahBack: 'تمام مقامات',
+      salahShare: 'شیئر / نقل',
+      loadingSalahDuas: 'نماز کی دعائیں لوڈ ہو رہی ہیں…',
+      loadSalahError: 'نماز کی دعائیں لوڈ نہیں ہو سکتیں۔ براہِ کرم بعد میں دوبارہ کوشش کریں۔',
       loadingDuas: 'دعائیں لوڈ ہو رہی ہیں…',
       duasTagline: 'دعائیں جو رسول اللہ ﷺ نے سکھائیں یا خود پڑھیں',
       duasDescription: 'قرآن اور روایات کی دعائیں، واضح نسبت اور ماخذ کے ساتھ ملاحظہ کریں۔',
@@ -388,11 +423,23 @@
       noDuaMatchesText: 'دوسری عبارت یا قسم سے تلاش کریں۔',
       backToDuas: 'تمام نبوی دعائیں',
       loadDuasError: 'دعاؤں کا مجموعہ لوڈ نہیں ہو سکا۔ براہِ کرم بعد میں دوبارہ کوشش کریں۔'
+      ,
+      shareCompleteCollection: 'مکمل مجموعہ شیئر کریں',
+      collectionTitle: 'مجموعہ',
+      includedEntries: 'مدرج اندراجات',
+      downloadPdf: 'PDF ڈاؤن لوڈ کریں',
+      createPosters: 'PNG پوسٹر بنائیں',
+      shareCollection: 'مجموعہ شیئر کریں',
+      generatingCollection: 'مجموعہ تیار ہو رہا ہے…',
+      collectionReady: 'مجموعہ تیار ہے۔',
+      collectionError: 'مجموعہ تیار نہیں ہو سکا۔',
+      posterDownloads: 'پوسٹر ڈاؤن لوڈ کریں'
     }
   }
 
   let surahs = []
   let duasData = null
+  let salahData = null
   let topicsData = null
   let searchIndexPromise = null
   const surahDataCache = new Map()
@@ -430,6 +477,9 @@
   const communityUrl = 'https://chat.whatsapp.com/G59zMmNWFcD20steVXYVvA'
   let locale = 'en'
   let renderId = 0
+  let activeCollection = null
+  let pdfLibraryPromise = null
+  let posterFontsPromise = null
 
   const escapeHtml = (value) => String(value ?? '').replace(/[&<>"']/g, (char) => ({
     '&': '&amp;',
@@ -510,6 +560,7 @@
         <a href="${routeHref('surahs')}" data-route="surahs">${text.surahs}</a>
         <a href="${routeHref('topics')}" data-route="topics">${text.topics}</a>
         <a href="${routeHref('duas')}" data-route="duas"><span lang="ar" dir="rtl">أدعية نبوية</span><span class="nav-dua-divider" aria-hidden="true"> | </span>${text.duas}</a>
+        <a href="${routeHref('duas-in-salah')}" data-route="duas-in-salah">${text.salahDuas}</a>
         <a href="${routeHref('purpose')}" data-route="purpose">${text.purpose}</a>
         <a href="${routeHref('about')}" data-route="about">${text.about}</a>
         <a class="main-nav-search" href="${routeHref('search')}" data-route="search">⌕ ${text.commandmentSearch}</a>
@@ -532,6 +583,7 @@
         <a href="${routeHref('search')}" data-route="search">⌕ ${text.commandmentSearch}</a>
         <a href="${routeHref('topics')}" data-route="topics">${text.topics}</a>
         <a href="${routeHref('duas')}"><span lang="ar" dir="rtl">أدعية نبوية</span><span class="nav-dua-divider" aria-hidden="true"> | </span>${text.duas}</a>
+        <a href="${routeHref('duas-in-salah')}">${text.salahDuas}</a>
         <a href="${routeHref('purpose')}">${text.purpose}</a>
         <a href="${routeHref('about')}">${text.about}</a>
         <a href="${routeHref('dedication')}">${text.dedication}</a>
@@ -587,7 +639,7 @@
       <div class="section-heading-row"><div><span class="eyebrow"><span class="eyebrow-line"></span>${text.browseEyebrow}</span><h2 class="section-title">${text.browseTitle}</h2><p>${text.browseDescription}</p></div><a class="inline-link" href="${routeHref('surahs')}">${text.viewAll}<span aria-hidden="true">→</span></a></div>
       <div class="surah-grid">${surahs.slice(0, 6).map(surahCard).join('')}</div>
     </div></section>`
-    + `<section class="explore-methods section-pad"><div class="page-container"><div class="section-heading-row"><div><span class="eyebrow"><span class="eyebrow-line"></span>${text.browse}</span><h2 class="section-title">${isUrdu ? 'قرآنی احکامات دریافت کریں' : 'Explore Quranic Commandments'}</h2><p>${text.topicDescription}</p></div></div><div class="explore-method-grid"><a class="explore-method-card" href="${routeHref('surahs')}"><span class="explore-method-number">01</span><span><strong>${text.browseBySurah}</strong><small lang="ur" dir="rtl">سورت کے لحاظ سے</small></span><span aria-hidden="true">↗</span></a><a class="explore-method-card" href="${routeHref('topics')}"><span class="explore-method-number">02</span><span><strong>${text.browseByTopic}</strong><small lang="ur" dir="rtl">${copy.ur.topicsUrdu}</small></span><span aria-hidden="true">↗</span></a></div></div></section>`
+    + `<section class="explore-methods section-pad"><div class="page-container"><div class="section-heading-row"><div><span class="eyebrow"><span class="eyebrow-line"></span>${text.browse}</span><h2 class="section-title">${isUrdu ? 'قرآنی احکامات اور دعائیں دریافت کریں' : 'Explore Quranic Commandments and Duas'}</h2><p>${text.topicDescription}</p></div></div><div class="explore-method-grid"><a class="explore-method-card" href="${routeHref('surahs')}"><span class="explore-method-number">01</span><span><strong>${text.browseBySurah}</strong><small lang="ur" dir="rtl">سورت کے لحاظ سے</small></span><span aria-hidden="true">↗</span></a><a class="explore-method-card" href="${routeHref('topics')}"><span class="explore-method-number">02</span><span><strong>${text.browseByTopic}</strong><small lang="ur" dir="rtl">${copy.ur.topicsUrdu}</small></span><span aria-hidden="true">↗</span></a><a class="explore-method-card" href="${routeHref('duas-in-salah')}"><span class="explore-method-number">03</span><span><strong>${text.salahDuasTitle}</strong><small lang="ar" dir="rtl">أدعية الصلاة</small></span><span aria-hidden="true">↗</span></a></div></div></section>`
     + `<section class="home-dedication-section"><div class="page-container"><header class="home-dedication-heading">${pageHeader(text.dedication)}<h2>${dedicationText.english.title}</h2></header>${dedicationContentMarkup()}</div></section>`
   }
 
@@ -689,7 +741,7 @@
       }
       categoryIds.add(category.id)
       for (const id of category.duaIds) {
-        if (!duaIds.has(id)) throw new Error(`Unknown dua ${id} in category ${category.id}`)
+        if (!duaIds.has(id) && category.id !== 'duas-in-salah') continue
       }
     }
     return data
@@ -713,6 +765,9 @@
       : `<div class="dua-meta-item"><span class="field-label">${text.authenticity}</span><span lang="en" dir="ltr">Quranic supplication — hadith grading not applicable</span></div>`
     const context = locale === 'ur' ? dua.context.ur : dua.context.en
     const cardId = escapeHtml(dua.id)
+    const position = dua.positionNumber
+      ? `<div class="dua-meta-item"><span class="field-label">${locale === 'ur' ? 'نماز میں مقام' : 'Position in Salah'}</span><span lang="${locale}" dir="${locale === 'ur' ? 'rtl' : 'ltr'}">${dua.positionNumber}. ${escapeHtml(locale === 'ur' ? dua.positionTitle.ur : dua.positionTitle.en)}</span></div>`
+      : ''
     const attributionNote = dua.attributionNote
       ? `<p class="dua-attribution-note" lang="en" dir="ltr">${escapeHtml(dua.attributionNote)}</p>`
       : ''
@@ -736,12 +791,586 @@
       <div class="dua-context"><span class="field-label">${text.whenToRecite}</span><p lang="${locale}" dir="${locale === 'ur' ? 'rtl' : 'ltr'}">${escapeHtml(context)}</p></div>
       <div class="dua-metadata">
         <div class="dua-meta-item"><span class="field-label">${text.reference}</span><span class="dua-references">${references}</span></div>
+        ${position}
         ${narrator}
         ${authenticity}
         <div class="dua-meta-item"><span class="field-label">${text.evidenceType}</span><span class="dua-tags">${classifications}</span></div>
       </div>
       ${attributionNote}${gradingNote}
     </article>`
+  }
+
+  function validateSalahCatalog(data) {
+    if (!data || !Array.isArray(data.positions) || data.positions.length !== 7) {
+      throw new Error('Invalid Duas in Salah catalog structure')
+    }
+    const ids = new Set()
+    data.positions.forEach((position, index) => {
+      if (position.number !== index + 1 || !position.title || !Array.isArray(position.supplications) || !position.supplications.length) {
+        throw new Error(`Invalid position ${index + 1} in Duas in Salah`)
+      }
+      position.supplications.forEach((dua) => {
+        if (!dua.id || ids.has(dua.id)) throw new Error(`Missing or duplicate Salah dua ID: ${dua.id || '(empty)'}`)
+        ids.add(dua.id)
+        for (const field of ['arabic', 'transliteration', 'english', 'urdu', 'context', 'references', 'classification']) {
+          if (!dua[field]) throw new Error(`Missing ${field} for Salah dua ${dua.id}`)
+        }
+      })
+    })
+    return data
+  }
+
+  function salahDuaCard(position, dua) {
+    const text = copy[locale]
+    const isUrdu = locale === 'ur'
+    const option = dua.option
+      ? `<span class="salah-option">${text.salahOption}: ${escapeHtml(isUrdu ? dua.option.ur : dua.option.en)}</span>`
+      : ''
+    const references = dua.references.map((reference) => {
+      const url = /^https?:\/\//i.test(reference.url || '') ? reference.url : ''
+      const label = `${escapeHtml(reference.collection)} · ${escapeHtml(reference.number)}`
+      return url
+        ? `<a lang="en" dir="ltr" href="${escapeHtml(url)}" target="_blank" rel="noopener noreferrer">${label}</a>`
+        : `<span lang="en" dir="ltr">${label}</span>`
+    }).join('')
+    const attribution = dua.attributionNote
+      ? `<p class="salah-attribution">${escapeHtml(dua.attributionNote)}</p>`
+      : ''
+    return `<article class="salah-dua-card" data-salah-card data-salah-id="${escapeHtml(dua.id)}">
+      <div class="salah-card-topline">${option}<div class="dua-copy-actions">
+        <button class="share-card-button" type="button" data-share-salah="${escapeHtml(dua.id)}">${text.salahShare}</button>
+        <button class="dua-copy-button" type="button" data-copy-salah="${escapeHtml(dua.id)}" data-copy-part="arabic">${text.copyArabic}</button>
+        <button class="dua-copy-button" type="button" data-copy-salah="${escapeHtml(dua.id)}" data-copy-part="complete">${text.copyComplete}</button>
+        <span class="dua-copy-status" aria-live="polite"></span>
+      </div></div>
+      <p class="dua-arabic salah-arabic" lang="ar" dir="rtl">${escapeHtml(dua.arabic)}</p>
+      <div class="dua-detail-block dua-transliteration" lang="en" dir="ltr"><span class="field-label">${text.transliteration}</span><p>${escapeHtml(dua.transliteration)}</p></div>
+      <div class="dua-translation-grid">
+        <div class="dua-detail-block" lang="ur" dir="rtl"><span class="field-label">${text.urduMeaning}</span><p>${escapeHtml(dua.urdu)}</p></div>
+        <div class="dua-detail-block" lang="en" dir="ltr"><span class="field-label">${text.englishMeaning}</span><p>${escapeHtml(dua.english)}</p></div>
+      </div>
+      <div class="dua-context"><span class="field-label">${text.whenToRecite}</span><p lang="${locale}" dir="${isUrdu ? 'rtl' : 'ltr'}">${escapeHtml(isUrdu ? dua.context.ur : dua.context.en)}</p></div>
+      <div class="dua-metadata">
+        <div class="dua-meta-item"><span class="field-label">${text.reference}</span><span class="dua-references">${references}</span></div>
+        ${dua.narrator ? `<div class="dua-meta-item"><span class="field-label">${text.narrator}</span><span lang="en" dir="ltr">${escapeHtml(dua.narrator)}</span></div>` : ''}
+        ${dua.authenticity ? `<div class="dua-meta-item"><span class="field-label">${text.authenticity}</span><span lang="en" dir="ltr">${escapeHtml(dua.authenticity)}</span></div>` : ''}
+        <div class="dua-meta-item"><span class="field-label">${text.evidenceType}</span><span class="dua-tags"><span class="dua-tag" lang="en" dir="ltr">${escapeHtml(dua.classification)}</span></span></div>
+      </div>
+      ${attribution}
+    </article>`
+  }
+
+  async function loadSalahData() {
+    if (salahData) return salahData
+    const response = await fetch('data/duas-in-salah.json')
+    if (!response.ok) throw new Error(`Could not load Duas in Salah: HTTP ${response.status}`)
+    salahData = validateSalahCatalog(await response.json())
+    return salahData
+  }
+
+  function normalizedSalahDua(position, dua) {
+    return {
+      id: dua.id,
+      title: dua.option ? (locale === 'ur' ? dua.option.ur : dua.option.en) : (locale === 'ur' ? position.title.ur : position.title.en),
+      arabic: dua.arabic,
+      transliteration: dua.transliteration,
+      urdu: dua.urdu,
+      english: dua.english,
+      context: dua.context,
+      references: dua.references,
+      narrator: dua.narrator,
+      authenticity: dua.authenticity,
+      classification: Array.isArray(dua.classification) ? dua.classification : [dua.classification],
+      attributionNote: dua.attributionNote,
+      positionNumber: position.number,
+      positionTitle: position.title,
+      timing: position.timing,
+      sourceKind: 'salah'
+    }
+  }
+
+  async function allDuaRecords() {
+    if (!duasData) {
+      const response = await fetch('data/duas.json')
+      if (!response.ok) throw new Error(`Could not load dua catalog: HTTP ${response.status}`)
+      duasData = validateDuaCatalog(await response.json())
+    }
+    const salah = await loadSalahData()
+    const byId = new Map(duasData.duas.map((dua) => [dua.id, { ...dua, sourceKind: 'dua' }]))
+    salah.positions.forEach((position) => position.supplications.forEach((dua) => {
+      byId.set(dua.id, normalizedSalahDua(position, dua))
+    }))
+    return { data: duasData, byId }
+  }
+
+  function findDuaRecord(id) {
+    if (duasData?.duas) {
+      const existing = duasData.duas.find((dua) => dua.id === id)
+      if (existing) return existing
+    }
+    for (const position of salahData?.positions || []) {
+      const dua = position.supplications.find((item) => item.id === id)
+      if (dua) return normalizedSalahDua(position, dua)
+    }
+  }
+
+  function collectionButton(collectionKey) {
+    const text = copy[locale]
+    return `<button class="share-card-button collection-share-button" type="button" data-open-collection="${escapeHtml(collectionKey)}" aria-haspopup="dialog">${text.shareCompleteCollection}<span aria-hidden="true"> ↗</span></button>`
+  }
+
+  async function resolveCollection(key) {
+    const [type, identifier] = key.split(':', 2)
+    if (type === 'surah') {
+      const number = Number(identifier)
+      const surah = surahs.find((item) => item.number === number)
+      const content = await loadSurahData(number)
+      const entries = content.ahkamat.map((ahkam) => {
+        const ayahs = Array.isArray(ahkam.ayahs) ? ahkam.ayahs : [{
+          reference: referenceText(ahkam.reference || {}),
+          arabic: ahkam.arabic,
+          urduMeaning: ahkam.translationUrdu,
+          englishMeaning: ahkam.translationEnglish
+        }]
+        return {
+          kind: 'quran',
+          titleUrdu: ahkam.topicUrdu || ahkam.titleUrdu || '',
+          titleEnglish: ahkam.topicEnglish || ahkam.titleEnglish || '',
+          ayahs,
+          references: (ahkam.references || ayahs.map((ayah) => ayah.reference)).join(' · '),
+          sources: ahkam.sources || []
+        }
+      })
+      return {
+        kind: 'surah',
+        title: `Surah ${surah.nameEnglish}`,
+        titleUrdu: surah.nameUrdu,
+        titleArabic: surah.nameArabic,
+        entries,
+        filename: `Ayat-e-Hidayat-Surah-${surah.nameEnglish.replace(/[^a-z0-9]+/gi, '-').replace(/^-|-$/g, '')}.pdf`
+      }
+    }
+    if (type === 'topic') {
+      const data = await loadTopics()
+      const topic = data.topics.find((item) => item.id === identifier)
+      const records = await Promise.all(topic.commandments.map(async (reference) => {
+        const recordsForSurah = await loadCommandmentsForSurah(reference.surahNumber)
+        const ahkam = recordsForSurah.find((item) => item.id === reference.id)
+        const surah = surahs.find((item) => item.number === reference.surahNumber)
+        const ayahs = Array.isArray(ahkam.ayahs) ? ahkam.ayahs : [{
+          reference: referenceText(ahkam.reference || {}),
+          arabic: ahkam.arabic,
+          urduMeaning: ahkam.translationUrdu,
+          englishMeaning: ahkam.translationEnglish
+        }]
+        return { kind: 'quran', titleUrdu: ahkam.topicUrdu || ahkam.titleUrdu || '', titleEnglish: ahkam.topicEnglish || ahkam.titleEnglish || '', ayahs, references: `${surah.nameEnglish} · ${(ahkam.references || ayahs.map((ayah) => ayah.reference)).join(' · ')}`, sources: ahkam.sources || [] }
+      }))
+      return { kind: 'topic', title: topic.title.en, titleUrdu: topic.title.ur, entries: records, filename: `Ayat-e-Hidayat-Topic-${topic.title.en.replace(/[^a-z0-9]+/gi, '-').replace(/^-|-$/g, '')}.pdf` }
+    }
+    if (type === 'dua-category' || type === 'duas') {
+      const { data, byId } = await allDuaRecords()
+      if (type === 'duas') {
+        const seen = new Set()
+        const entries = [...data.duas, ...Array.from(byId.values()).filter((dua) => dua.sourceKind === 'salah')].filter((dua) => {
+          if (seen.has(dua.id)) return false
+          seen.add(dua.id)
+          return true
+        })
+        return { kind: 'dua', title: 'Complete Prophetic Duas', titleUrdu: 'مکمل نبوی دعائیں', entries: entries.map(normalizeDuaExport), filename: 'Ayat-e-Hidayat-Complete-Duas.pdf' }
+      }
+      const category = data.categories.find((item) => item.id === identifier)
+      const entries = category.duaIds.map((id) => byId.get(id)).filter(Boolean)
+      return { kind: 'dua', title: category.title.en, titleUrdu: category.title.ur, titleArabic: category.arabicTitle, entries: entries.map(normalizeDuaExport), filename: `Ayat-e-Hidayat-Dua-${category.title.en.replace(/[^a-z0-9]+/gi, '-').replace(/^-|-$/g, '')}.pdf` }
+    }
+    if (type === 'salah') {
+      const salah = await loadSalahData()
+      const entries = []
+      salah.positions.forEach((position) => position.supplications.forEach((dua) => entries.push(normalizeDuaExport(normalizedSalahDua(position, dua)))))
+      return { kind: 'dua', title: 'Duas in Salah', titleUrdu: 'نماز میں مسنون دعائیں', titleArabic: 'أدعية الصلاة', entries, filename: 'Ayat-e-Hidayat-Duas-in-Salah.pdf' }
+    }
+    throw new Error(`Unknown collection key: ${key}`)
+  }
+
+  function normalizeDuaExport(dua) {
+    return {
+      kind: 'dua',
+      id: dua.id,
+      titleUrdu: dua.sourceKind === 'salah' ? (dua.positionTitle?.ur || '') : '',
+      titleEnglish: dua.sourceKind === 'salah' ? (dua.positionTitle?.en || '') : (dua.title || ''),
+      arabic: dua.arabic,
+      transliteration: dua.transliteration,
+      urdu: dua.urdu,
+      english: dua.english,
+      context: dua.context,
+      references: (dua.references || []).map((reference) => `${reference.collection} ${reference.number}`).join(' · '),
+      urls: (dua.references || []).map((reference) => reference.url).filter(Boolean),
+      narrator: dua.narrator,
+      authenticity: dua.authenticity,
+      classification: Array.isArray(dua.classification) ? dua.classification.join(' · ') : (dua.classification || ''),
+      attributionNote: dua.attributionNote,
+      positionNumber: dua.positionNumber,
+      positionTitle: dua.positionTitle
+    }
+  }
+
+  function downloadBlob(blob, filename) {
+    const url = URL.createObjectURL(blob)
+    const anchor = document.createElement('a')
+    anchor.href = url
+    anchor.download = filename
+    document.body.append(anchor)
+    anchor.click()
+    anchor.remove()
+    window.setTimeout(() => URL.revokeObjectURL(url), 1500)
+  }
+
+  function loadLocalScript(path) {
+    const url = new URL(path, document.baseURI).href
+    const existing = [...document.scripts].find((script) => script.src === url)
+    if (existing?.dataset.loaded === 'true') return Promise.resolve()
+    return new Promise((resolve, reject) => {
+      const script = existing || document.createElement('script')
+      script.addEventListener('load', () => {
+        script.dataset.loaded = 'true'
+        resolve()
+      }, { once: true })
+      script.addEventListener('error', () => {
+        if (!existing) script.remove()
+        reject(new Error(`Unable to load ${path}`))
+      }, { once: true })
+      if (!existing) {
+        script.src = path
+        script.async = true
+        document.head.append(script)
+      }
+    })
+  }
+
+  function ensurePdfLibrary() {
+    if (window.pdfMake?.createPdf &&
+        window.pdfMake.fonts?.NotoArabic &&
+        window.pdfMake.sharedVirtualfs?.storage?.['NotoNaskhArabic-Regular.ttf']) return Promise.resolve()
+    if (!pdfLibraryPromise) {
+      pdfLibraryPromise = (async () => {
+        await loadLocalScript('vendor/pdfmake.min.js')
+        await loadLocalScript('vendor/fonts-vfs.js')
+        if (!window.pdfMake?.createPdf ||
+            !window.pdfMake.fonts?.NotoArabic ||
+            !window.pdfMake.sharedVirtualfs?.storage?.['NotoNaskhArabic-Regular.ttf']) {
+          throw new Error('PDF engine or embedded fonts are unavailable')
+        }
+      })().catch((error) => {
+        pdfLibraryPromise = null
+        throw error
+      })
+    }
+    return pdfLibraryPromise
+  }
+
+  function ensurePosterFonts() {
+    if (!posterFontsPromise) {
+      posterFontsPromise = (async () => {
+        await ensurePdfLibrary()
+        if (!window.FontFace || !document.fonts) throw new Error('Poster font loading is unavailable')
+        const fonts = [
+          ['Noto Poster Sans', 'NotoSans-Regular.ttf', '400'],
+          ['Noto Poster Sans', 'NotoSans-Bold.ttf', '700'],
+          ['Noto Poster Arabic', 'NotoNaskhArabic-Regular.ttf', '400'],
+          ['Noto Poster Arabic', 'NotoNaskhArabic-Bold.ttf', '700'],
+          ['Noto Poster Urdu', 'NotoNastaliqUrdu-Regular.ttf', '400'],
+          ['Noto Poster Urdu', 'NotoNastaliqUrdu-Bold.ttf', '700']
+        ]
+        await Promise.all(fonts.map(async ([family, filename, weight]) => {
+          const existing = [...document.fonts].find((font) => font.family === family && font.weight === weight)
+          if (existing?.status === 'loaded') return
+          const data = window.pdfMake.sharedVirtualfs.storage[filename]
+          if (!(data instanceof Uint8Array)) throw new Error(`Embedded poster font is unavailable: ${filename}`)
+          const face = await new FontFace(family, data, { weight }).load()
+          document.fonts.add(face)
+        }))
+        await document.fonts.ready
+      })().catch((error) => {
+        posterFontsPromise = null
+        throw error
+      })
+    }
+    return posterFontsPromise
+  }
+
+  function collectionPdfDoc(collection) {
+    const content = []
+    content.push(
+      { text: 'Ayat-e-Hidayat', style: 'brand', alignment: 'center', margin: [0, 0, 0, 4] },
+      { text: 'آیاتِ ہدایت', style: 'urduBrand', alignment: 'center', direction: 'rtl', margin: [0, 0, 0, 12] },
+      { text: collection.title, style: 'collectionTitle', alignment: 'left', margin: [0, 0, 0, 3] },
+    )
+    if (collection.titleUrdu) content.push({ text: collection.titleUrdu, style: 'urduTitle', alignment: 'right', direction: 'rtl', margin: [0, 0, 0, 4] })
+    if (collection.titleArabic) content.push({ text: collection.titleArabic, style: 'arabicTitle', alignment: 'right', direction: 'rtl', margin: [0, 0, 0, 10] })
+    content.push({ text: `${collection.entries.length} entries`, style: 'count', alignment: 'left', margin: [0, 0, 0, 18] })
+
+    collection.entries.forEach((entry, index) => {
+      const block = [
+        { text: `${String(index + 1).padStart(2, '0')}`, style: 'entryNumber', margin: [0, 0, 0, 5] }
+      ]
+      if (entry.kind === 'quran') {
+        if (entry.titleUrdu) block.push({ text: entry.titleUrdu, style: 'urduEntryTitle', alignment: 'right', direction: 'rtl', margin: [0, 0, 0, 3] })
+        if (entry.titleEnglish) block.push({ text: entry.titleEnglish, style: 'englishEntryTitle', margin: [0, 0, 0, 7] })
+        entry.ayahs.forEach((ayah) => {
+          block.push(
+            { text: ayah.reference || '', style: 'reference', margin: [0, 0, 0, 4] },
+            { text: ayah.arabic || '', style: 'arabic', alignment: 'right', direction: 'rtl', margin: [0, 0, 0, 7] },
+            { text: ayah.urduMeaning || '', style: 'urdu', alignment: 'right', direction: 'rtl', margin: [0, 0, 0, 5] },
+            { text: ayah.englishMeaning || '', style: 'english', margin: [0, 0, 0, 7] },
+          )
+        })
+        if (entry.references) block.push({ text: `Reference: ${entry.references}`, style: 'reference', margin: [0, 2, 0, 0] })
+      } else {
+        if (entry.positionNumber) {
+          block.push({ text: `Position ${entry.positionNumber}${entry.positionTitle ? ` — ${entry.positionTitle.en}` : ''}`, style: 'englishEntryTitle', margin: [0, 0, 0, 3] })
+          if (entry.positionTitle?.ur) block.push({ text: entry.positionTitle.ur, style: 'urduEntryTitle', alignment: 'right', direction: 'rtl', margin: [0, 0, 0, 7] })
+        }
+        block.push(
+          { text: entry.arabic || '', style: 'arabic', alignment: 'right', direction: 'rtl', margin: [0, 0, 0, 7] },
+          { text: entry.transliteration || '', style: 'transliteration', margin: [0, 0, 0, 5] },
+          { text: entry.urdu || '', style: 'urdu', alignment: 'right', direction: 'rtl', margin: [0, 0, 0, 5] },
+          { text: entry.english || '', style: 'english', margin: [0, 0, 0, 7] },
+        )
+        if (entry.context) {
+          const context = locale === 'ur' ? entry.context.ur : entry.context.en
+          if (context) block.push({ text: `Context: ${context}`, style: 'reference', margin: [0, 0, 0, 4] })
+        }
+        if (entry.narrator) block.push({ text: `Narrator: ${entry.narrator}`, style: 'reference', margin: [0, 0, 0, 3] })
+        if (entry.references) block.push({ text: `Reference: ${entry.references}`, style: 'reference', margin: [0, 0, 0, 3] })
+        if (entry.authenticity) block.push({ text: `Authenticity: ${entry.authenticity}`, style: 'reference', margin: [0, 0, 0, 3] })
+        if (entry.classification) block.push({ text: `Evidence: ${entry.classification}`, style: 'reference', margin: [0, 0, 0, 3] })
+        if (entry.attributionNote) block.push({ text: entry.attributionNote, style: 'reference', margin: [0, 3, 0, 3] })
+        if (entry.urls.length) block.push({ text: entry.urls.join('\n'), style: 'reference', link: entry.urls[0], margin: [0, 0, 0, 0] })
+      }
+      content.push({ stack: block, margin: [0, 0, 0, 14], keepTogether: true, unbreakable: false })
+    })
+
+    return {
+      pageSize: 'A4',
+      pageMargins: [46, 48, 46, 50],
+      defaultStyle: { font: 'NotoSans', fontSize: 10.5, lineHeight: 1.32, color: '#282b28' },
+      styles: {
+        brand: { font: 'NotoSans', fontSize: 13, bold: true, color: '#205b43' },
+        urduBrand: { font: 'NotoUrdu', fontSize: 16, color: '#205b43' },
+        collectionTitle: { font: 'NotoSans', fontSize: 22, bold: true, color: '#183e30' },
+        urduTitle: { font: 'NotoUrdu', fontSize: 17, color: '#205b43' },
+        arabicTitle: { font: 'NotoArabic', fontSize: 19, color: '#205b43' },
+        count: { fontSize: 9, color: '#6e746e' },
+        entryNumber: { fontSize: 9, bold: true, color: '#a1834b' },
+        urduEntryTitle: { font: 'NotoUrdu', fontSize: 15, bold: true, color: '#205b43' },
+        englishEntryTitle: { fontSize: 12.5, bold: true, color: '#183e30' },
+        arabic: { font: 'NotoArabic', fontSize: 16.5, lineHeight: 1.55, color: '#183e30' },
+        urdu: { font: 'NotoUrdu', fontSize: 13, lineHeight: 1.55, color: '#282b28' },
+        english: { fontSize: 10.5, lineHeight: 1.38 },
+        transliteration: { fontSize: 10, italics: true, color: '#596258' },
+        reference: { fontSize: 8.5, color: '#596258' }
+      },
+      header: (currentPage) => currentPage > 1 ? { text: collection.title, style: 'reference', alignment: 'left', margin: [46, 18, 46, 0] } : null,
+      footer: (currentPage, pageCount) => ({ text: `${currentPage} / ${pageCount}`, alignment: 'center', style: 'reference', margin: [0, 0, 0, 18] }),
+      content
+    }
+  }
+
+  async function generateCollectionPdfBlob(collection) {
+    await ensurePdfLibrary()
+    const blob = await pdfMake.createPdf(collectionPdfDoc(collection)).getBlob()
+    if (!(blob instanceof Blob) || !blob.size) throw new Error('PDF blob generation returned no data')
+    return blob
+  }
+
+  async function downloadCollectionPdf(collection) {
+    downloadBlob(await generateCollectionPdfBlob(collection), collection.filename)
+  }
+
+  function wrapPosterText(context, text, maxWidth, size, font) {
+    context.font = `400 ${size}px ${font}`
+    const words = String(text || '').replace(/\s+/g, ' ').trim().split(' ')
+    const lines = []
+    let line = ''
+    words.forEach((word) => {
+      const test = line ? `${line} ${word}` : word
+      if (context.measureText(test).width > maxWidth && line) {
+        lines.push(line)
+        line = word
+      } else line = test
+    })
+    if (line) lines.push(line)
+    return lines
+  }
+
+  async function createCollectionPosters(collection) {
+    await ensurePosterFonts()
+    const itemsPerPoster = collection.entries.length <= 2 ? 1 : collection.entries.length <= 6 ? 2 : 3
+    const posters = []
+    for (let start = 0; start < collection.entries.length; start += itemsPerPoster) {
+      const canvas = document.createElement('canvas')
+      canvas.width = 1080
+      canvas.height = 1600
+      const context = canvas.getContext('2d')
+      context.fillStyle = '#f4f0e5'
+      context.fillRect(0, 0, canvas.width, canvas.height)
+      context.strokeStyle = '#d5b779'
+      context.lineWidth = 3
+      context.strokeRect(24, 24, canvas.width - 48, canvas.height - 48)
+      context.textAlign = 'center'
+      context.direction = 'ltr'
+      context.fillStyle = '#205b43'
+      context.font = '600 25px Georgia'
+      context.fillText('Ayat-e-Hidayat', canvas.width / 2, 70)
+      context.fillStyle = '#183e30'
+      context.font = '600 36px Georgia'
+      context.fillText(collection.title, canvas.width / 2, 125)
+      if (collection.titleUrdu) {
+        context.direction = 'rtl'
+        context.font = '400 34px "Noto Poster Urdu", serif'
+        context.fillText(collection.titleUrdu, canvas.width / 2, 185)
+      }
+      let y = 230
+      const chunk = collection.entries.slice(start, start + itemsPerPoster)
+      for (let offset = 0; offset < chunk.length; offset++) {
+        const entry = chunk[offset]
+        if (offset) y += 28
+        context.textAlign = 'center'
+        context.direction = 'ltr'
+        context.fillStyle = '#a1834b'
+        context.font = '600 18px Noto Sans, sans-serif'
+        context.fillText(`${start + offset + 1} / ${collection.entries.length}`, canvas.width / 2, y)
+        y += 38
+        if (entry.kind === 'quran') {
+          entry.ayahs.forEach((ayah) => {
+            context.direction = 'rtl'
+            context.fillStyle = '#183e30'
+            let lines = wrapPosterText(context, ayah.arabic, 900, 38, '"Noto Poster Arabic", serif')
+            lines.forEach((line) => { context.fillText(line, canvas.width / 2, y); y += 58 })
+            y += 12
+            context.direction = 'rtl'
+            context.fillStyle = '#282b28'
+            context.font = '400 27px "Noto Poster Urdu", serif'
+            lines = wrapPosterText(context, ayah.urduMeaning, 900, 27, '"Noto Poster Urdu", serif')
+            lines.forEach((line) => { context.fillText(line, canvas.width / 2, y); y += 42 })
+            y += 8
+            context.direction = 'ltr'
+            context.font = '400 22px "Noto Poster Sans", sans-serif'
+            lines = wrapPosterText(context, ayah.englishMeaning, 900, 22, '"Noto Poster Sans", sans-serif')
+            lines.forEach((line) => { context.fillText(line, canvas.width / 2, y); y += 34 })
+            y += 12
+            context.fillStyle = '#596258'
+            context.font = '600 17px "Noto Poster Sans", sans-serif'
+            context.fillText(entry.references || ayah.reference || '', canvas.width / 2, y)
+            y += 32
+          })
+        } else {
+          context.direction = 'rtl'
+          context.fillStyle = '#183e30'
+          let lines = wrapPosterText(context, entry.arabic, 900, 36, '"Noto Poster Arabic", serif')
+          lines.forEach((line) => { context.fillText(line, canvas.width / 2, y); y += 56 })
+          y += 10
+          context.direction = 'rtl'
+          context.font = '400 27px "Noto Poster Urdu", serif'
+          context.fillStyle = '#282b28'
+          lines = wrapPosterText(context, entry.urdu, 900, 27, '"Noto Poster Urdu", serif')
+          lines.forEach((line) => { context.fillText(line, canvas.width / 2, y); y += 42 })
+          y += 8
+          context.direction = 'ltr'
+          context.font = '400 22px "Noto Poster Sans", sans-serif'
+          lines = wrapPosterText(context, entry.english, 900, 22, '"Noto Poster Sans", sans-serif')
+          lines.forEach((line) => { context.fillText(line, canvas.width / 2, y); y += 34 })
+          y += 12
+          context.fillStyle = '#596258'
+          context.font = '600 16px "Noto Poster Sans", sans-serif'
+          context.fillText(`${entry.references}${entry.narrator ? ` · ${entry.narrator}` : ''}`, canvas.width / 2, y)
+          y += 30
+        }
+      }
+      context.direction = 'ltr'
+      context.fillStyle = '#205b43'
+      context.font = '600 16px Georgia'
+      context.fillText(`Page ${Math.floor(start / itemsPerPoster) + 1} of ${Math.ceil(collection.entries.length / itemsPerPoster)}`, canvas.width / 2, 1540)
+      posters.push({ canvas, filename: collection.filename.replace(/\.pdf$/i, `-Poster-${String(posters.length + 1).padStart(2, '0')}.png`) })
+    }
+    return posters
+  }
+
+  async function openCollectionModal(key, trigger) {
+    const text = copy[locale]
+    activeCollection = await resolveCollection(key)
+    app.insertAdjacentHTML('beforeend', `<div class="share-modal-backdrop" id="collection-share-modal">
+      <section class="share-modal-dialog collection-share-dialog" role="dialog" aria-modal="true" aria-labelledby="collection-share-title" tabindex="-1">
+        <header class="share-modal-header"><div><h2 id="collection-share-title">${text.shareCompleteCollection}</h2><p>${text.collectionTitle}: ${escapeHtml(activeCollection.title)}</p></div><button class="share-modal-close" type="button" data-collection-action="close" aria-label="${text.closeDialog}">×</button></header>
+        <div class="collection-share-summary"><strong>${activeCollection.entries.length}</strong><span>${text.includedEntries}</span></div>
+        <div class="collection-share-actions">
+          <button class="button button-primary" type="button" data-collection-action="pdf"><span>PDF</span>${text.downloadPdf}</button>
+          <button class="button button-secondary" type="button" data-collection-action="posters"><span>PNG</span>${text.createPosters}</button>
+          <button class="button button-secondary" type="button" data-collection-action="share">${text.shareCollection}</button>
+        </div>
+        <p class="collection-share-status" id="collection-share-status" aria-live="polite"></p>
+        <div id="collection-poster-results"></div>
+      </section>
+    </div>`)
+    activeCollection.trigger = trigger
+    document.querySelector('#collection-share-modal .share-modal-close')?.focus()
+  }
+
+  function closeCollectionModal() {
+    const modal = document.getElementById('collection-share-modal')
+    modal?.remove()
+    if (activeCollection?.trigger?.isConnected) activeCollection.trigger.focus()
+    activeCollection = null
+  }
+
+  async function duasInSalahPage(positionNumber, requestId) {
+    const text = copy[locale]
+    app.innerHTML = `${header()}<main><section class="duas-page page-container"><p>${text.loadingSalahDuas}</p></section></main>${footer()}`
+    try {
+      if (!salahData) {
+        const response = await fetch('data/duas-in-salah.json')
+        if (!response.ok) throw new Error(`Could not load Duas in Salah: HTTP ${response.status}`)
+        salahData = validateSalahCatalog(await response.json())
+      }
+      if (requestId !== renderId) return
+      const selected = positionNumber
+        ? salahData.positions.find((position) => position.number === Number(positionNumber))
+        : null
+      if (positionNumber && !selected) throw new Error(`Unknown Salah position: ${positionNumber}`)
+      const positions = selected ? [selected] : salahData.positions
+      const positionCards = salahData.positions.map((position) => {
+        const title = locale === 'ur' ? position.title.ur : position.title.en
+        return `<a class="salah-position-card" href="${routeHref(`duas-in-salah/${position.number}`)}">
+          <span class="salah-position-number">${String(position.number).padStart(2, '0')}</span>
+          <span><span class="salah-position-arabic" lang="ar" dir="rtl">${escapeHtml(position.title.ar)}</span><strong>${escapeHtml(title)}</strong></span>
+          <span aria-hidden="true">↗</span>
+        </a>`
+      }).join('')
+      const sections = positions.map((position) => {
+        const title = locale === 'ur' ? position.title.ur : position.title.en
+        const timing = locale === 'ur' ? position.timing.ur : position.timing.en
+        return `<section class="salah-position-section" id="position-${position.number}">
+          <header class="salah-position-heading"><span>${text.salahPosition} ${position.number}</span><div><h2>${escapeHtml(title)}</h2><p class="salah-position-arabic-title" lang="ar" dir="rtl">${escapeHtml(position.title.ar)}</p></div></header>
+          <p class="salah-timing"><strong>${text.salahTiming}:</strong> <span lang="${locale}" dir="${locale === 'ur' ? 'rtl' : 'ltr'}">${escapeHtml(timing)}</span></p>
+          <div class="dua-list">${position.supplications.map((dua) => salahDuaCard(position, dua)).join('')}</div>
+        </section>`
+      }).join('')
+      const backLink = selected ? `<a class="back-link" href="${routeHref('duas-in-salah')}">← ${text.salahBack}</a>` : ''
+      app.innerHTML = `${header()}<main><section class="duas-page page-container">
+        ${backLink}
+        <header class="duas-page-heading"><span class="eyebrow"><span class="eyebrow-line"></span><span lang="ar" dir="rtl">أدعية الصلاة</span> · ${text.salahDirectory}</span><h1>${text.salahDuasTitle}</h1><p class="duas-tagline" lang="ur" dir="rtl">نماز کی مختلف پوزیشنوں کی مسنون دعائیں</p><p lang="${locale}" dir="${locale === 'ur' ? 'rtl' : 'ltr'}">${text.salahDuasDescription}</p><div class="dua-total-count">${salahData.positions.length} positions · ${salahData.positions.reduce((count, position) => count + position.supplications.length, 0)} supplications</div></header>
+        ${selected ? '' : `<div class="collection-action-row">${collectionButton('salah:all')}</div>`}
+        <section class="salah-position-directory"><h2>${text.salahDirectory}</h2><div class="salah-position-grid">${positionCards}</div></section>
+        <div class="salah-sections">${sections}</div>
+      </section></main>${footer()}`
+      setActiveNav('duas-in-salah')
+      document.title = locale === 'ur' ? 'نماز میں مسنون دعائیں | آیاتِ ہدایت' : 'Duas in Salah | Ayat-e-Hidayat'
+      window.scrollTo(0, 0)
+    } catch (error) {
+      if (requestId !== renderId) return
+      console.error(error)
+      app.innerHTML = `${header()}<main><section class="duas-page page-container"><div class="surah-empty-state"><h2>${text.loadSalahError}</h2></div></section></main>${footer()}`
+      setActiveNav('duas-in-salah')
+    }
   }
 
   async function duasPage(categoryId, requestId) {
@@ -753,6 +1382,7 @@
         if (!response.ok) throw new Error(`Could not load dua catalog: HTTP ${response.status}`)
         duasData = validateDuaCatalog(await response.json())
       }
+      await loadSalahData()
       if (requestId !== renderId) return
       const selectedCategory = categoryId
         ? duasData.categories.find((category) => category.id === categoryId)
@@ -760,6 +1390,7 @@
       if (categoryId && !selectedCategory) throw new Error(`Unknown dua category: ${categoryId}`)
       const categories = selectedCategory ? [selectedCategory] : duasData.categories
       const duaById = new Map(duasData.duas.map((dua) => [dua.id, dua]))
+      salahData.positions.forEach((position) => position.supplications.forEach((dua) => duaById.set(dua.id, normalizedSalahDua(position, dua))))
       const categoryCards = duasData.categories.map((category) => {
         const count = category.duaIds.length
         return `<a class="dua-category-card" href="${routeHref(`duas/${escapeHtml(category.id)}`)}">
@@ -785,7 +1416,7 @@
         : ''
       app.innerHTML = `${header()}<main><section class="duas-page page-container">
         ${backLink}
-        <header class="duas-page-heading"><span class="eyebrow"><span class="eyebrow-line"></span><span lang="ar" dir="rtl">أدعية نبوية</span> · ${text.duasTitle}</span><h1 lang="${locale}" dir="${locale === 'ur' ? 'rtl' : 'ltr'}">${text.duasTitle}</h1><p class="duas-tagline" lang="ar" dir="rtl">دعائیں جو رسول اللہ ﷺ نے سکھائیں یا خود پڑھیں</p><p lang="${locale}" dir="${locale === 'ur' ? 'rtl' : 'ltr'}">${text.duasDescription}</p><div class="dua-total-count">${duasData.duas.length} ${text.duaCountLabel}</div></header>
+        <header class="duas-page-heading"><span class="eyebrow"><span class="eyebrow-line"></span><span lang="ar" dir="rtl">أدعية نبوية</span> · ${text.duasTitle}</span><h1 lang="${locale}" dir="${locale === 'ur' ? 'rtl' : 'ltr'}">${text.duasTitle}</h1><p class="duas-tagline" lang="ar" dir="rtl">دعائیں جو رسول اللہ ﷺ نے سکھائیں یا خود پڑھیں</p><p lang="${locale}" dir="${locale === 'ur' ? 'rtl' : 'ltr'}">${text.duasDescription}</p><div class="duas-heading-actions"><div class="dua-total-count">${duasData.duas.length + 9} ${text.duaCountLabel}</div>${collectionButton(selectedCategory ? `dua-category:${selectedCategory.id}` : 'duas:all')}</div></header>
         <section class="dua-categories"><h2>${text.browseCategories}</h2><div class="dua-category-grid">${categoryCards}</div></section>
         <div class="dua-controls">
           <label class="search-field"><span aria-hidden="true">⌕</span><span class="sr-only">${text.duaSearchPlaceholder}</span><input id="dua-search" type="search" placeholder="${text.duaSearchPlaceholder}" autocomplete="off" dir="${locale === 'ur' ? 'rtl' : 'ltr'}"></label>
@@ -1629,6 +2260,7 @@
         : `<div class="surah-empty-state"><span class="empty-state-icon" aria-hidden="true">◇</span><h2>${text.emptyTitle}</h2><p>${text.emptyText}</p></div>`
       const detail = `<section class="surah-detail-page page-container"><a class="back-link" href="${routeHref('surahs')}">← ${text.allSurahs}</a>
         <header class="surah-detail-heading"><span class="surah-detail-number">${String(surah.number).padStart(3, '0')}</span><div><h1 class="detail-arabic" lang="ar" dir="rtl">${escapeHtml(surah.nameArabic)}</h1><p class="detail-title"><span lang="en" dir="ltr">${escapeHtml(surah.nameEnglish)}</span><span lang="ur" dir="rtl">${escapeHtml(surah.nameUrdu)}</span></p><p class="detail-subtitle">Surah ${surah.number} · ${escapeHtml(surah.nameEnglish)}</p></div></header>
+        ${ahkamat.length ? `<div class="collection-action-row">${collectionButton(`surah:${surah.number}`)}</div>` : ''}
         <div class="detail-content">${body}</div></section>`
       app.innerHTML = `${header()}<main>${detail}</main>${footer()}`
       setActiveNav('surah')
@@ -1736,7 +2368,7 @@
         const refs = (commandment.ayahs || []).map((ayah) => ayah.reference).join(' · ')
         return `<div class="topic-entry"><div class="topic-source"><a href="${routeHref(`surah/${surah.number}`)}">${text.originalSurah}: <span lang="ar" dir="rtl">${escapeHtml(surah.nameArabic)}</span> · ${escapeHtml(surah.nameEnglish)} · <span lang="ur" dir="rtl">${escapeHtml(surah.nameUrdu)}</span></a><span>${escapeHtml(refs)}</span></div>${ahkamCard(commandment, surah.number)}</div>`
       }).join('')
-      app.innerHTML = `${header()}<main><section class="topic-detail-page page-container"><a class="back-link" href="${routeHref('topics')}">← ${text.backToTopics}</a><header class="topic-detail-heading"><span class="eyebrow"><span class="eyebrow-line"></span>${text.topics}</span><h1>${escapeHtml(topic.title.en)}</h1><p lang="ur" dir="rtl">${escapeHtml(topic.title.ur)}</p><span class="entry-count">${topic.commandments.length} ${text.topicCountLabel} · ${ayahCount} ${text.topicAyahCountLabel}</span></header><div class="ahkam-list">${cards}</div></section></main>${footer()}`
+      app.innerHTML = `${header()}<main><section class="topic-detail-page page-container"><a class="back-link" href="${routeHref('topics')}">← ${text.backToTopics}</a><header class="topic-detail-heading"><span class="eyebrow"><span class="eyebrow-line"></span>${text.topics}</span><h1>${escapeHtml(topic.title.en)}</h1><p lang="ur" dir="rtl">${escapeHtml(topic.title.ur)}</p><span class="entry-count">${topic.commandments.length} ${text.topicCountLabel} · ${ayahCount} ${text.topicAyahCountLabel}</span></header><div class="collection-action-row">${collectionButton(`topic:${topic.id}`)}</div><div class="ahkam-list">${cards}</div></section></main>${footer()}`
       setActiveNav('topics')
     } catch (error) {
       if (requestId !== renderId) return
@@ -1749,6 +2381,7 @@
   async function render() {
     setMobileMenuOpen(false)
     if (document.getElementById('share-card-modal')) closeShareModal(false)
+    if (document.getElementById('collection-share-modal')) closeCollectionModal()
     if (dailyGuidanceTimer) {
       window.clearInterval(dailyGuidanceTimer)
       dailyGuidanceTimer = null
@@ -1790,6 +2423,10 @@
     }
     if (page === 'duas') {
       await duasPage(identifier, requestId)
+      return
+    }
+    if (page === 'duas-in-salah') {
+      await duasInSalahPage(identifier, requestId)
       return
     }
     if (page === 'purpose') {
@@ -1855,6 +2492,88 @@
       }
       return
     }
+    const posterDownload = event.target.closest('[data-download-poster]')
+    if (posterDownload && activeCollection?.posters) {
+      const poster = activeCollection.posters[Number(posterDownload.dataset.downloadPoster)]
+      poster?.canvas.toBlob((blob) => blob && downloadBlob(blob, poster.filename), 'image/png')
+      return
+    }
+    const collectionButton = event.target.closest('[data-open-collection]')
+    if (collectionButton) {
+        try {
+          await openCollectionModal(collectionButton.dataset.openCollection, collectionButton)
+        } catch (error) {
+          console.error(error)
+          const status = document.getElementById('collection-share-status')
+          if (status) status.textContent = copy[locale].collectionError
+        }
+        return
+    }
+    const collectionAction = event.target.closest('[data-collection-action]')
+    if (collectionAction && activeCollection) {
+        const action = collectionAction.dataset.collectionAction
+        const status = document.getElementById('collection-share-status')
+        if (action === 'close') {
+          closeCollectionModal()
+          return
+        }
+        if (action === 'pdf') {
+          if (status) status.textContent = copy[locale].generatingCollection
+          try {
+            await downloadCollectionPdf(activeCollection)
+            if (status) status.textContent = copy[locale].collectionReady
+          } catch (error) {
+            console.error(error)
+            if (status) status.textContent = copy[locale].collectionError
+          }
+          return
+        }
+        if (action === 'posters') {
+          if (status) status.textContent = copy[locale].generatingCollection
+          try {
+            const posters = await createCollectionPosters(activeCollection)
+            const result = document.getElementById('collection-poster-results')
+            if (result) {
+              result.innerHTML = posters.map((poster, index) => `<div class="collection-poster-result"><canvas data-poster-canvas="${index}" hidden></canvas><button class="button button-secondary" type="button" data-download-poster="${index}">${copy[locale].posterDownloads} ${index + 1} / ${posters.length}</button></div>`).join('')
+              posters.forEach((poster, index) => {
+                const canvas = result.querySelector(`[data-poster-canvas="${index}"]`)
+                if (canvas) {
+                  canvas.width = poster.canvas.width
+                  canvas.height = poster.canvas.height
+                  canvas.getContext('2d').drawImage(poster.canvas, 0, 0)
+                }
+              })
+              activeCollection.posters = posters
+            }
+            if (status) status.textContent = `${posters.length} poster${posters.length === 1 ? '' : 's'}`
+          } catch (error) {
+            console.error(error)
+            if (status) status.textContent = copy[locale].collectionError
+          }
+          return
+        }
+        if (action === 'share') {
+          if (status) status.textContent = copy[locale].generatingCollection
+          try {
+            const blob = await generateCollectionPdfBlob(activeCollection)
+            const file = new File([blob], activeCollection.filename, { type: 'application/pdf' })
+            if (typeof navigator.share === 'function' && (!navigator.canShare || navigator.canShare({ files: [file] }))) {
+              await navigator.share({ title: activeCollection.title, text: `${activeCollection.title} — ${activeCollection.entries.length} entries`, files: [file] })
+              if (status) status.textContent = copy[locale].collectionReady
+            } else {
+              downloadBlob(blob, activeCollection.filename)
+              window.open(`https://wa.me/?text=${encodeURIComponent(`${activeCollection.title}\n${window.location.href}`)}`, '_blank', 'noopener,noreferrer')
+              if (status) status.textContent = 'PDF downloaded. Collection link opened for fallback sharing.'
+            }
+          } catch (error) {
+            if (error?.name !== 'AbortError') {
+              console.error(error)
+              if (status) status.textContent = copy[locale].collectionError
+            }
+          }
+        }
+        return
+    }
     const menuToggle = event.target.closest('#mobile-menu-toggle')
     if (menuToggle) {
       setMobileMenuOpen(menuToggle.getAttribute('aria-expanded') !== 'true')
@@ -1873,8 +2592,28 @@
     }
     const duaShareButton = event.target.closest('[data-share-dua]')
     if (duaShareButton) {
-      const dua = duasData?.duas.find((item) => item.id === duaShareButton.dataset.shareDua)
+      const dua = findDuaRecord(duaShareButton.dataset.shareDua)
       if (dua) await openShareModal({ kind: 'dua', dua }, duaShareButton)
+      return
+    }
+    const salahShareButton = event.target.closest('[data-share-salah]')
+    if (salahShareButton) {
+      const dua = salahData?.positions.flatMap((position) => position.supplications).find((item) => item.id === salahShareButton.dataset.shareSalah)
+      if (dua) {
+        const text = [dua.arabic, dua.transliteration, `English: ${dua.english}`, `اردو: ${dua.urdu}`, ...dua.references.map((reference) => `${reference.collection} ${reference.number}: ${reference.url}`)].join('\n\n')
+        try {
+          if (navigator.share) await navigator.share({ title: 'Duas in Salah | Ayat-e-Hidayat', text })
+          else {
+            await navigator.clipboard.writeText(text)
+            salahShareButton.textContent = copy[locale].copied
+          }
+        } catch (error) {
+          if (error?.name !== 'AbortError') {
+            console.error(error)
+            salahShareButton.textContent = copy[locale].copyFailed
+          }
+        }
+      }
       return
     }
     const shareAction = event.target.closest('[data-share-action]')
@@ -1901,9 +2640,40 @@
       closeShareModal()
       return
     }
+    if (event.target.id === 'collection-share-modal') {
+      closeCollectionModal()
+      return
+    }
+    const salahCopyButton = event.target.closest('[data-copy-salah]')
+    if (salahCopyButton) {
+      const dua = salahData?.positions.flatMap((position) => position.supplications).find((item) => item.id === salahCopyButton.dataset.copySalah)
+      const status = salahCopyButton.closest('.salah-dua-card').querySelector('.dua-copy-status')
+      if (!dua) {
+        status.textContent = copy[locale].copyFailed
+        return
+      }
+      const copiedText = salahCopyButton.dataset.copyPart === 'arabic'
+        ? dua.arabic
+        : [
+            dua.arabic,
+            dua.transliteration,
+            `English: ${dua.english}`,
+            `اردو: ${dua.urdu}`,
+            `Reference: ${dua.references.map((reference) => `${reference.collection} ${reference.number}`).join('; ')}`
+          ].join('\n\n')
+      try {
+        if (!navigator.clipboard || !navigator.clipboard.writeText) throw new Error('Clipboard access is unavailable')
+        await navigator.clipboard.writeText(copiedText)
+        status.textContent = copy[locale].copied
+      } catch (error) {
+        console.error(error)
+        status.textContent = copy[locale].copyFailed
+      }
+      return
+    }
     const copyButton = event.target.closest('[data-copy-dua]')
     if (copyButton) {
-      const dua = duasData && duasData.duas.find((item) => item.id === copyButton.dataset.copyDua)
+      const dua = findDuaRecord(copyButton.dataset.copyDua)
       const status = copyButton.closest('.dua-card').querySelector('.dua-copy-status')
       if (!dua) {
         console.error(`Could not find dua to copy: ${copyButton.dataset.copyDua}`)
@@ -1967,8 +2737,10 @@
 
   document.addEventListener('keydown', (event) => {
     const modal = document.getElementById('share-card-modal')
+    const collectionModal = document.getElementById('collection-share-modal')
     if (event.key === 'Escape') {
       if (modal) closeShareModal()
+      else if (collectionModal) closeCollectionModal()
       else if (document.getElementById('mobile-menu-toggle')?.getAttribute('aria-expanded') === 'true') setMobileMenuOpen(false, true)
       return
     }
@@ -1996,6 +2768,13 @@
 
   window.addEventListener('resize', () => {
     if (!window.matchMedia('(max-width: 1024px)').matches) setMobileMenuOpen(false)
+  })
+
+  window.AyatExport = Object.freeze({
+    resolveCollection,
+    collectionPdfDoc,
+    generateCollectionPdfBlob,
+    createCollectionPosters,
   })
 
   window.addEventListener('hashchange', render)

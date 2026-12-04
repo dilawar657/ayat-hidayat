@@ -1,6 +1,6 @@
 # Ayat-e-Hidayat (آیاتِ ہدایت)
 
-A small, static website and installable Progressive Web App built with HTML, CSS, vanilla JavaScript, and local JSON files. It has no application server, framework, or package dependencies.
+A small, static website and installable Progressive Web App built with HTML, CSS, vanilla JavaScript, and local JSON files. It has no application server or framework; collection exports use a locally bundled PDFMake runtime and fonts.
 
 ## Run and deploy
 
@@ -17,9 +17,10 @@ To deploy, push the project to GitHub and connect the repository to Netlify. The
 ## Files
 
 - `index.html`, `styles.css`, and `app.js` are the complete website.
+- `vendor/pdfmake.min.js` and `vendor/fonts-vfs.js` provide local PDF generation with embedded Arabic, Urdu, and English fonts; exports do not depend on a third-party runtime. The accompanying license files record the PDFMake MIT and Noto SIL Open Font licenses.
 - The Home, Surahs, Prophetic Duas, Purpose, and About areas are available through hash routes and include English and Urdu interface copy.
 - `data/surahs.json` contains the Surah catalogue.
-- `data/ahkamat/surah-N.json` contains the Ahkamat collection for Surah N. All 114 files are present. Current collections: Al-Fatihah (2), Al-Baqarah (18), An-Nisa (41), Al-Anfal (14), Al-Kahf (14), Ibrahim (6), Maryam (7), Al-Anbiya (6), An-Nur (6), Luqman (9), Fatir (8), Al-Jathiyah (9), Al-Hujurat (6), Al-Munafiqun (4), Al-Asr (4), Al-A'la (5), At-Tin (1), Al-Fil (1), Al-Kawthar (1), and Al-Masad (1).
+- `data/ahkamat/surah-N.json` contains the Ahkamat collection for Surah N. All 114 files are present. Current collections: Al-Fatihah (2), Al-Baqarah (18), An-Nisa (41), Al-Anfal (14), Al-Kahf (14), Ibrahim (6), Maryam (7), Al-Anbiya (6), An-Nur (6), Luqman (9), Fatir (8), Al-Jathiyah (9), Al-Hujurat (6), At-Tur (4), Al-Mujadilah (8), Al-Munafiqun (4), Al-Asr (4), Al-A'la (5), At-Tin (1), Al-Fil (1), Al-Kawthar (1), and Al-Masad (1).
 - `data/daily-guidance-index.json` is a generated lookup of complete commandment IDs and Surah numbers for Daily Guidance. `scripts/build-daily-guidance-index.mjs` regenerates it from the Surah catalogue and numbered commandment files; do not edit the generated index by hand.
 - `data/duas.json` contains seven dua categories and 38 unique supplications. A dua can be associated with more than one category without duplicating its canonical record.
 - `data/topics.json` contains the manually curated topic directory. Each link stores only a commandment `id` and `surahNumber`; the Arabic verse, meanings, and references continue to come from the existing `data/ahkamat/surah-N.json` record. Topic pages are available at `#/topics` and `#/topic/{topic-id}`.
@@ -36,7 +37,7 @@ Run `node scripts/validate-quran-content.mjs` to check Quran text encoding, Sura
 
 - `manifest.webmanifest` defines the standalone app, hash-compatible start URL, colors, and branded SVG icons. `icons/` contains the existing book-and-guidance mark rendered at 192 and 512 sizes, plus a safe-zone maskable variant.
 - `sw.js` is generated for each build from `scripts/sw-template.js`. The build identifier includes the app shell and authoritative content files, so a deployment changes the worker bytes and triggers browser update checks. The worker precaches the shell, checks the network first for JSON, and uses the last complete content package when offline.
-- The first install caches the app shell. Downloading all 118 content JSON files is an explicit user action via **Download for Offline Reading**; all Surah files are not fetched automatically.
+- The first install caches the app shell. Downloading all 119 content JSON files is an explicit user action via **Download for Offline Reading**; all Surah files are not fetched automatically.
 - Package download reports file count and percentage. Each JSON is parsed and checked for its expected catalog shape. Files are staged in a versioned cache; the active version changes only after every file validates. A failed attempt leaves the prior package active and keeps valid staged files for retry.
 - After a user downloads offline content, the app checks for a newer content manifest on reconnect and syncs in the background. App-shell updates are announced with **Update Now**; the page reloads only after the user chooses it, preserving the current hash route.
 - Existing website JSON files remain the single source of truth. Add content to those files and deploy; the build regenerates the indexes. Visited JSON refreshes network-first, and the opted-in offline package syncs when its content version changes.
@@ -61,9 +62,10 @@ python -m http.server 8000
 
 Open `http://localhost:8000`. Service workers do not run from `file://`. To check a deployment update, change an app file or data JSON, rebuild, and serve the new files from the same origin. Reload or reconnect the installed site; a waiting shell update appears with **Update Now**. Previously downloaded content remains available while a new package is fetched and validated.
 
-For headless Chrome offline integration checks, launch Chrome with remote debugging on port 9334 and the local site open at `http://127.0.0.1:8765/`, then run:
+Install the test-only PDF inspection dependency with `npm ci`. For browser export and offline integration checks, launch Chrome with remote debugging on port 9334 and the local site open at `http://127.0.0.1:8765/`, then run:
 
 ```sh
+node scripts/test-collection-exports.mjs
 node scripts/test-pwa-browser.mjs
 ```
 

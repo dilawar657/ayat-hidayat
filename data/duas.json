@@ -1,6 +1,29 @@
 {
   "categories": [
     {
+      "id": "duas-in-salah",
+      "title": {
+        "en": "Duas in Salah",
+        "ur": "نماز میں مسنون دعائیں"
+      },
+      "arabicTitle": "أدعية الصلاة",
+      "description": {
+        "en": "Supplications established in the different positions of Salah.",
+        "ur": "نماز کی مختلف پوزیشنوں میں مسنون دعائیں۔"
+      },
+      "duaIds": [
+        "opening-istiftah",
+        "witr-qunoot",
+        "after-ruku-full-praise",
+        "after-ruku-companion-praise",
+        "ruku-tasbih",
+        "sajdah-forgiveness",
+        "between-sajdahs-rabbighfir",
+        "between-sajdahs-comprehensive",
+        "after-tashahhud-protection"
+      ]
+    },
+    {
       "id": "hardship-distress",
       "title": {
         "en": "Hardship, Anxiety and Distress",

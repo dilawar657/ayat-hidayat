@@ -1,0 +1,188 @@
+{
+  "title": {
+    "en": "Duas in Salah",
+    "ur": "نماز میں مسنون دعائیں",
+    "ar": "أدعية الصلاة"
+  },
+  "sourceNote": {
+    "en": "Collection based on Zād al-Maʿād fī Hady Khayr al-ʿIbād.",
+    "ur": "یہ مجموعہ زاد المعاد فی ہدی خیر العباد پر مبنی ہے۔"
+  },
+  "positions": [
+    {
+      "number": 1,
+      "title": { "en": "Opening supplication", "ur": "افتتاحی دعا", "ar": "دعاء الاستفتاح" },
+      "timing": { "en": "After Takbeer-e-Tahreema and before Surah Al-Fatihah.", "ur": "تکبیر تحریمہ کے بعد اور سورۃ الفاتحہ سے پہلے۔" },
+      "supplications": [
+        {
+          "id": "opening-istiftah",
+          "option": null,
+          "arabic": "اللَّهُمَّ بَاعِدْ بَيْنِي وَبَيْنَ خَطَايَايَ كَمَا بَاعَدْتَ بَيْنَ الْمَشْرِقِ وَالْمَغْرِبِ، اللَّهُمَّ نَقِّنِي مِنْ خَطَايَايَ كَمَا يُنَقَّى الثَّوْبُ الْأَبْيَضُ مِنَ الدَّنَسِ، اللَّهُمَّ اغْسِلْ خَطَايَايَ بِالْمَاءِ وَالثَّلْجِ وَالْبَرَدِ",
+          "transliteration": "Allahumma baa'id bayni wa bayna khatayaya kama baa'adta baynal-mashriqi wal-maghrib. Allahumma naqqini min khatayaya kama yunaqqath-thawbul-abyadu minad-danas. Allahummaghsil khatayaya bil-ma'i wath-thalji wal-barad.",
+          "english": "O Allah, distance me from my sins as You have distanced the East from the West. O Allah, cleanse me of my sins as a white garment is cleansed of dirt. O Allah, wash away my sins with water, snow and hail.",
+          "urdu": "اے اللہ! میرے گناہوں کو مجھ سے اتنا دور کر دے جتنا تو نے مشرق اور مغرب کے درمیان فاصلے رکھا ہے۔ اے اللہ! میرے گناہوں کو مجھ سے اس طرح پاک کر دے جیسے سفید کپڑا میل کچیل سے پاک کیا جاتا ہے۔ اے اللہ! میرے گناہوں کو پانی، برف اور اولے سے دھو دے۔",
+          "narrator": "Abu Hurairah رضي الله عنه",
+          "context": { "en": "The Messenger ﷺ said this during the short pause after the opening takbeer and before reciting the Quran.", "ur": "رسول اللہ ﷺ نے یہ دعا تکبیر تحریمہ اور قراءت کے درمیان مختصر توقف کے دوران کہی۔" },
+          "references": [{ "collection": "Sahih al-Bukhari", "number": "744", "url": "https://sunnah.com/bukhari:744" }],
+          "authenticity": "Sahih al-Bukhari",
+          "classification": "Prophet ﷺ recited",
+          "attributionNote": "Narrated from Abu Hurairah رضي الله عنه."
+        }
+      ]
+    },
+    {
+      "number": 2,
+      "title": { "en": "Qunoot", "ur": "قنوت", "ar": "القنوت في الوتر" },
+      "timing": { "en": "Qunoot in Witr prayer, before Ruku.", "ur": "نماز وتر میں رکوع سے پہلے قنوت۔" },
+      "supplications": [
+        {
+          "id": "witr-qunoot",
+          "option": null,
+          "arabic": "اللَّهُمَّ اهْدِنِي فِيمَنْ هَدَيْتَ، وَعَافِنِي فِيمَنْ عَافَيْتَ، وَتَوَلَّنِي فِيمَنْ تَوَلَّيْتَ، وَبَارِكْ لِي فِيمَا أَعْطَيْتَ، وَقِنِي شَرَّ مَا قَضَيْتَ، إِنَّكَ تَقْضِي وَلَا يُقْضَى عَلَيْكَ، وَإِنَّهُ لَا يَذِلُّ مَنْ وَالَيْتَ، وَلَا يَعِزُّ مَنْ عَادَيْتَ، تَبَارَكْتَ رَبَّنَا وَتَعَالَيْتَ",
+          "transliteration": "Allahumma-hdini feeman hadayt, wa 'aafini feeman 'aafayt, wa tawallani feeman tawallayt, wa baarik li feema a'tayt, wa qini sharra ma qadayt. Innaka taqdi wa la yuqda 'alayk, wa innahu la yadhillu man waalayt, wa la ya'izzu man 'adayt. Tabaarakta Rabbana wa ta'aalayt.",
+          "english": "O Allah, guide me among those You have guided, grant me well-being among those You have granted well-being, take me into Your care among those You have taken into Your care, bless what You have given me, and protect me from the evil of what You have decreed. You decree, and none can decree over You. Whoever You befriend is never humiliated, and whoever You oppose is never honoured. Blessed and Exalted are You, our Lord.",
+          "urdu": "اے اللہ! مجھے ان لوگوں میں شامل فرما جنہیں تو نے ہدایت عطا کی، مجھے ان لوگوں میں عافیت دے جنہیں تو نے عافیت عطا کی، مجھے ان لوگوں کی نگہبانی میں لے جنہیں تو نے اپنی ولایت میں رکھا، میری عطا کردہ چیزوں میں برکت دے، اور جو فیصلہ تو نے کیا اس کے شر سے میری حفاظت فرما۔ تو ہی فیصلہ کرتا ہے، تیرے خلاف فیصلہ نہیں کیا جاتا۔ جسے تو نے دوست رکھا وہ ذلیل نہیں ہوتا۔ اے ہمارے رب! تو بابرکت اور بہت بلند ہے۔",
+          "narrator": "Al-Hasan ibn Ali رضي الله عنهما",
+          "context": { "en": "This wording was taught for Qunoot in Witr. It is not a required supplication in every obligatory prayer.", "ur": "یہ کلمات نماز وتر کے قنوت کے لیے سکھائے گئے ہیں۔ ہر فرض نماز کے لیے اس دعا کا ہونا لازم نہیں۔" },
+          "references": [{ "collection": "Sunan Abi Dawud", "number": "1425", "url": "https://sunnah.com/abudawud:1425" }],
+          "authenticity": "Sahih (Al-Albani)",
+          "classification": "Prophet ﷺ taught",
+          "attributionNote": "Al-Hasan ibn Ali رضي الله عنهما reports that the Messenger ﷺ taught him these words for Witr."
+        }
+      ]
+    },
+    {
+      "number": 3,
+      "title": { "en": "After rising from Ruku", "ur": "رکوع سے کھڑے ہونے کے بعد", "ar": "بعد الرفع من الركوع" },
+      "timing": { "en": "Standing upright after Ruku, after saying Sami'Allahu liman hamidah.", "ur": "رکوع سے کھڑے ہو کر سیدھا کھڑے رہنے کی حالت میں، سماع اور حمد کے بعد۔" },
+      "supplications": [
+        {
+          "id": "after-ruku-full-praise",
+          "option": { "en": "Supplication A", "ur": "دعا الف" },
+          "arabic": "اللَّهُمَّ رَبَّنَا لَكَ الْحَمْدُ، مِلْءَ السَّمَاوَاتِ وَمِلْءَ الْأَرْضِ وَمِلْءَ مَا شِئْتَ مِنْ شَيْءٍ بَعْدُ",
+          "transliteration": "Allahumma Rabbana lakal-hamd, mil'as-samawati wa mil'al-ardi wa mil'a ma shi'ta min shay'in ba'd.",
+          "english": "O Allah, our Lord, to You belongs all praise, filling the heavens, the earth and whatever else You will.",
+          "urdu": "اے اللہ! اے ہمارے رب! تمام حمد تیرے لیے ہے؛ آسمانوں اور زمین کی بھرپوری سے، اور تیرے چاہے ہوئے ہر اور چیز سے۔",
+          "narrator": "Ibn Abbas رضي الله عنهما",
+          "context": { "en": "This wording is reported after the Prophet ﷺ said Sami'Allahu liman hamidah.", "ur": "یہ کلمات رسول اللہ ﷺ کے «سمع الله لمن حمده» کہنے کے بعد بیان ہوئے ہیں۔" },
+          "references": [{ "collection": "Sunan an-Nasa'i", "number": "1066", "url": "https://sunnah.com/nasai:1066" }],
+          "authenticity": "Sahih (Darussalam)",
+          "classification": "Prophet ﷺ recited",
+          "attributionNote": "Ibn Abbas رضي الله عنهما narrated that the Prophet ﷺ used this wording."
+        },
+        {
+          "id": "after-ruku-companion-praise",
+          "option": { "en": "Supplication B — Additional Dhikr", "ur": "دعا ب — اضافی ذکر" },
+          "arabic": "رَبَّنَا وَلَكَ الْحَمْدُ، حَمْدًا كَثِيرًا طَيِّبًا مُبَارَكًا فِيهِ",
+          "transliteration": "Rabbana wa lakal-hamd, hamdan kathiran tayyiban mubarakan fih.",
+          "english": "Our Lord, to You belongs all praise — abundant, pure and blessed praise.",
+          "urdu": "اے ہمارے رب! ہر قسم کی بہترین، پاکیزہ اور بابرکت کثیر حمد تیرے لیے ہے۔",
+          "narrator": "Rifa'ah ibn Rafi' رضي الله عنه",
+          "context": { "en": "A companion said these words after the Prophet ﷺ rose from Ruku and said Sami'Allahu liman hamidah. The Prophet ﷺ approved the statement.", "ur": "ایک صحابی نے یہ کلمات رسول اللہ ﷺ کے «سمع الله لمن حمده» کہنے کے بعد کہا، اور رسول اللہ ﷺ نے انہیں پسند فرمایا۔" },
+          "references": [{ "collection": "Sahih al-Bukhari", "number": "799", "url": "https://sunnah.com/bukhari:799" }],
+          "authenticity": "Sahih al-Bukhari",
+          "classification": "Companion's wording, approved by the Prophet ﷺ",
+          "attributionNote": "This narration establishes the approved wording of Rifa'ah رضي الله عنه; it does not establish that the Prophet ﷺ personally recited these exact words."
+        }
+      ]
+    },
+    {
+      "number": 4,
+      "title": { "en": "During Ruku", "ur": "رکوع میں", "ar": "التسبيح في الركوع" },
+      "timing": { "en": "While bowing in Ruku.", "ur": "نماز کے رکوع میں جھکنے کی حالت میں۔" },
+      "supplications": [
+        {
+          "id": "ruku-tasbih",
+          "option": null,
+          "arabic": "سُبْحَانَكَ اللَّهُمَّ رَبَّنَا وَبِحَمْدِكَ، اللَّهُمَّ اغْفِرْ لِي",
+          "transliteration": "Subhanaka Allahumma Rabbana wa bihamdika, Allahummaghfir li.",
+          "english": "Glory be to You, O Allah, our Lord, and praise be to You. O Allah, forgive me.",
+          "urdu": "پاک ہے تو اے اللہ! اے ہمارے رب! اور تیری حمد کے ساتھ۔ اے اللہ! مجھے بخش دے۔",
+          "narrator": "A'ishah رضي الله عنها",
+          "context": { "en": "A'ishah reported that the Prophet ﷺ frequently said this while bowing and prostrating.", "ur": "ام المؤمنین عائشہ رضی اللہ عنہا نے بیان کیا کہ رسول اللہ ﷺ رکوع اور سجود میں یہ کلمات کثرت سے کہتے تھے۔" },
+          "references": [{ "collection": "Sahih al-Bukhari", "number": "817", "url": "https://sunnah.com/bukhari:817" }, { "collection": "Sahih Muslim", "number": "484a", "url": "https://sunnah.com/muslim:484a" }],
+          "authenticity": "Sahih",
+          "classification": "Prophet ﷺ recited",
+          "attributionNote": "The wording is also established as frequent in Ruku and Sajdah."
+        }
+      ]
+    },
+    {
+      "number": 5,
+      "title": { "en": "During Sajdah", "ur": "سجود میں", "ar": "الدعاء في السجود" },
+      "timing": { "en": "While prostrating. Sajdah is the closest position for a servant to his Lord.", "ur": "سجدے میں۔ سجدے کی حالت میں بندہ اپنے رب سے قریب ہوتا ہے۔" },
+      "supplications": [
+        {
+          "id": "sajdah-forgiveness",
+          "option": null,
+          "arabic": "اللَّهُمَّ اغْفِرْ لِي ذَنْبِي كُلَّهُ، دِقَّهُ وَجِلَّهُ، وَأَوَّلَهُ وَآخِرَهُ، وَعَلَانِيَتَهُ وَسِرَّهُ",
+          "transliteration": "Allahummaghfir li dhanbi kullahu, diqqahu wa jillahu, wa awwalahu wa akhirahu, wa 'alaniyatahu wa sirrahu.",
+          "english": "O Allah, forgive all my sins: the small and the great, the first and the last, the apparent and the hidden.",
+          "urdu": "اے اللہ! میرے سارے گناہ بخش دے، چھوٹے اور بڑے، پہلے اور آخری، ظاہری اور پوشیدہ۔",
+          "narrator": "Abu Hurairah رضي الله عنه",
+          "context": { "en": "The Prophet ﷺ was asked to seek forgiveness in this comprehensive wording while in Sajdah.", "ur": "رسول اللہ ﷺ نے سجدے کی حالت میں گناہوں کی یہ جامع دعا کی۔" },
+          "references": [{ "collection": "Sahih Muslim", "number": "483", "url": "https://sunnah.com/muslim:483" }],
+          "authenticity": "Sahih Muslim",
+          "classification": "Prophet ﷺ recited",
+          "attributionNote": "The Prophet ﷺ is also reported to have said: «أَقْرَبُ مَا يَكُونُ الْعَبْدُ مِنْ رَبِّهِ وَهُوَ سَاجِدٌ فَأَكْثِرُوا الدُّعَاءَ». Reference: Sahih Muslim 482."
+        }
+      ]
+    },
+    {
+      "number": 6,
+      "title": { "en": "Between the two Sajdahs", "ur": "دونوں سجدوں کے درمیان", "ar": "ما بين السجدتين" },
+      "timing": { "en": "While sitting between the two prostrations.", "ur": "دونوں سجدوں کے درمیان بیٹھنے کی حالت میں۔" },
+      "supplications": [
+        {
+          "id": "between-sajdahs-rabbighfir",
+          "option": { "en": "Supplication A", "ur": "دعا الف" },
+          "arabic": "رَبِّ اغْفِرْ لِي، رَبِّ اغْفِرْ لِي",
+          "transliteration": "Rabbighfir li, Rabbighfir li.",
+          "english": "My Lord, forgive me. My Lord, forgive me.",
+          "urdu": "اے میرے رب! مجھے بخش دے۔ اے میرے رب! مجھے بخش دے۔",
+          "narrator": "Hudhayfah ibn al-Yaman رضي الله عنه",
+          "context": { "en": "Hudhayfah reported that the Messenger ﷺ repeated this supplication while sitting between the two Sajdahs.", "ur": "حذیفہ بن الیمان رضی اللہ عنہ نے بیان کیا کہ رسول اللہ ﷺ نے دونوں سجدوں کے درمیان یہ دعا دہراتی۔" },
+          "references": [{ "collection": "Sunan Abi Dawud", "number": "874", "url": "https://sunnah.com/abudawud:874" }],
+          "authenticity": "Sahih (Al-Albani)",
+          "classification": "Prophet ﷺ recited",
+          "attributionNote": "The narration also describes the full sequence of the Prophet's night prayer."
+        },
+        {
+          "id": "between-sajdahs-comprehensive",
+          "option": { "en": "Supplication B", "ur": "دعا ب" },
+          "arabic": "اللَّهُمَّ اغْفِرْ لِي، وَارْحَمْنِي، وَعَافِنِي، وَاهْدِنِي، وَارْزُقْنِي",
+          "transliteration": "Allahummaghfir li, warhamni, wa 'afini, wahdini, warzuqni.",
+          "english": "O Allah, forgive me, have mercy upon me, grant me well-being, guide me and provide for me.",
+          "urdu": "اے اللہ! مجھے بخش دے، مجھ پر رحم فرما، مجھے عافیت دے، میری ہدایت فرما اور مجھے رزق عطا فرما۔",
+          "narrator": "Abdullah ibn Abbas رضي الله عنهما",
+          "context": { "en": "Ibn Abbas reported that the Prophet ﷺ used this supplication while sitting between the two Sajdahs.", "ur": "عبد اللہ بن عباس رضی اللہ عنہما نے روایت کی کہ رسول اللہ ﷺ دونوں سجدوں کے درمیان یہ دعا کیا کرتے تھے۔" },
+          "references": [{ "collection": "Sunan Abi Dawud", "number": "850", "url": "https://sunnah.com/abudawud:850" }],
+          "authenticity": "Hasan (Al-Albani)",
+          "classification": "Prophet ﷺ recited",
+          "attributionNote": "Grade reported on Sunnah.com: Hasan."
+        }
+      ]
+    },
+    {
+      "number": 7,
+      "title": { "en": "After Tashahhud and Durood", "ur": "تشہد اور درود کے بعد", "ar": "الدعاء بعد التشهد والصلوات" },
+      "timing": { "en": "After praising Allah and sending Durood upon the Prophet ﷺ in the final sitting, before Salam.", "ur": "تشہد کی آخری مجلس میں اللہ کی حمد اور نبی ﷺ پر درود کے بعد سلام سے پہلے۔" },
+      "supplications": [
+        {
+          "id": "after-tashahhud-protection",
+          "option": null,
+          "arabic": "اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنْ عَذَابِ الْقَبْرِ، وَأَعُوذُ بِكَ مِنْ فِتْنَةِ الْمَسِيحِ الدَّجَّالِ، وَأَعُوذُ بِكَ مِنْ فِتْنَةِ الْمَحْيَا وَفِتْنَةِ الْمَمَاتِ، اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنَ الْمَأْثَمِ وَالْمَغْرَمِ",
+          "transliteration": "Allahumma inni a'udhu bika min 'adhabil-qabr, wa a'udhu bika min fitnatil-Masihid-Dajjal, wa a'udhu bika min fitnatil-mahya wa fitnatil-mamat. Allahumma inni a'udhu bika minal-ma'thami wal-maghram.",
+          "english": "O Allah, I seek refuge in You from the punishment of the grave, the trial of the False Messiah, the trials of life and death, and from sin and debt.",
+          "urdu": "اے اللہ! میں تیری پناہ مانگتا ہوں قبر کے عذاب سے، مسیح دجال کی فتنے سے، زندگی اور موت کے فتنے سے، اور گناہ اور قرض سے۔",
+          "narrator": "A'ishah رضي الله عنها",
+          "context": { "en": "The Prophet ﷺ used this supplication in prayer after Tashahhud. It is followed by personal supplications after praise and Durood.", "ur": "رسول اللہ ﷺ تشہد کے بعد نماز میں یہ دعائیں کرتے تھے۔ حمد و درود کے بعد بندہ اپنی ضرورت کی دعا بھی مانگ سکتا ہے۔" },
+          "references": [{ "collection": "Sahih al-Bukhari", "number": "832, 833", "url": "https://sunnah.com/bukhari:832" }, { "collection": "Sahih Muslim", "number": "589", "url": "https://sunnah.com/muslim:589" }, { "collection": "Jami' at-Tirmidhi", "number": "3477", "url": "https://sunnah.com/tirmidhi:3477" }],
+          "authenticity": "Sahih — Bukhari and Muslim; Tirmidhi 3477: Hasan Sahih",
+          "classification": "Prophet ﷺ recited",
+          "attributionNote": "Tirmidhi 3477 gives the context that supplication after praise and Durood should begin with gratitude and salat upon the Prophet ﷺ."
+        }
+      ]
+    }
+  ]
+}

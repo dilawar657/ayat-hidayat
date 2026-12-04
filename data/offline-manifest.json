@@ -1,8 +1,9 @@
 {
-  "version": "1fd4777a87be05d9",
+  "version": "cdbcb048779ed224",
   "files": [
     "data/surahs.json",
     "data/duas.json",
+    "data/duas-in-salah.json",
     "data/topics.json",
     "data/daily-guidance-index.json",
     "data/ahkamat/surah-1.json",
