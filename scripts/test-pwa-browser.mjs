@@ -111,11 +111,38 @@ try {
   const originalManifest = await readFile(manifestPath)
   try {
     const manifest = JSON.parse(originalManifest)
+    if (activeVersion !== manifest.version) throw new Error('The active offline package does not match the deployed manifest before update testing.')
     manifest.version = '1111111111111111'
     await writeFile(manifestPath, JSON.stringify(manifest, null, 2) + '\n')
     const synced = await evaluate("new Promise(resolve=>{const ch=new MessageChannel();ch.port1.onmessage=e=>{if(e.data.type==='SYNC_COMPLETE')resolve(e.data.version);if(e.data.type==='SYNC_FAILED')resolve('failed')};const w=navigator.serviceWorker.controller;w.postMessage({type:'SYNC_OFFLINE_IF_PRESENT'},[ch.port2])})")
     if (synced !== manifest.version) throw new Error(`Automatic content sync did not activate the new package: ${synced}`)
     console.log('PASS automatic content sync switches to a fully validated new package')
+
+    const retryVersion = '3333333333333333'
+    manifest.version = retryVersion
+    await writeFile(manifestPath, JSON.stringify(manifest, null, 2) + '\n')
+    await evaluate(`(async()=>{
+      const registration=await navigator.serviceWorker.ready
+      const cache=await caches.open('ayat-offline-${retryVersion}')
+      await cache.put(new URL('data/duas-in-salah.json',registration.scope),new Response('{"positions":[]}',{headers:{'Content-Type':'application/json'}}))
+    })()`)
+    await evaluate("document.querySelector('#pwa-download').click()", false)
+    await waitFor("document.querySelector('#pwa-status')?.textContent.includes('Offline reading is ready') || document.querySelector('#pwa-status')?.textContent.includes('Download paused:')", 'corrupted staged Salah data retry', 120000)
+    const recovered = await evaluate(`(async()=>{
+      const registration=await navigator.serviceWorker.ready
+      const state=await caches.open('ayat-offline-state-v1')
+      const active=await state.match(new URL('__offline_active__',registration.scope))
+      const version=active?await active.text():''
+      const cache=await caches.open('ayat-offline-${retryVersion}')
+      const response=await cache.match(new URL('data/duas-in-salah.json',registration.scope))
+      const data=response?await response.json():null
+      return {version,status:document.querySelector('#pwa-status')?.textContent||'',positions:data?.positions?.length,supplications:data?.positions?.reduce((count,position)=>count+position.supplications.length,0)}
+    })()`)
+    if (recovered.status.includes('Download paused:') || recovered.version !== retryVersion ||
+        recovered.positions !== 7 || recovered.supplications !== 9) {
+      throw new Error(`Retry did not replace invalid staged Salah JSON with the valid response: ${JSON.stringify(recovered)}`)
+    }
+    console.log('PASS retry rejects corrupted staged Salah JSON, refetches the valid file, and activates all 9 supplications')
 
     manifest.version = '2222222222222222'
     manifest.files = [...manifest.files, 'data/missing-pwa-test.json']
@@ -123,7 +150,7 @@ try {
     await evaluate("document.querySelector('#pwa-download').click()", false)
     await waitFor("document.querySelector('#pwa-status')?.textContent.includes('Download paused:')", 'failed package validation', 120000)
     const preservedVersion = await evaluate("(async()=>{const r=await navigator.serviceWorker.ready;const c=await caches.open('ayat-offline-state-v1');const v=await c.match(new URL('__offline_active__',r.scope));return v?await v.text():''})()")
-    if (preservedVersion !== synced) throw new Error('A failed package update replaced the previously active offline content.')
+    if (preservedVersion !== retryVersion) throw new Error('A failed package update replaced the previously active offline content.')
     console.log('PASS failed package update preserves the previously active offline content')
   } finally {
     await writeFile(manifestPath, originalManifest)

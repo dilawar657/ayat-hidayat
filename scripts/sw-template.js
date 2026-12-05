@@ -52,23 +52,24 @@ function hasTextFields(value, fields) {
   return isRecord(value) && fields.every((field) => typeof value[field] === 'string' && value[field].trim())
 }
 
-function isValidDuasInSalah(data) {
+function salahDataValidationError(data) {
   if (!isRecord(data) ||
       !hasTextFields(data.title, ['en', 'ur', 'ar']) ||
       !hasTextFields(data.sourceNote, ['en', 'ur']) ||
       !Array.isArray(data.positions) ||
-      data.positions.length !== 7) return false
+      data.positions.length !== 7) return 'expected a titled catalog containing seven ordered positions'
 
   const supplicationIds = new Set()
-  return data.positions.every((position, index) => {
+  let supplicationCount = 0
+  for (const [index, position] of data.positions.entries()) {
     if (!isRecord(position) ||
         position.number !== index + 1 ||
         !hasTextFields(position.title, ['en', 'ur', 'ar']) ||
         !hasTextFields(position.timing, ['en', 'ur']) ||
         !Array.isArray(position.supplications) ||
-        !position.supplications.length) return false
+        !position.supplications.length) return `position ${index + 1} is incomplete`
 
-    return position.supplications.every((supplication) => {
+    for (const supplication of position.supplications) {
       if (!isRecord(supplication) ||
           !hasTextFields(supplication, ['id', 'arabic', 'transliteration', 'english', 'urdu', 'classification']) ||
           !hasTextFields(supplication.context, ['en', 'ur']) ||
@@ -79,12 +80,88 @@ function isValidDuasInSalah(data) {
             (reference.url !== undefined && (typeof reference.url !== 'string' || !reference.url.trim())),
           ) ||
           !(supplication.option === null || hasTextFields(supplication.option, ['en', 'ur'])) ||
-          supplicationIds.has(supplication.id)) return false
+          supplicationIds.has(supplication.id)) return `supplication data or references are incomplete in position ${index + 1}`
 
       supplicationIds.add(supplication.id)
+      supplicationCount += 1
+    }
+  }
+  return supplicationCount === 9 ? '' : `expected nine unique supplications, found ${supplicationCount}`
+}
+
+function isValidDuasInSalah(data) {
+  return salahDataValidationError(data) === ''
+}
+
+function isValidDuaCatalog(data) {
+  if (!isRecord(data) || !Array.isArray(data.categories) || !data.categories.length || !Array.isArray(data.duas)) return false
+  const duaIds = new Set()
+  for (const dua of data.duas) {
+    if (!isRecord(dua) ||
+        !hasTextFields(dua, ['id', 'title', 'arabic', 'transliteration', 'urdu', 'english']) ||
+        !hasTextFields(dua.context, ['en', 'ur']) ||
+        !Array.isArray(dua.references) || !dua.references.length ||
+        dua.references.some((reference) =>
+          !hasTextFields(reference, ['collection', 'number']) ||
+          (reference.url !== undefined && (typeof reference.url !== 'string' || !reference.url.trim())),
+        ) ||
+        !Array.isArray(dua.classification) || !dua.classification.length ||
+        dua.classification.some((item) => typeof item !== 'string' || !item.trim()) ||
+        duaIds.has(dua.id)) return false
+    duaIds.add(dua.id)
+  }
+
+  const categoryIds = new Set()
+  return data.categories.every((category) => {
+    if (!isRecord(category) ||
+        !hasTextFields(category.title, ['en', 'ur']) ||
+        !hasTextFields(category.description, ['en', 'ur']) ||
+        !hasTextFields(category, ['id', 'arabicTitle']) ||
+        !Array.isArray(category.duaIds) || !category.duaIds.length ||
+        categoryIds.has(category.id)) return false
+    categoryIds.add(category.id)
+    const referencedIds = new Set()
+    return category.duaIds.every((id) => {
+      if (typeof id !== 'string' || !id.trim() || referencedIds.has(id)) return false
+      referencedIds.add(id)
       return true
     })
   })
+}
+
+async function validateDuaCatalogRelationships(cache) {
+  const duaResponse = await cache.match(new URL('data/duas.json', self.registration.scope).href)
+  const salahResponse = await cache.match(new URL('data/duas-in-salah.json', self.registration.scope).href)
+  if (!await validJsonResponse(duaResponse) || !await validJsonResponse(salahResponse)) return false
+  const [duas, salah] = await Promise.all([duaResponse.json(), salahResponse.json()])
+  if (!isValidDuaCatalog(duas) || !isValidDuasInSalah(salah)) return false
+
+  const generalIds = new Set(duas.duas.map((dua) => dua.id))
+  const salahIds = new Set(salah.positions.flatMap((position) => position.supplications.map((dua) => dua.id)))
+  if ([...salahIds].some((id) => generalIds.has(id))) return false
+
+  const categoryIds = new Set()
+  for (const category of duas.categories) {
+    if (categoryIds.has(category.id)) return false
+    categoryIds.add(category.id)
+    const availableIds = category.id === 'duas-in-salah' ? salahIds : generalIds
+    if (category.duaIds.some((id) => !availableIds.has(id))) return false
+  }
+  const salahCategory = duas.categories.find((category) => category.id === 'duas-in-salah')
+  return Boolean(salahCategory &&
+    salahCategory.duaIds.length === salahIds.size &&
+    salahCategory.duaIds.every((id) => salahIds.has(id)))
+}
+
+async function contentValidationFailure(response, path) {
+  if (!response) return 'no cached response was available'
+  if (!response.ok) return `HTTP ${response.status}`
+  try { await response.clone().json() } catch { return 'response is not valid JSON' }
+  if (path === 'data/duas-in-salah.json') {
+    const data = await response.clone().json()
+    return `unsupported content shape: ${salahDataValidationError(data)}`
+  }
+  return 'unsupported content shape'
 }
 
 async function validateContentFile(path, response) {
@@ -92,7 +169,7 @@ async function validateContentFile(path, response) {
   let data
   try { data = await response.clone().json() } catch { return false }
   if (path === 'data/surahs.json') return Array.isArray(data) && data.length === 114
-  if (path === 'data/duas.json') return Array.isArray(data.categories) && data.categories.length > 0 && Array.isArray(data.duas)
+  if (path === 'data/duas.json') return isValidDuaCatalog(data)
   if (path === 'data/duas-in-salah.json') return isValidDuasInSalah(data)
   if (path === 'data/topics.json') return Array.isArray(data.topics) && data.topics.length === 12
   if (path === 'data/daily-guidance-index.json') return data.version === 1 && Array.isArray(data.records)
@@ -187,7 +264,10 @@ self.addEventListener('message', (event) => {
         if (!await validateContentFile(path, cached)) {
           if (cached) await cache.delete(url)
           const fileResponse = await fetch(url, { cache: 'no-store' })
-          if (!await validateContentFile(path, fileResponse)) throw new Error(`Could not validate ${path}`)
+          if (!await validateContentFile(path, fileResponse)) {
+            const reason = await contentValidationFailure(fileResponse, path)
+            throw new Error(`Could not validate ${path}: ${reason}`)
+          }
           cached = fileResponse.clone()
           await cache.put(url, cached)
         }
@@ -197,8 +277,13 @@ self.addEventListener('message', (event) => {
 
       const written = await caches.open(stageName)
       for (const path of manifest.files) {
-        if (!await validateContentFile(path, await written.match(new URL(path, self.registration.scope).href))) throw new Error(`Offline validation failed for ${path}`)
+        const cached = await written.match(new URL(path, self.registration.scope).href)
+        if (!await validateContentFile(path, cached)) {
+          const reason = await contentValidationFailure(cached, path)
+          throw new Error(`Offline validation failed for ${path}: ${reason}`)
+        }
       }
+      if (!await validateDuaCatalogRelationships(written)) throw new Error('Offline Dua catalog references failed validation.')
       await state.put(ACTIVE_KEY, new Response(manifest.version, { headers: { 'Content-Type': 'text/plain' } }))
       const oldPackages = (await caches.keys()).filter((name) => /^ayat-offline-[a-f0-9]{16}$/.test(name) && name !== stageName)
       await Promise.all(oldPackages.map((name) => caches.delete(name)))

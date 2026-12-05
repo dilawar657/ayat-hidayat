@@ -736,15 +736,41 @@
     }
     const categoryIds = new Set()
     for (const category of data.categories) {
-      if (!category.id || categoryIds.has(category.id) || !Array.isArray(category.duaIds)) {
+      if (!category.id || categoryIds.has(category.id) ||
+          !category.title?.en || !category.title?.ur ||
+          !category.description?.en || !category.description?.ur ||
+          !category.arabicTitle || !Array.isArray(category.duaIds) || !category.duaIds.length) {
         throw new Error(`Invalid or duplicate dua category: ${category.id || '(empty)'}`)
       }
       categoryIds.add(category.id)
+      const categoryDuaIds = new Set()
       for (const id of category.duaIds) {
-        if (!duaIds.has(id) && category.id !== 'duas-in-salah') continue
+        if (typeof id !== 'string' || !id.trim() || categoryDuaIds.has(id)) {
+          throw new Error(`Invalid or duplicate dua reference in category ${category.id}: ${id || '(empty)'}`)
+        }
+        categoryDuaIds.add(id)
       }
     }
     return data
+  }
+
+  function validateDuaCategoryReferences(data, salah) {
+    const duaIds = new Set(data.duas.map((dua) => dua.id))
+    const salahIds = new Set(salah?.positions.flatMap((position) => position.supplications.map((dua) => dua.id)) || [])
+    for (const category of data.categories) {
+      if (category.id === 'duas-in-salah' && !salah) continue
+      const availableIds = category.id === 'duas-in-salah' ? salahIds : duaIds
+      const missingIds = category.duaIds.filter((id) => !availableIds.has(id))
+      if (missingIds.length) {
+        throw new Error(`Unknown dua ID in category ${category.id}: ${missingIds.join(', ')}`)
+      }
+    }
+    if (!salah) return
+    const salahCategory = data.categories.find((category) => category.id === 'duas-in-salah')
+    if (!salahCategory || salahCategory.duaIds.length !== salahIds.size ||
+        salahCategory.duaIds.some((id) => !salahIds.has(id))) {
+      throw new Error('The Duas in Salah category must reference all nine canonical Salah supplications exactly once')
+    }
   }
 
   function duaCard(category, dua) {
@@ -896,6 +922,7 @@
       duasData = validateDuaCatalog(await response.json())
     }
     const salah = await loadSalahData()
+    validateDuaCategoryReferences(duasData, salah)
     const byId = new Map(duasData.duas.map((dua) => [dua.id, { ...dua, sourceKind: 'dua' }]))
     salah.positions.forEach((position) => position.supplications.forEach((dua) => {
       byId.set(dua.id, normalizedSalahDua(position, dua))
@@ -1382,7 +1409,12 @@
         if (!response.ok) throw new Error(`Could not load dua catalog: HTTP ${response.status}`)
         duasData = validateDuaCatalog(await response.json())
       }
-      await loadSalahData()
+      let salahLoadFailed = false
+      try {
+        await loadSalahData()
+      } catch {
+        salahLoadFailed = true
+      }
       if (requestId !== renderId) return
       const selectedCategory = categoryId
         ? duasData.categories.find((category) => category.id === categoryId)
@@ -1390,7 +1422,7 @@
       if (categoryId && !selectedCategory) throw new Error(`Unknown dua category: ${categoryId}`)
       const categories = selectedCategory ? [selectedCategory] : duasData.categories
       const duaById = new Map(duasData.duas.map((dua) => [dua.id, dua]))
-      salahData.positions.forEach((position) => position.supplications.forEach((dua) => duaById.set(dua.id, normalizedSalahDua(position, dua))))
+      salahData?.positions.forEach((position) => position.supplications.forEach((dua) => duaById.set(dua.id, normalizedSalahDua(position, dua))))
       const categoryCards = duasData.categories.map((category) => {
         const count = category.duaIds.length
         return `<a class="dua-category-card" href="${routeHref(`duas/${escapeHtml(category.id)}`)}">
@@ -1405,10 +1437,16 @@
       ).join('')
       const sections = categories.map((category) => {
         const count = category.duaIds.length
-        const cards = category.duaIds.map((id) => duaCard(category, duaById.get(id))).join('')
+        const missingIds = category.duaIds.filter((id) => !duaById.has(id))
+        const cards = category.duaIds
+          .filter((id) => duaById.has(id))
+          .map((id) => duaCard(category, duaById.get(id)))
+          .join('')
+        const unavailableMessage = category.id === 'duas-in-salah' ? text.loadSalahError : text.loadDuasError
+        const warning = missingIds.length ? `<p class="error-message" role="alert">${unavailableMessage}</p>` : ''
         return `<section class="dua-category-section" data-dua-category="${escapeHtml(category.id)}">
           <header class="dua-category-heading"><div><span class="dua-category-heading-arabic" lang="ar" dir="rtl">${escapeHtml(category.arabicTitle)}</span><h2>${escapeHtml(locale === 'ur' ? category.title.ur : category.title.en)}</h2><p lang="${locale}" dir="${locale === 'ur' ? 'rtl' : 'ltr'}">${escapeHtml(locale === 'ur' ? category.description.ur : category.description.en)}</p></div><span class="entry-count">${count} ${count === 1 ? text.dua : text.duasPlural}</span></header>
-          <div class="dua-list">${cards}</div>
+          <div class="dua-list">${cards}${warning}</div>
         </section>`
       }).join('')
       const backLink = selectedCategory
@@ -1416,7 +1454,8 @@
         : ''
       app.innerHTML = `${header()}<main><section class="duas-page page-container">
         ${backLink}
-        <header class="duas-page-heading"><span class="eyebrow"><span class="eyebrow-line"></span><span lang="ar" dir="rtl">أدعية نبوية</span> · ${text.duasTitle}</span><h1 lang="${locale}" dir="${locale === 'ur' ? 'rtl' : 'ltr'}">${text.duasTitle}</h1><p class="duas-tagline" lang="ar" dir="rtl">دعائیں جو رسول اللہ ﷺ نے سکھائیں یا خود پڑھیں</p><p lang="${locale}" dir="${locale === 'ur' ? 'rtl' : 'ltr'}">${text.duasDescription}</p><div class="duas-heading-actions"><div class="dua-total-count">${duasData.duas.length + 9} ${text.duaCountLabel}</div>${collectionButton(selectedCategory ? `dua-category:${selectedCategory.id}` : 'duas:all')}</div></header>
+        <header class="duas-page-heading"><span class="eyebrow"><span class="eyebrow-line"></span><span lang="ar" dir="rtl">أدعية نبوية</span> · ${text.duasTitle}</span><h1 lang="${locale}" dir="${locale === 'ur' ? 'rtl' : 'ltr'}">${text.duasTitle}</h1><p class="duas-tagline" lang="ar" dir="rtl">دعائیں جو رسول اللہ ﷺ نے سکھائیں یا خود پڑھیں</p><p lang="${locale}" dir="${locale === 'ur' ? 'rtl' : 'ltr'}">${text.duasDescription}</p><div class="duas-heading-actions"><div class="dua-total-count">${duasData.duas.length + (salahData ? 9 : 0)} ${text.duaCountLabel}</div>${collectionButton(selectedCategory ? `dua-category:${selectedCategory.id}` : 'duas:all')}</div></header>
+        ${salahLoadFailed ? `<p class="error-message" role="alert">${text.loadSalahError}</p>` : ''}
         <section class="dua-categories"><h2>${text.browseCategories}</h2><div class="dua-category-grid">${categoryCards}</div></section>
         <div class="dua-controls">
           <label class="search-field"><span aria-hidden="true">⌕</span><span class="sr-only">${text.duaSearchPlaceholder}</span><input id="dua-search" type="search" placeholder="${text.duaSearchPlaceholder}" autocomplete="off" dir="${locale === 'ur' ? 'rtl' : 'ltr'}"></label>

@@ -103,6 +103,22 @@ try {
   }
   console.log(`PASS Daily Guidance index includes all ${newRecords.length} new records and displays the Asia/Karachi date`)
 
+  await command('Page.navigate', { url: `${origin}/?dua-failure-isolation-test` })
+  await waitFor("document.querySelector('.site-header')", 'fresh app context for Dua fallback')
+  await evaluate("window.__originalDuaFetch=window.fetch;window.fetch=(input,...args)=>String(input).includes('data/duas-in-salah.json')?Promise.reject(new TypeError('Injected Salah feed failure')):window.__originalDuaFetch(input,...args)", false)
+  await evaluate("location.hash='#/duas'", false)
+  await waitFor("document.querySelectorAll('.dua-card').length === 39 && document.querySelectorAll('[role=alert]').length > 0", 'general Duas with unavailable Salah feed')
+  const fallbackDuas = await evaluate(`(()=>{
+    const cards=[...document.querySelectorAll('.dua-card')]
+    const ids=new Set(cards.map(card=>card.querySelector('[data-share-dua]')?.dataset.shareDua).filter(Boolean))
+    return {cards:cards.length,uniqueDuas:ids.size,categories:document.querySelectorAll('.dua-category-section').length,warning:document.querySelector('[role=alert]')?.textContent.trim()}
+  })()`)
+  if (fallbackDuas.cards !== 39 || fallbackDuas.uniqueDuas !== 38 || fallbackDuas.categories !== 8 || !fallbackDuas.warning) {
+    throw new Error(`General Dua fallback did not preserve available content: ${JSON.stringify(fallbackDuas)}`)
+  }
+  await evaluate("window.fetch=window.__originalDuaFetch;delete window.__originalDuaFetch", false)
+  console.log('PASS general Dua catalog remains visible with an explicit Salah warning when its separate feed fails')
+
   const routeChecks = [
     ['#/surahs', '.directory-grid', 'Surah directory'],
     ['#/topics', '.topic-card', 'topic directory'],
