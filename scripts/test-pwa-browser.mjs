@@ -185,9 +185,14 @@ try {
     await waitFor(`document.querySelectorAll('.ahkam-card').length === ${expectedCards}`, `offline Surah ${number}`)
     console.log(`PASS offline Surah ${number}: ${expectedCards} commandment cards render`)
   }
-  const offlinePdf = await evaluate("(async()=>{const collection=await window.AyatExport.resolveCollection('surah:58');const blob=await window.AyatExport.generateCollectionPdfBlob(collection);return {size:blob.size,type:blob.type,entries:collection.entries.length}})()")
-  if (offlinePdf.type !== 'application/pdf' || !offlinePdf.size || offlinePdf.entries !== 8) throw new Error(`Offline PDF export failed: ${JSON.stringify(offlinePdf)}`)
-  console.log(`PASS offline Surah 58 PDF export: ${offlinePdf.entries} entries, ${offlinePdf.size} bytes`)
+  for (const [number, expectedCards] of [[90, 5], [94, 2], [97, 2], [102, 2]]) {
+    await command('Page.navigate', { url: `http://127.0.0.1:8765/#/surah/${number}` })
+    await waitFor(`document.querySelectorAll('.ahkam-card').length === ${expectedCards}`, `offline Surah ${number}`)
+    console.log(`PASS offline Surah ${number}: ${expectedCards} commandment cards render`)
+  }
+  const offlinePdf = await evaluate("(async()=>{const collection=await window.AyatExport.resolveCollection('surah:90');const blob=await window.AyatExport.generateCollectionPdfBlob(collection);return {size:blob.size,type:blob.type,entries:collection.entries.length}})()")
+  if (offlinePdf.type !== 'application/pdf' || !offlinePdf.size || offlinePdf.entries !== 5) throw new Error(`Offline PDF export failed: ${JSON.stringify(offlinePdf)}`)
+  console.log(`PASS offline Surah 90 PDF export: ${offlinePdf.entries} entries, ${offlinePdf.size} bytes`)
 
   await command('Page.navigate', { url: 'http://127.0.0.1:8765/#/duas' })
   const dua = await waitFor("document.querySelector('.duas-page-heading h1')?.textContent.trim()", 'offline Dua catalog')
@@ -203,15 +208,24 @@ try {
   await command('Page.navigate', { url: 'http://127.0.0.1:8765/#/topics' })
   const topics = await waitFor("document.querySelectorAll('.topic-card').length", 'offline topic directory')
   if (topics !== 12) throw new Error(`Expected 12 topics offline, found ${topics}`)
-  await command('Page.navigate', { url: 'http://127.0.0.1:8765/#/topic/worship-faith' })
-  await waitFor("document.getElementById('commandment-tur-glorify-lord-when-rising-048') && document.getElementById('commandment-mujadila-believers-trust-allah-010')", 'offline topic entries')
+  for (const [topicId, recordIds] of [
+    ['worship-faith', ['sharh-strive-in-devotion-to-rabb-007-008', 'qadr-quran-revelation-001']],
+    ['business-wealth-trade', ['takathur-competition-worldly-increase-001-002']],
+    ['charity-helping', ['balad-free-a-slave-013', 'balad-feed-orphan-near-of-kin-014-015', 'balad-feed-poor-person-in-distress-014-016']],
+    ['patience-gratitude', ['sharh-hardship-ease-005-006', 'balad-humanity-created-in-hardship-004']]
+  ]) {
+    await command('Page.navigate', { url: `http://127.0.0.1:8765/#/topic/${topicId}` })
+    await waitFor(`${JSON.stringify(recordIds)}.every(id=>document.getElementById('commandment-'+id))`, `offline topic ${topicId} entries`)
+  }
   console.log('PASS offline topic directory and new Quran mappings render')
 
   await command('Page.navigate', { url: 'http://127.0.0.1:8765/#/search?q=52%3A48' })
   await waitFor("document.getElementById('commandment-tur-glorify-lord-when-rising-048')", 'offline search for new Surah content')
   const search = await evaluate("document.querySelectorAll('.commandment-search-result').length")
   if (search < 1) throw new Error('Offline search returned no results for the new Surah data.')
-  console.log(`PASS offline search finds new Surah content (${search} result)`)
+  await command('Page.navigate', { url: 'http://127.0.0.1:8765/#/search?q=90%3A13' })
+  await waitFor("document.getElementById('commandment-balad-free-a-slave-013')", 'offline search for new Al-Balad content')
+  console.log(`PASS offline search finds existing and new Surah content (${search} existing result; Al-Balad 90:13 found)`)
 
   await command('Emulation.setDeviceMetricsOverride', { width: 390, height: 844, deviceScaleFactor: 1, mobile: true })
   for (const [route, selector, label] of [

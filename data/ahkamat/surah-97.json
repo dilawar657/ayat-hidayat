@@ -2,7 +2,48 @@
     "surahNumber":  97,
     "surahNameArabic":  "القدر",
     "surahNameEnglish":  "Al-Qadr",
-    "ahkamat":  [
-
-                ]
+    "editorialNote": {
+        "ur": "اردو اور انگریزی مفاہیم مختصر اداریاتی ترجمے ہیں، شائع شدہ تراجم کے لفظ بہ لفظ اقتباسات نہیں۔ عربی متن اور آیات کے حوالے درج ذرائع سے جانچے گئے ہیں۔",
+        "en": "English and Urdu meanings are concise editorial renderings, not verbatim quotations from published translations. Arabic text and verse references were checked against the listed sources."
+    },
+    "ahkamat": [
+        {
+            "id": "qadr-quran-revelation-001",
+            "topicUrdu": "شبِ قدر میں قرآن کا نزول",
+            "topicEnglish": "The Quran Was Sent Down on the Night of Decree",
+            "references": ["97:1"],
+            "ayahs": [
+                {
+                    "reference": "97:1",
+                    "arabic": "إِنَّآ أَنزَلْنَـٰهُ فِى لَيْلَةِ ٱلْقَدْرِ",
+                    "urduMeaning": "بے شک ہم نے اسے شبِ قدر میں نازل کیا۔",
+                    "englishMeaning": "Indeed, We sent it down on the Night of Decree."
+                }
+            ],
+            "sources": [
+                "https://quran.com/97/1",
+                "https://quran.com/al-qadr/translations/ur",
+                "https://quran.com/al-qadr/translations/en?translations=131"
+            ]
+        },
+        {
+            "id": "qadr-better-than-thousand-months-003",
+            "topicUrdu": "شبِ قدر ہزار مہینوں سے بہتر ہے",
+            "topicEnglish": "The Night of Decree Is Better than a Thousand Months",
+            "references": ["97:3"],
+            "ayahs": [
+                {
+                    "reference": "97:3",
+                    "arabic": "لَيْلَةُ ٱلْقَدْرِ خَيْرٌ مِّنْ أَلْفِ شَهْرٍ",
+                    "urduMeaning": "شبِ قدر ہزار مہینوں سے بہتر ہے۔",
+                    "englishMeaning": "The Night of Decree is better than a thousand months."
+                }
+            ],
+            "sources": [
+                "https://quran.com/97/3",
+                "https://quran.com/al-qadr/translations/ur",
+                "https://quran.com/al-qadr/translations/en?translations=131"
+            ]
+        }
+    ]
 }

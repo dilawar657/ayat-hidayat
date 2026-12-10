@@ -2,7 +2,55 @@
     "surahNumber":  102,
     "surahNameArabic":  "التكاثر",
     "surahNameEnglish":  "At-Takathur",
-    "ahkamat":  [
-
-                ]
+    "editorialNote": {
+        "ur": "اردو اور انگریزی مفاہیم مختصر اداریاتی ترجمے ہیں، شائع شدہ تراجم کے لفظ بہ لفظ اقتباسات نہیں۔ عربی متن اور آیات کے حوالے درج ذرائع سے جانچے گئے ہیں۔",
+        "en": "English and Urdu meanings are concise editorial renderings, not verbatim quotations from published translations. Arabic text and verse references were checked against the listed sources."
+    },
+    "ahkamat": [
+        {
+            "id": "takathur-competition-worldly-increase-001-002",
+            "topicUrdu": "دنیاوی کثرت کی طلب غافل کر دیتی ہے",
+            "topicEnglish": "Rivalry in Worldly Increase Diverts You",
+            "references": ["102:1", "102:2"],
+            "ayahs": [
+                {
+                    "reference": "102:1",
+                    "arabic": "أَلْهَىٰكُمُ ٱلتَّكَاثُرُ",
+                    "urduMeaning": "کثرت میں ایک دوسرے سے بڑھنے کی چاہ نے تمہیں غافل کر دیا۔",
+                    "englishMeaning": "Rivalry in seeking more has distracted you."
+                },
+                {
+                    "reference": "102:2",
+                    "arabic": "حَتَّىٰ زُرْتُمُ ٱلْمَقَابِرَ",
+                    "urduMeaning": "یہاں تک کہ تم قبروں تک جا پہنچے۔",
+                    "englishMeaning": "Until you reach the graves."
+                }
+            ],
+            "sources": [
+                "https://quran.com/102/1",
+                "https://quran.com/102/2",
+                "https://quran.com/at-takathur/translations/ur",
+                "https://quran.com/at-takathur/translations/en?translations=131"
+            ]
+        },
+        {
+            "id": "takathur-questioned-about-blessings-008",
+            "topicUrdu": "نعمتوں کے بارے میں جواب دہی",
+            "topicEnglish": "You Will Be Questioned about the Blessings",
+            "references": ["102:8"],
+            "ayahs": [
+                {
+                    "reference": "102:8",
+                    "arabic": "ثُمَّ لَتُسْـَٔلُنَّ يَوْمَئِذٍ عَنِ ٱلنَّعِيمِ",
+                    "urduMeaning": "پھر اس دن تم سے نعمتوں کے بارے میں ضرور سوال کیا جائے گا۔",
+                    "englishMeaning": "Then, on that Day, you will surely be asked about the blessings."
+                }
+            ],
+            "sources": [
+                "https://quran.com/102/8",
+                "https://quran.com/at-takathur/translations/ur",
+                "https://quran.com/at-takathur/translations/en?translations=131"
+            ]
+        }
+    ]
 }

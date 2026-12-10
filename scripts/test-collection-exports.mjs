@@ -186,7 +186,9 @@ try {
     { key: 'surah:52', route: '#/surah/52', selector: '.ahkam-card', label: 'Surah At-Tur', expectedEntries: 4 },
     { key: 'surah:58', route: '#/surah/58', selector: '.ahkam-card', label: 'Surah Al-Mujadilah', expectedEntries: 8 },
     { key: 'surah:2', route: '#/surah/2', selector: '.ahkam-card', label: 'complete Surah Al-Baqarah', expectedEntries: 18, mustBeMultipage: true },
-    { key: 'topic:worship-faith', route: '#/topic/worship-faith', selector: '.topic-detail-heading', label: 'complete Worship & Faith topic', expectedEntries: 96, mustBeMultipage: true },
+    { key: 'surah:90', route: '#/surah/90', selector: '.ahkam-card', label: 'Surah Al-Balad', expectedEntries: 5 },
+    { key: 'topic:worship-faith', route: '#/topic/worship-faith', selector: '.topic-detail-heading', label: 'complete Worship & Faith topic', expectedEntries: 102, mustBeMultipage: true },
+    { key: 'topic:charity-helping', route: '#/topic/charity-helping', selector: '.topic-detail-heading', label: 'Charity & Helping Others topic', expectedEntries: 13, mustBeMultipage: true },
     { key: 'duas:all', route: '#/duas', selector: '.duas-page-heading', label: 'complete Dua catalog', expectedEntries: 47, mustBeMultipage: true },
     { key: 'salah:all', route: '#/duas-in-salah', selector: '.duas-page-heading', label: 'Duas in Salah', expectedEntries: 9, mustBeMultipage: true }
   ]
@@ -224,9 +226,9 @@ try {
     console.log(`PASS PNG ${filename}: ${image.length} bytes, 1080 × 1600; embedded Arabic, Urdu, and English fonts loaded`)
   }
 
-  await command('Page.navigate', { url: `${origin}/#/surah/52` })
-  await waitFor("document.querySelector('[data-open-collection=\"surah:52\"]')", 'collection share action')
-  await evaluate("document.querySelector('[data-open-collection=\"surah:52\"]').click()", false)
+  await command('Page.navigate', { url: `${origin}/#/surah/90` })
+  await waitFor("document.querySelector('[data-open-collection=\"surah:90\"]')", 'collection share action')
+  await evaluate("document.querySelector('[data-open-collection=\"surah:90\"]').click()", false)
   await waitFor("document.querySelector('#collection-share-modal [data-collection-action=\"share\"]')", 'collection share dialog')
   await evaluate(`(()=>{
     Object.defineProperty(navigator,'share',{configurable:true,value:async payload=>{

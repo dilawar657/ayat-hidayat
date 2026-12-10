@@ -2,7 +2,126 @@
     "surahNumber":  90,
     "surahNameArabic":  "البلد",
     "surahNameEnglish":  "Al-Balad",
-    "ahkamat":  [
-
-                ]
+    "editorialNote": {
+        "ur": "اردو اور انگریزی مفاہیم مختصر اداریاتی ترجمے ہیں، شائع شدہ تراجم کے لفظ بہ لفظ اقتباسات نہیں۔ عربی متن اور آیات کے حوالے درج ذرائع سے جانچے گئے ہیں۔",
+        "en": "English and Urdu meanings are concise editorial renderings, not verbatim quotations from published translations. Arabic text and verse references were checked against the listed sources."
+    },
+    "ahkamat": [
+        {
+            "id": "balad-humanity-created-in-hardship-004",
+            "topicUrdu": "انسان کو مشقت میں پیدا کیا گیا",
+            "topicEnglish": "Humanity Was Created in Hardship",
+            "references": ["90:4"],
+            "ayahs": [
+                {
+                    "reference": "90:4",
+                    "arabic": "لَقَدْ خَلَقْنَا ٱلْإِنسَـٰنَ فِى كَبَدٍ",
+                    "urduMeaning": "یقیناً ہم نے انسان کو مشقت میں پیدا کیا ہے۔",
+                    "englishMeaning": "We have certainly created humankind in hardship."
+                }
+            ],
+            "sources": [
+                "https://quran.com/90/4",
+                "https://quran.com/al-balad/translations/ur",
+                "https://quran.com/al-balad/translations/en?translations=131"
+            ]
+        },
+        {
+            "id": "balad-free-a-slave-013",
+            "topicUrdu": "غلام کو آزاد کرنا",
+            "topicEnglish": "Freeing a Slave",
+            "references": ["90:13"],
+            "ayahs": [
+                {
+                    "reference": "90:13",
+                    "arabic": "فَكُّ رَقَبَةٍ",
+                    "urduMeaning": "غلامی سے کسی کی گردن چھڑانا۔",
+                    "englishMeaning": "Freeing a slave."
+                }
+            ],
+            "sources": [
+                "https://quran.com/90/13",
+                "https://quran.com/al-balad/translations/ur",
+                "https://quran.com/al-balad/translations/en?translations=131"
+            ]
+        },
+        {
+            "id": "balad-feed-orphan-near-of-kin-014-015",
+            "topicUrdu": "بھوک کے دن قریبی رشتہ دار یتیم کو کھانا کھلانا",
+            "topicEnglish": "Feeding an Orphaned Relative in a Time of Hunger",
+            "references": ["90:14", "90:15"],
+            "ayahs": [
+                {
+                    "reference": "90:14",
+                    "arabic": "أَوْ إِطْعَـٰمٌ فِى يَوْمٍ ذِى مَسْغَبَةٍ",
+                    "urduMeaning": "یا بھوک کے دن کھانا کھلانا۔",
+                    "englishMeaning": "Or feeding on a day of severe hunger."
+                },
+                {
+                    "reference": "90:15",
+                    "arabic": "يَتِيمًا ذَا مَقْرَبَةٍ",
+                    "urduMeaning": "کسی قریبی رشتہ دار یتیم کو۔",
+                    "englishMeaning": "An orphan who is near of kin."
+                }
+            ],
+            "sources": [
+                "https://quran.com/90/14",
+                "https://quran.com/90/15",
+                "https://quran.com/al-balad/translations/ur",
+                "https://quran.com/al-balad/translations/en?translations=131"
+            ]
+        },
+        {
+            "id": "balad-feed-poor-person-in-distress-014-016",
+            "topicUrdu": "بھوک کے دن شدید حاجت مند کو کھانا کھلانا",
+            "topicEnglish": "Feeding a Needy Person in Severe Need",
+            "references": ["90:14", "90:16"],
+            "ayahs": [
+                {
+                    "reference": "90:14",
+                    "arabic": "أَوْ إِطْعَـٰمٌ فِى يَوْمٍ ذِى مَسْغَبَةٍ",
+                    "urduMeaning": "یا بھوک کے دن کھانا کھلانا۔",
+                    "englishMeaning": "Or feeding on a day of severe hunger."
+                },
+                {
+                    "reference": "90:16",
+                    "arabic": "أَوْ مِسْكِينًا ذَا مَتْرَبَةٍ",
+                    "urduMeaning": "یا شدید حاجت مند مسکین کو۔",
+                    "englishMeaning": "Or a poor person in severe need."
+                }
+            ],
+            "sources": [
+                "https://quran.com/90/14",
+                "https://quran.com/90/16",
+                "https://quran.com/al-balad/translations/ur",
+                "https://quran.com/al-balad/translations/en?translations=131"
+            ]
+        },
+        {
+            "id": "balad-faith-patience-compassion-companions-of-right-017-018",
+            "topicUrdu": "ایمان، صبر و رحم کی تلقین اور دائیں جانب والے",
+            "topicEnglish": "Faith, Mutual Encouragement, and the Companions of the Right",
+            "references": ["90:17", "90:18"],
+            "ayahs": [
+                {
+                    "reference": "90:17",
+                    "arabic": "ثُمَّ كَانَ مِنَ ٱلَّذِينَ ءَامَنُوا۟ وَتَوَاصَوْا۟ بِٱلصَّبْرِ وَتَوَاصَوْا۟ بِٱلْمَرْحَمَةِ",
+                    "urduMeaning": "پھر وہ ان لوگوں میں ہو جو ایمان لائیں اور ایک دوسرے کو صبر اور رحم کی نصیحت کریں۔",
+                    "englishMeaning": "Then he is among those who believe and urge one another to patience and compassion."
+                },
+                {
+                    "reference": "90:18",
+                    "arabic": "أُو۟لَـٰٓئِكَ أَصْحَـٰبُ ٱلْمَيْمَنَةِ",
+                    "urduMeaning": "یہی دائیں جانب والے لوگ ہیں۔",
+                    "englishMeaning": "These are the companions of the right."
+                }
+            ],
+            "sources": [
+                "https://quran.com/90/17",
+                "https://quran.com/90/18",
+                "https://quran.com/al-balad/translations/ur",
+                "https://quran.com/al-balad/translations/en?translations=131"
+            ]
+        }
+    ]
 }

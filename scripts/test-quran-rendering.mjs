@@ -5,7 +5,7 @@ import { join } from 'node:path'
 const root = fileURLToPath(new URL('../', import.meta.url))
 const endpoint = process.env.PWA_CDP_URL || 'http://127.0.0.1:9334'
 const origin = (process.env.PWA_TEST_ORIGIN || 'http://127.0.0.1:8765').replace(/\/$/u, '')
-const requestedSurahNumbers = [18, 19, 52, 58, 63, 87, 95, 105, 108, 111]
+const requestedSurahNumbers = [18, 19, 52, 58, 63, 87, 90, 94, 95, 97, 102, 105, 108, 111]
 const newRecords = []
 for (const surahNumber of requestedSurahNumbers) {
   const source = JSON.parse(await readFile(join(root, `data/ahkamat/surah-${surahNumber}.json`), 'utf8'))
@@ -17,7 +17,7 @@ const missingDailyIds = newRecords
   .map(({ commandment }) => commandment.id)
   .filter((id) => !dailyIndex.records.some((record) => record.id === id))
 if (missingDailyIds.length) throw new Error(`New commandments missing from Daily Guidance index: ${missingDailyIds.join(', ')}`)
-if (newRecords.length !== 46) throw new Error(`Expected 46 new commandment records, found ${newRecords.length}`)
+if (newRecords.length !== 57) throw new Error(`Expected 57 new commandment records, found ${newRecords.length}`)
 const targets = await (await fetch(`${endpoint}/json/list`)).json()
 const page = targets.find((target) => target.type === 'page' && target.url.startsWith(origin))
 if (!page) throw new Error('Open the local site in headless Chrome with remote debugging port 9334 first.')
@@ -147,7 +147,7 @@ try {
     await waitFor(`document.querySelectorAll('.ahkam-card').length === ${source.ahkamat.length}`, `populated Surah ${number}`)
     populatedSurahs.push(number)
   }
-  if (populatedSurahs.length !== 22) throw new Error(`Expected 22 populated Surahs, rendered ${populatedSurahs.length}`)
+  if (populatedSurahs.length !== 26) throw new Error(`Expected 26 populated Surahs, rendered ${populatedSurahs.length}`)
   console.log(`PASS all populated Surah routes render their expected card counts: ${populatedSurahs.join(', ')}`)
 
   await command('Emulation.setDeviceMetricsOverride', { width: 390, height: 844, deviceScaleFactor: 1, mobile: true })

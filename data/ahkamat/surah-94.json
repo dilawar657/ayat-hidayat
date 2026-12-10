@@ -2,7 +2,62 @@
     "surahNumber":  94,
     "surahNameArabic":  "الشرح",
     "surahNameEnglish":  "Ash-Sharh",
-    "ahkamat":  [
-
-                ]
+    "editorialNote": {
+        "ur": "اردو اور انگریزی مفاہیم مختصر اداریاتی ترجمے ہیں، شائع شدہ تراجم کے لفظ بہ لفظ اقتباسات نہیں۔ عربی متن اور آیات کے حوالے درج ذرائع سے جانچے گئے ہیں۔",
+        "en": "English and Urdu meanings are concise editorial renderings, not verbatim quotations from published translations. Arabic text and verse references were checked against the listed sources."
+    },
+    "ahkamat": [
+        {
+            "id": "sharh-hardship-ease-005-006",
+            "topicUrdu": "تنگی کے ساتھ آسانی ہے",
+            "topicEnglish": "Ease Comes with Hardship",
+            "references": ["94:5", "94:6"],
+            "ayahs": [
+                {
+                    "reference": "94:5",
+                    "arabic": "فَإِنَّ مَعَ ٱلْعُسْرِ يُسْرًا",
+                    "urduMeaning": "پس بے شک تنگی کے ساتھ آسانی ہے۔",
+                    "englishMeaning": "Surely, with hardship comes ease."
+                },
+                {
+                    "reference": "94:6",
+                    "arabic": "إِنَّ مَعَ ٱلْعُسْرِ يُسْرًا",
+                    "urduMeaning": "بے شک تنگی کے ساتھ آسانی ہے۔",
+                    "englishMeaning": "Indeed, with hardship comes ease."
+                }
+            ],
+            "sources": [
+                "https://quran.com/94/5",
+                "https://quran.com/94/6",
+                "https://quran.com/ash-sharh/translations/ur",
+                "https://quran.com/ash-sharh/translations/en?translations=131"
+            ]
+        },
+        {
+            "id": "sharh-strive-in-devotion-to-rabb-007-008",
+            "topicUrdu": "فارغ ہونے پر عبادت میں محنت اور رب کی طرف رغبت",
+            "topicEnglish": "Strive in Devotion and Turn to Your Lord",
+            "references": ["94:7", "94:8"],
+            "ayahs": [
+                {
+                    "reference": "94:7",
+                    "arabic": "فَإِذَا فَرَغْتَ فَٱنصَبْ",
+                    "urduMeaning": "پھر جب فارغ ہوں تو عبادت میں محنت کریں۔",
+                    "englishMeaning": "When you have finished, devote yourself to worship."
+                },
+                {
+                    "reference": "94:8",
+                    "arabic": "وَإِلَىٰ رَبِّكَ فَٱرْغَب",
+                    "urduMeaning": "اور اپنے رب ہی کی طرف رغبت رکھیں۔",
+                    "englishMeaning": "And turn your longing towards your Lord."
+                }
+            ],
+            "sources": [
+                "https://quran.com/94/7",
+                "https://quran.com/94/8",
+                "https://quran.com/ash-sharh/translations/ur",
+                "https://quran.com/ash-sharh/translations/en?translations=131"
+            ]
+        }
+    ]
 }
