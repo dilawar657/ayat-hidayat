@@ -152,19 +152,15 @@ async function exportCollection(testCase) {
   }
 
   await evaluate(`document.querySelector('[data-open-collection="${testCase.key}"]').click()`, false)
-  await waitFor("document.querySelector('#collection-share-modal [data-collection-action=\"pdf\"]')", `${testCase.label} export dialog`)
-  await evaluate("document.querySelector('#collection-share-modal [data-collection-action=\"pdf\"]').click()", false)
-  await waitFor(
-    "['Collection is ready.','The collection could not be generated.'].includes(document.querySelector('#collection-share-status')?.textContent.trim())",
-    `${testCase.label} PDF generation`,
-    120000,
-  )
-  const status = await evaluate("document.querySelector('#collection-share-status')?.textContent.trim()")
-  if (status !== 'Collection is ready.') throw new Error(`${testCase.label} export action failed: ${status}`)
-  const path = await waitForFile(metadata.filename, 120000)
-  const result = await inspectPdf(path, metadata, testCase.mustBeMultipage)
-  console.log(`PASS PDF ${metadata.filename}: ${metadata.entries.length} entries, ${result.pages} nonblank A4 pages, ${result.bytes} bytes, ${result.embeddedFontCount} embedded fonts; full English and references plus Arabic/Urdu glyph data verified`)
-  return { metadata, path, result }
+  await waitFor("document.querySelector('#collection-share-modal [data-collection-action=\"posters\"]')", `${testCase.label} poster dialog`)
+  const removedPdfControls = await evaluate(`!document.querySelector('[data-collection-action="pdf"]') && !document.querySelector('[data-collection-action="share"]')`)
+  if (!removedPdfControls) throw new Error(`${testCase.label} still exposes PDF or PDF-share controls.`)
+  await evaluate("document.querySelector('#collection-share-modal [data-collection-action=\"posters\"]').click()", false)
+  await waitFor("document.querySelectorAll('#collection-poster-results [data-download-poster]').length > 0", `${testCase.label} poster generation`, 120000)
+  const posterCount = await evaluate("document.querySelectorAll('#collection-poster-results [data-download-poster]').length")
+  if (!posterCount) throw new Error(`${testCase.label} produced no poster images.`)
+  console.log(`PASS POSTERS ${metadata.filename.replace(/\.pdf$/i, '')}: ${metadata.entries.length} entries, ${posterCount} PNG poster(s), PDF controls absent`)
+  return { metadata, posterCount }
 }
 
 try {
@@ -229,27 +225,41 @@ try {
   await command('Page.navigate', { url: `${origin}/#/surah/90` })
   await waitFor("document.querySelector('[data-open-collection=\"surah:90\"]')", 'collection share action')
   await evaluate("document.querySelector('[data-open-collection=\"surah:90\"]').click()", false)
-  await waitFor("document.querySelector('#collection-share-modal [data-collection-action=\"share\"]')", 'collection share dialog')
-  await evaluate(`(()=>{
-    Object.defineProperty(navigator,'share',{configurable:true,value:async payload=>{
-      window.__sharePayload={title:payload.title,text:payload.text,files:[...payload.files].map(file=>({name:file.name,type:file.type,size:file.size}))}
-    }})
-    Object.defineProperty(navigator,'canShare',{configurable:true,value:()=>true})
-  })()`, false)
-  await evaluate("document.querySelector('#collection-share-modal [data-collection-action=\"share\"]').click()", false)
-  await waitFor('window.__sharePayload?.files?.length === 1', 'native Web Share API call')
-  const sharedFile = await evaluate('window.__sharePayload.files[0]')
-  if (sharedFile.type !== 'application/pdf' || !sharedFile.name.endsWith('.pdf') || !sharedFile.size) {
-    throw new Error(`Native share received an invalid PDF: ${JSON.stringify(sharedFile)}`)
+  await waitFor("document.querySelector('#collection-share-modal [data-collection-action=\"posters\"]')", 'collection poster dialog')
+  const noPdfControls = await evaluate(`!document.querySelector('[data-collection-action="pdf"]') && !document.querySelector('[data-collection-action="share"]')`)
+  if (!noPdfControls) throw new Error('Collection dialog still contains PDF controls.')
+  const footerText = await evaluate(`(async()=>{window.__posterFillText=[];const original=CanvasRenderingContext2D.prototype.fillText;CanvasRenderingContext2D.prototype.fillText=function(text,...args){window.__posterFillText.push(String(text));return original.call(this,text,...args)};const collection=await window.AyatExport.resolveCollection('surah:90');await window.AyatExport.createCollectionPosters(collection);CanvasRenderingContext2D.prototype.fillText=original;return window.__posterFillText})()`)
+  if (!footerText.includes('https://ayat-hidayat.netlify.app/') ||
+      !footerText.some((text) => text.includes('https://chat.whatsapp.com/G59zMmNWFcD20steVXYVvA'))) {
+    throw new Error('Collection poster footer is missing the website or WhatsApp group link.')
   }
-  await evaluate(`(()=>{
-    delete navigator.share
-    Object.defineProperty(navigator,'canShare',{configurable:true,value:()=>false})
-    window.open=(url)=>{window.__shareFallbackUrl=url;return null}
-  })()`, false)
-  await evaluate("document.querySelector('#collection-share-modal [data-collection-action=\"share\"]').click()", false)
-  await waitFor('window.__shareFallbackUrl?.startsWith("https://wa.me/?text=")', 'share fallback')
-  console.log('PASS collection sharing: Web Share receives a PDF File and unsupported share falls back to PDF download plus WhatsApp link')
+  console.log('PASS collection posters: PDF removed; website and WhatsApp group links verified')
+
+  await command('Page.navigate', { url: `${origin}/#/surah/90` })
+  await waitFor("document.querySelector('[data-share-commandment]')", 'individual Ayah share action')
+  await evaluate(`(()=>{window.__shareFillText=[];const original=CanvasRenderingContext2D.prototype.fillText;CanvasRenderingContext2D.prototype.fillText=function(text,...args){window.__shareFillText.push(String(text));return original.call(this,text,...args)}})()`, false)
+  await evaluate("document.querySelector('[data-share-commandment]').click()", false)
+  await waitFor("document.querySelector('#share-card-modal')", 'individual Ayah share dialog')
+  await waitFor("document.querySelector('#share-card-preview')?.src", 'individual Ayah poster preview')
+  const individualFooterText = await evaluate('window.__shareFillText')
+  if (!individualFooterText.includes('https://ayat-hidayat.netlify.app/') ||
+      !individualFooterText.some((text) => text.includes('https://chat.whatsapp.com/G59zMmNWFcD20steVXYVvA'))) {
+    throw new Error('Individual Ayah poster is missing the website or WhatsApp group link.')
+  }
+  console.log('PASS individual Ayah picture: website and WhatsApp group links verified')
+
+  await command('Page.navigate', { url: `${origin}/#/duas` })
+  await waitFor("document.querySelector('[data-share-dua]')", 'individual Dua share action')
+  await evaluate(`(()=>{window.__duaShareFillText=[];const original=CanvasRenderingContext2D.prototype.fillText;CanvasRenderingContext2D.prototype.fillText=function(text,...args){window.__duaShareFillText.push(String(text));return original.call(this,text,...args)}})()`, false)
+  await evaluate("document.querySelector('[data-share-dua]').click()", false)
+  await waitFor("document.querySelector('#share-card-modal')", 'individual Dua share dialog')
+  await waitFor("document.querySelector('#share-card-preview')?.src", 'individual Dua poster preview')
+  const duaFooterText = await evaluate('window.__duaShareFillText')
+  if (!duaFooterText.includes('https://ayat-hidayat.netlify.app/') ||
+      !duaFooterText.some((text) => text.includes('https://chat.whatsapp.com/G59zMmNWFcD20steVXYVvA'))) {
+    throw new Error('Individual Dua poster is missing the website or WhatsApp group link.')
+  }
+  console.log('PASS individual Dua picture: website and WhatsApp group links verified')
 
   if (runtimeErrors.length || consoleErrors.length) {
     throw new Error(`Browser export errors: ${JSON.stringify({ runtimeErrors, consoleErrors })}`)

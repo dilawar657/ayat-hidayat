@@ -475,6 +475,7 @@
   const whatsappNumber = '923016728444'
   const whatsappUrl = `https://wa.me/${whatsappNumber}`
   const communityUrl = 'https://chat.whatsapp.com/G59zMmNWFcD20steVXYVvA'
+  const websiteUrl = 'https://ayat-hidayat.netlify.app/'
   let locale = 'en'
   let renderId = 0
   let activeCollection = null
@@ -1076,14 +1077,18 @@
   function ensurePdfLibrary() {
     if (window.pdfMake?.createPdf &&
         window.pdfMake.fonts?.NotoArabic &&
-        window.pdfMake.sharedVirtualfs?.storage?.['NotoNaskhArabic-Regular.ttf']) return Promise.resolve()
+        window.pdfMake.fonts?.NotoUrdu &&
+        window.pdfMake.sharedVirtualfs?.storage?.['NotoNaskhArabic-Regular.ttf'] &&
+        window.pdfMake.sharedVirtualfs?.storage?.['NotoNastaliqUrdu-Regular.ttf']) return Promise.resolve()
     if (!pdfLibraryPromise) {
       pdfLibraryPromise = (async () => {
         await loadLocalScript('vendor/pdfmake.min.js')
         await loadLocalScript('vendor/fonts-vfs.js')
         if (!window.pdfMake?.createPdf ||
             !window.pdfMake.fonts?.NotoArabic ||
-            !window.pdfMake.sharedVirtualfs?.storage?.['NotoNaskhArabic-Regular.ttf']) {
+            !window.pdfMake.fonts?.NotoUrdu ||
+            !window.pdfMake.sharedVirtualfs?.storage?.['NotoNaskhArabic-Regular.ttf'] ||
+            !window.pdfMake.sharedVirtualfs?.storage?.['NotoNastaliqUrdu-Regular.ttf']) {
           throw new Error('PDF engine or embedded fonts are unavailable')
         }
       })().catch((error) => {
@@ -1122,96 +1127,6 @@
       })
     }
     return posterFontsPromise
-  }
-
-  function collectionPdfDoc(collection) {
-    const content = []
-    const rtlText = (text) => `\u2067${String(text ?? '')}\u2069`
-    content.push(
-      { text: 'Ayat-e-Hidayat', style: 'brand', alignment: 'center', margin: [0, 0, 0, 4] },
-      { text: rtlText('آیاتِ ہدایت'), style: 'urduBrand', alignment: 'center', direction: 'rtl', margin: [0, 0, 0, 12] },
-      { text: collection.title, style: 'collectionTitle', alignment: 'left', margin: [0, 0, 0, 3] },
-    )
-    if (collection.titleUrdu) content.push({ text: rtlText(collection.titleUrdu), style: 'urduTitle', alignment: 'right', direction: 'rtl', margin: [0, 0, 0, 4] })
-    if (collection.titleArabic) content.push({ text: rtlText(collection.titleArabic), style: 'arabicTitle', alignment: 'right', direction: 'rtl', margin: [0, 0, 0, 10] })
-    content.push({ text: `${collection.entries.length} entries`, style: 'count', alignment: 'left', margin: [0, 0, 0, 18] })
-
-    collection.entries.forEach((entry, index) => {
-      const block = [
-        { text: `${String(index + 1).padStart(2, '0')}`, style: 'entryNumber', margin: [0, 0, 0, 5] }
-      ]
-      if (entry.kind === 'quran') {
-        if (entry.titleUrdu) block.push({ text: rtlText(entry.titleUrdu), style: 'urduEntryTitle', alignment: 'right', direction: 'rtl', margin: [0, 0, 0, 3] })
-        if (entry.titleEnglish) block.push({ text: entry.titleEnglish, style: 'englishEntryTitle', margin: [0, 0, 0, 7] })
-        entry.ayahs.forEach((ayah) => {
-          block.push(
-            { text: ayah.reference || '', style: 'reference', margin: [0, 0, 0, 4] },
-            { text: rtlText(ayah.arabic || ''), style: 'arabic', alignment: 'right', direction: 'rtl', margin: [0, 0, 0, 7] },
-            { text: rtlText(ayah.urduMeaning || ''), style: 'urdu', alignment: 'right', direction: 'rtl', margin: [0, 0, 0, 5] },
-            { text: ayah.englishMeaning || '', style: 'english', margin: [0, 0, 0, 7] },
-          )
-        })
-        if (entry.references) block.push({ text: `Reference: ${entry.references}`, style: 'reference', margin: [0, 2, 0, 0] })
-      } else {
-        if (entry.positionNumber) {
-          block.push({ text: `Position ${entry.positionNumber}${entry.positionTitle ? ` — ${entry.positionTitle.en}` : ''}`, style: 'englishEntryTitle', margin: [0, 0, 0, 3] })
-          if (entry.positionTitle?.ur) block.push({ text: rtlText(entry.positionTitle.ur), style: 'urduEntryTitle', alignment: 'right', direction: 'rtl', margin: [0, 0, 0, 7] })
-        }
-        block.push(
-          { text: rtlText(entry.arabic || ''), style: 'arabic', alignment: 'right', direction: 'rtl', margin: [0, 0, 0, 7] },
-          { text: entry.transliteration || '', style: 'transliteration', margin: [0, 0, 0, 5] },
-          { text: rtlText(entry.urdu || ''), style: 'urdu', alignment: 'right', direction: 'rtl', margin: [0, 0, 0, 5] },
-          { text: entry.english || '', style: 'english', margin: [0, 0, 0, 7] },
-        )
-        if (entry.context) {
-          const context = locale === 'ur' ? entry.context.ur : entry.context.en
-          if (context) block.push({ text: `Context: ${context}`, style: 'reference', margin: [0, 0, 0, 4] })
-        }
-        if (entry.narrator) block.push({ text: `Narrator: ${entry.narrator}`, style: 'reference', margin: [0, 0, 0, 3] })
-        if (entry.references) block.push({ text: `Reference: ${entry.references}`, style: 'reference', margin: [0, 0, 0, 3] })
-        if (entry.authenticity) block.push({ text: `Authenticity: ${entry.authenticity}`, style: 'reference', margin: [0, 0, 0, 3] })
-        if (entry.classification) block.push({ text: `Evidence: ${entry.classification}`, style: 'reference', margin: [0, 0, 0, 3] })
-        if (entry.attributionNote) block.push({ text: entry.attributionNote, style: 'reference', margin: [0, 3, 0, 3] })
-        if (entry.urls.length) block.push({ text: entry.urls.join('\n'), style: 'reference', link: entry.urls[0], margin: [0, 0, 0, 0] })
-      }
-      content.push({ stack: block, margin: [0, 0, 0, 14], keepTogether: true, unbreakable: false })
-    })
-
-    return {
-      pageSize: 'A4',
-      pageMargins: [46, 48, 46, 50],
-      defaultStyle: { font: 'NotoSans', fontSize: 10.5, lineHeight: 1.32, color: '#282b28' },
-      styles: {
-        brand: { font: 'NotoSans', fontSize: 13, bold: true, color: '#205b43' },
-        urduBrand: { font: 'NotoUrdu', fontSize: 16, color: '#205b43' },
-        collectionTitle: { font: 'NotoSans', fontSize: 22, bold: true, color: '#183e30' },
-        urduTitle: { font: 'NotoUrdu', fontSize: 17, color: '#205b43' },
-        arabicTitle: { font: 'NotoArabic', fontSize: 19, color: '#205b43' },
-        count: { fontSize: 9, color: '#6e746e' },
-        entryNumber: { fontSize: 9, bold: true, color: '#a1834b' },
-        urduEntryTitle: { font: 'NotoUrdu', fontSize: 15, bold: true, color: '#205b43' },
-        englishEntryTitle: { fontSize: 12.5, bold: true, color: '#183e30' },
-        arabic: { font: 'NotoArabic', fontSize: 16.5, lineHeight: 1.55, color: '#183e30' },
-        urdu: { font: 'NotoUrdu', fontSize: 13, lineHeight: 1.55, color: '#282b28' },
-        english: { fontSize: 10.5, lineHeight: 1.38 },
-        transliteration: { fontSize: 10, italics: true, color: '#596258' },
-        reference: { fontSize: 8.5, color: '#596258' }
-      },
-      header: (currentPage) => currentPage > 1 ? { text: collection.title, style: 'reference', alignment: 'left', margin: [46, 18, 46, 0] } : null,
-      footer: (currentPage, pageCount) => ({ text: `${currentPage} / ${pageCount}`, alignment: 'center', style: 'reference', margin: [0, 0, 0, 18] }),
-      content
-    }
-  }
-
-  async function generateCollectionPdfBlob(collection) {
-    await ensurePdfLibrary()
-    const blob = await pdfMake.createPdf(collectionPdfDoc(collection)).getBlob()
-    if (!(blob instanceof Blob) || !blob.size) throw new Error('PDF blob generation returned no data')
-    return blob
-  }
-
-  async function downloadCollectionPdf(collection) {
-    downloadBlob(await generateCollectionPdfBlob(collection), collection.filename)
   }
 
   function wrapPosterText(context, text, maxWidth, size, font) {
@@ -1315,9 +1230,17 @@
         }
       }
       context.direction = 'ltr'
+      context.textAlign = 'center'
       context.fillStyle = '#205b43'
       context.font = '600 16px Georgia'
-      context.fillText(`Page ${Math.floor(start / itemsPerPoster) + 1} of ${Math.ceil(collection.entries.length / itemsPerPoster)}`, canvas.width / 2, 1540)
+      context.fillText('Ayat-e-Hidayat', canvas.width / 2, 1488)
+      context.fillStyle = '#596258'
+      context.font = '400 14px "Noto Poster Sans", sans-serif'
+      context.fillText(websiteUrl, canvas.width / 2, 1522)
+      context.fillText(`WhatsApp Group: ${communityUrl}`, canvas.width / 2, 1552)
+      context.fillStyle = '#a1834b'
+      context.font = '600 14px Georgia'
+      context.fillText(`Page ${Math.floor(start / itemsPerPoster) + 1} of ${Math.ceil(collection.entries.length / itemsPerPoster)}`, canvas.width / 2, 1582)
       posters.push({ canvas, filename: collection.filename.replace(/\.pdf$/i, `-Poster-${String(posters.length + 1).padStart(2, '0')}.png`) })
     }
     return posters
@@ -1331,9 +1254,7 @@
         <header class="share-modal-header"><div><h2 id="collection-share-title">${text.shareCompleteCollection}</h2><p>${text.collectionTitle}: ${escapeHtml(activeCollection.title)}</p></div><button class="share-modal-close" type="button" data-collection-action="close" aria-label="${text.closeDialog}">×</button></header>
         <div class="collection-share-summary"><strong>${activeCollection.entries.length}</strong><span>${text.includedEntries}</span></div>
         <div class="collection-share-actions">
-          <button class="button button-primary" type="button" data-collection-action="pdf"><span>PDF</span>${text.downloadPdf}</button>
-          <button class="button button-secondary" type="button" data-collection-action="posters"><span>PNG</span>${text.createPosters}</button>
-          <button class="button button-secondary" type="button" data-collection-action="share">${text.shareCollection}</button>
+          <button class="button button-primary" type="button" data-collection-action="posters"><span>PNG</span>${text.createPosters}</button>
         </div>
         <p class="collection-share-status" id="collection-share-status" aria-live="polite"></p>
         <div id="collection-poster-results"></div>
@@ -1792,7 +1713,9 @@
     context.fillText('Ayat-e-Hidayat', width / 2, footerY)
     context.fillStyle = palette.muted
     context.font = `400 15px ${shareCardFonts.english}`
-    context.fillText('https://ayat-hidayat.netlify.app/', width / 2, footerY + 28)
+    context.fillText(websiteUrl, width / 2, footerY + 28)
+    context.font = `400 13px ${shareCardFonts.english}`
+    context.fillText(`WhatsApp Group: ${communityUrl}`, width / 2, footerY + 52)
     return layout
   }
 
@@ -1845,6 +1768,10 @@
     context.font = `500 17px ${shareCardFonts.english}`
     context.direction = 'ltr'
     context.fillText(`Ayat-e-Hidayat · ${dua.references.map((item) => `${item.collection} ${item.number}`).join(' · ')}`, width / 2, height - 75)
+    context.fillStyle = palette.muted
+    context.font = `400 13px ${shareCardFonts.english}`
+    context.fillText(websiteUrl, width / 2, height - 48)
+    context.fillText(`WhatsApp Group: ${communityUrl}`, width / 2, height - 26)
   }
 
   function shareableUrl(record) {
@@ -2557,17 +2484,6 @@
           closeCollectionModal()
           return
         }
-        if (action === 'pdf') {
-          if (status) status.textContent = copy[locale].generatingCollection
-          try {
-            await downloadCollectionPdf(activeCollection)
-            if (status) status.textContent = copy[locale].collectionReady
-          } catch (error) {
-            console.error(error)
-            if (status) status.textContent = copy[locale].collectionError
-          }
-          return
-        }
         if (action === 'posters') {
           if (status) status.textContent = copy[locale].generatingCollection
           try {
@@ -2591,26 +2507,6 @@
             if (status) status.textContent = copy[locale].collectionError
           }
           return
-        }
-        if (action === 'share') {
-          if (status) status.textContent = copy[locale].generatingCollection
-          try {
-            const blob = await generateCollectionPdfBlob(activeCollection)
-            const file = new File([blob], activeCollection.filename, { type: 'application/pdf' })
-            if (typeof navigator.share === 'function' && (!navigator.canShare || navigator.canShare({ files: [file] }))) {
-              await navigator.share({ title: activeCollection.title, text: `${activeCollection.title} — ${activeCollection.entries.length} entries`, files: [file] })
-              if (status) status.textContent = copy[locale].collectionReady
-            } else {
-              downloadBlob(blob, activeCollection.filename)
-              window.open(`https://wa.me/?text=${encodeURIComponent(`${activeCollection.title}\n${window.location.href}`)}`, '_blank', 'noopener,noreferrer')
-              if (status) status.textContent = 'PDF downloaded. Collection link opened for fallback sharing.'
-            }
-          } catch (error) {
-            if (error?.name !== 'AbortError') {
-              console.error(error)
-              if (status) status.textContent = copy[locale].collectionError
-            }
-          }
         }
         return
     }
@@ -2812,8 +2708,6 @@
 
   window.AyatExport = Object.freeze({
     resolveCollection,
-    collectionPdfDoc,
-    generateCollectionPdfBlob,
     createCollectionPosters,
   })
 
