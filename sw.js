@@ -1,4 +1,4 @@
-const BUILD_ID = '2514782ebbda95e7'
+const BUILD_ID = '0e85819947b403ed'
 const SHELL_CACHE = `ayat-shell-${BUILD_ID}`
 const STATE_CACHE = 'ayat-offline-state-v1'
 const ACTIVE_KEY = new URL('__offline_active__', self.registration.scope).href
@@ -213,13 +213,13 @@ self.addEventListener('fetch', (event) => {
 
   event.respondWith((async () => {
     const shell = await caches.open(SHELL_CACHE)
-    const cached = await shell.match(request)
-    if (cached) return cached
     try {
-      const response = await fetch(request)
+      const response = await fetch(request, { cache: 'no-store' })
       if (response.ok && url.pathname.startsWith(new URL(self.registration.scope).pathname)) await shell.put(request, response.clone())
       return response
-    } catch { return Response.error() }
+    } catch {
+      return (await shell.match(request)) || Response.error()
+    }
   })())
 })
 

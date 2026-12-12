@@ -1126,13 +1126,14 @@
 
   function collectionPdfDoc(collection) {
     const content = []
+    const rtlText = (text) => `\u2067${String(text ?? '')}\u2069`
     content.push(
       { text: 'Ayat-e-Hidayat', style: 'brand', alignment: 'center', margin: [0, 0, 0, 4] },
-      { text: 'آیاتِ ہدایت', style: 'urduBrand', alignment: 'center', direction: 'rtl', margin: [0, 0, 0, 12] },
+      { text: rtlText('آیاتِ ہدایت'), style: 'urduBrand', alignment: 'center', direction: 'rtl', margin: [0, 0, 0, 12] },
       { text: collection.title, style: 'collectionTitle', alignment: 'left', margin: [0, 0, 0, 3] },
     )
-    if (collection.titleUrdu) content.push({ text: collection.titleUrdu, style: 'urduTitle', alignment: 'right', direction: 'rtl', margin: [0, 0, 0, 4] })
-    if (collection.titleArabic) content.push({ text: collection.titleArabic, style: 'arabicTitle', alignment: 'right', direction: 'rtl', margin: [0, 0, 0, 10] })
+    if (collection.titleUrdu) content.push({ text: rtlText(collection.titleUrdu), style: 'urduTitle', alignment: 'right', direction: 'rtl', margin: [0, 0, 0, 4] })
+    if (collection.titleArabic) content.push({ text: rtlText(collection.titleArabic), style: 'arabicTitle', alignment: 'right', direction: 'rtl', margin: [0, 0, 0, 10] })
     content.push({ text: `${collection.entries.length} entries`, style: 'count', alignment: 'left', margin: [0, 0, 0, 18] })
 
     collection.entries.forEach((entry, index) => {
@@ -1140,13 +1141,13 @@
         { text: `${String(index + 1).padStart(2, '0')}`, style: 'entryNumber', margin: [0, 0, 0, 5] }
       ]
       if (entry.kind === 'quran') {
-        if (entry.titleUrdu) block.push({ text: entry.titleUrdu, style: 'urduEntryTitle', alignment: 'right', direction: 'rtl', margin: [0, 0, 0, 3] })
+        if (entry.titleUrdu) block.push({ text: rtlText(entry.titleUrdu), style: 'urduEntryTitle', alignment: 'right', direction: 'rtl', margin: [0, 0, 0, 3] })
         if (entry.titleEnglish) block.push({ text: entry.titleEnglish, style: 'englishEntryTitle', margin: [0, 0, 0, 7] })
         entry.ayahs.forEach((ayah) => {
           block.push(
             { text: ayah.reference || '', style: 'reference', margin: [0, 0, 0, 4] },
-            { text: ayah.arabic || '', style: 'arabic', alignment: 'right', direction: 'rtl', margin: [0, 0, 0, 7] },
-            { text: ayah.urduMeaning || '', style: 'urdu', alignment: 'right', direction: 'rtl', margin: [0, 0, 0, 5] },
+            { text: rtlText(ayah.arabic || ''), style: 'arabic', alignment: 'right', direction: 'rtl', margin: [0, 0, 0, 7] },
+            { text: rtlText(ayah.urduMeaning || ''), style: 'urdu', alignment: 'right', direction: 'rtl', margin: [0, 0, 0, 5] },
             { text: ayah.englishMeaning || '', style: 'english', margin: [0, 0, 0, 7] },
           )
         })
@@ -1154,12 +1155,12 @@
       } else {
         if (entry.positionNumber) {
           block.push({ text: `Position ${entry.positionNumber}${entry.positionTitle ? ` — ${entry.positionTitle.en}` : ''}`, style: 'englishEntryTitle', margin: [0, 0, 0, 3] })
-          if (entry.positionTitle?.ur) block.push({ text: entry.positionTitle.ur, style: 'urduEntryTitle', alignment: 'right', direction: 'rtl', margin: [0, 0, 0, 7] })
+          if (entry.positionTitle?.ur) block.push({ text: rtlText(entry.positionTitle.ur), style: 'urduEntryTitle', alignment: 'right', direction: 'rtl', margin: [0, 0, 0, 7] })
         }
         block.push(
-          { text: entry.arabic || '', style: 'arabic', alignment: 'right', direction: 'rtl', margin: [0, 0, 0, 7] },
+          { text: rtlText(entry.arabic || ''), style: 'arabic', alignment: 'right', direction: 'rtl', margin: [0, 0, 0, 7] },
           { text: entry.transliteration || '', style: 'transliteration', margin: [0, 0, 0, 5] },
-          { text: entry.urdu || '', style: 'urdu', alignment: 'right', direction: 'rtl', margin: [0, 0, 0, 5] },
+          { text: rtlText(entry.urdu || ''), style: 'urdu', alignment: 'right', direction: 'rtl', margin: [0, 0, 0, 5] },
           { text: entry.english || '', style: 'english', margin: [0, 0, 0, 7] },
         )
         if (entry.context) {

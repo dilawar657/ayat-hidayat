@@ -213,13 +213,13 @@ self.addEventListener('fetch', (event) => {
 
   event.respondWith((async () => {
     const shell = await caches.open(SHELL_CACHE)
-    const cached = await shell.match(request)
-    if (cached) return cached
     try {
-      const response = await fetch(request)
+      const response = await fetch(request, { cache: 'no-store' })
       if (response.ok && url.pathname.startsWith(new URL(self.registration.scope).pathname)) await shell.put(request, response.clone())
       return response
-    } catch { return Response.error() }
+    } catch {
+      return (await shell.match(request)) || Response.error()
+    }
   })())
 })
 
