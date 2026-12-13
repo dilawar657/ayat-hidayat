@@ -1168,7 +1168,7 @@
     for (let start = 0; start < collection.entries.length; start += itemsPerPoster) {
       const canvas = document.createElement('canvas')
       canvas.width = 1080
-      canvas.height = 1600
+      canvas.height = 1620
       const context = canvas.getContext('2d')
       context.fillStyle = '#f4f0e5'
       context.fillRect(0, 0, canvas.width, canvas.height)
@@ -1253,7 +1253,7 @@
       context.fillStyle = '#596258'
       context.font = '400 14px "Noto Poster Sans", sans-serif'
       context.fillText(websiteUrl, canvas.width / 2, 1522)
-      await drawCommunityQr(context, canvas.width - 230, 1390, 150)
+      await drawCommunityQr(context, canvas.width - 250, 1390, 180)
       context.textAlign = 'right'
       context.fillStyle = '#205b43'
       context.font = '600 13px "Noto Poster Sans", sans-serif'
@@ -1261,7 +1261,7 @@
       context.textAlign = 'center'
       context.fillStyle = '#a1834b'
       context.font = '600 14px Georgia'
-      context.fillText(`Page ${Math.floor(start / itemsPerPoster) + 1} of ${Math.ceil(collection.entries.length / itemsPerPoster)}`, canvas.width / 2, 1582)
+      context.fillText(`Page ${Math.floor(start / itemsPerPoster) + 1} of ${Math.ceil(collection.entries.length / itemsPerPoster)}`, canvas.width / 2, 1602)
       posters.push({ canvas, filename: collection.filename.replace(/\.pdf$/i, `-Poster-${String(posters.length + 1).padStart(2, '0')}.png`) })
     }
     return posters
@@ -1600,12 +1600,12 @@
         return block
       })
       layout = { title, titleLines, references, blocks, arabicSize, urduSize, englishSize, contentBottom: y }
-      if (y + 170 <= 1310 || (arabicSize <= minSizes.arabic && urduSize <= minSizes.urdu && englishSize <= minSizes.english)) break
+      if (y + 170 <= 1480 || (arabicSize <= minSizes.arabic && urduSize <= minSizes.urdu && englishSize <= minSizes.english)) break
       arabicSize = Math.max(minSizes.arabic, arabicSize - 2)
       urduSize = Math.max(minSizes.urdu, urduSize - 1)
       englishSize = Math.max(minSizes.english, englishSize - 1)
     }
-    layout.height = Math.max(1350, layout.contentBottom + 190)
+    layout.height = 1620
     layout.ayahs = ayahs
     return layout
   }
@@ -1735,14 +1735,14 @@
     context.fillStyle = palette.muted
     context.font = `400 15px ${shareCardFonts.english}`
     context.fillText(websiteUrl, width / 2, footerY + 28)
-    await drawCommunityQr(context, width - 205, footerY - 82, 130)
+    await drawCommunityQr(context, width - 215, footerY - 102, 160)
     return layout
   }
 
   async function drawDuaShareCard(canvas, record, theme) {
     const dua = record.dua
     const width = 1080
-    const height = 2200
+    const height = 1620
     canvas.width = width
     canvas.height = height
     const context = canvas.getContext('2d')
@@ -1791,7 +1791,7 @@
     context.fillStyle = palette.muted
     context.font = `400 13px ${shareCardFonts.english}`
     context.fillText(websiteUrl, width / 2, height - 48)
-    await drawCommunityQr(context, width - 175, height - 170, 120)
+    await drawCommunityQr(context, width - 185, height - 165, 140)
   }
 
   function shareableUrl(record) {

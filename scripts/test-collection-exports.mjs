@@ -208,7 +208,7 @@ try {
       return {width:canvas.width,height:canvas.height,colors:colors.size}
     }),fonts:['Noto Poster Arabic','Noto Poster Urdu','Noto Poster Sans'].map(name=>document.fonts.check(\`16px "\${name}"\`))}
   })()`)
-  if (posterReport.count < 2 || posterReport.canvases.some((canvas) => canvas.width !== 1080 || canvas.height !== 1600 || canvas.colors < 3) ||
+  if (posterReport.count < 2 || posterReport.canvases.some((canvas) => canvas.width !== 1080 || canvas.height !== 1620 || canvas.colors < 3) ||
       posterReport.fonts.some((loaded) => !loaded)) throw new Error(`PNG poster rendering is incomplete: ${JSON.stringify(posterReport)}`)
   const posterIndexes = [...new Set([0, Math.floor(posterReport.count / 2), posterReport.count - 1])]
   for (const index of posterIndexes) {
@@ -216,10 +216,10 @@ try {
     await evaluate(`document.querySelector('#collection-poster-results [data-download-poster="${index}"]').click()`, false)
     const path = await waitForFile(filename)
     const image = await readFile(path)
-    if (image.subarray(0, 8).toString('hex') !== '89504e470d0a1a0a' || image.readUInt32BE(16) !== 1080 || image.readUInt32BE(20) !== 1600) {
+    if (image.subarray(0, 8).toString('hex') !== '89504e470d0a1a0a' || image.readUInt32BE(16) !== 1080 || image.readUInt32BE(20) !== 1620) {
       throw new Error(`PNG export is invalid or has the wrong dimensions: ${filename}`)
     }
-    console.log(`PASS PNG ${filename}: ${image.length} bytes, 1080 × 1600; embedded Arabic, Urdu, and English fonts loaded`)
+    console.log(`PASS PNG ${filename}: ${image.length} bytes, 1080 × 1620 (2:3); embedded Arabic, Urdu, and English fonts loaded`)
   }
 
   await command('Page.navigate', { url: `${origin}/#/surah/90` })
