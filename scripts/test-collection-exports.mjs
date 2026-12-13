@@ -228,38 +228,43 @@ try {
   await waitFor("document.querySelector('#collection-share-modal [data-collection-action=\"posters\"]')", 'collection poster dialog')
   const noPdfControls = await evaluate(`!document.querySelector('[data-collection-action="pdf"]') && !document.querySelector('[data-collection-action="share"]')`)
   if (!noPdfControls) throw new Error('Collection dialog still contains PDF controls.')
-  const footerText = await evaluate(`(async()=>{window.__posterFillText=[];const original=CanvasRenderingContext2D.prototype.fillText;CanvasRenderingContext2D.prototype.fillText=function(text,...args){window.__posterFillText.push(String(text));return original.call(this,text,...args)};const collection=await window.AyatExport.resolveCollection('surah:90');await window.AyatExport.createCollectionPosters(collection);CanvasRenderingContext2D.prototype.fillText=original;return window.__posterFillText})()`)
-  if (!footerText.includes('https://ayat-hidayat.netlify.app/') ||
-      !footerText.some((text) => text.includes('https://chat.whatsapp.com/G59zMmNWFcD20steVXYVvA'))) {
-    throw new Error('Collection poster footer is missing the website or WhatsApp group link.')
+  const posterFooter = await evaluate(`(async()=>{window.__posterFillText=[];window.__posterQrDraws=[];const originalFillText=CanvasRenderingContext2D.prototype.fillText;const originalDrawImage=CanvasRenderingContext2D.prototype.drawImage;CanvasRenderingContext2D.prototype.fillText=function(text,...args){window.__posterFillText.push(String(text));return originalFillText.call(this,text,...args)};CanvasRenderingContext2D.prototype.drawImage=function(image,...args){if(String(image.src||'').includes('whatsapp-community-qr.png'))window.__posterQrDraws.push(args);return originalDrawImage.call(this,image,...args)};const collection=await window.AyatExport.resolveCollection('surah:90');await window.AyatExport.createCollectionPosters(collection);CanvasRenderingContext2D.prototype.fillText=originalFillText;CanvasRenderingContext2D.prototype.drawImage=originalDrawImage;return {text:window.__posterFillText,qrCount:window.__posterQrDraws.length}})()`)
+  if (!posterFooter.text.includes('https://ayat-hidayat.netlify.app/') ||
+      posterFooter.text.some((text) => text.includes('https://chat.whatsapp.com/G59zMmNWFcD20steVXYVvA')) ||
+      posterFooter.qrCount < 1) {
+    throw new Error('Collection poster footer is missing the website or WhatsApp community QR.')
   }
-  console.log('PASS collection posters: PDF removed; website and WhatsApp group links verified')
+  console.log('PASS collection posters: PDF removed; website and WhatsApp community QR verified')
 
   await command('Page.navigate', { url: `${origin}/#/surah/90` })
   await waitFor("document.querySelector('[data-share-commandment]')", 'individual Ayah share action')
-  await evaluate(`(()=>{window.__shareFillText=[];const original=CanvasRenderingContext2D.prototype.fillText;CanvasRenderingContext2D.prototype.fillText=function(text,...args){window.__shareFillText.push(String(text));return original.call(this,text,...args)}})()`, false)
+  await evaluate(`(()=>{window.__shareFillText=[];window.__shareQrDraws=[];const originalFillText=CanvasRenderingContext2D.prototype.fillText;const originalDrawImage=CanvasRenderingContext2D.prototype.drawImage;CanvasRenderingContext2D.prototype.fillText=function(text,...args){window.__shareFillText.push(String(text));return originalFillText.call(this,text,...args)};CanvasRenderingContext2D.prototype.drawImage=function(image,...args){if(String(image.src||'').includes('whatsapp-community-qr.png'))window.__shareQrDraws.push(args);return originalDrawImage.call(this,image,...args)}})()`, false)
   await evaluate("document.querySelector('[data-share-commandment]').click()", false)
   await waitFor("document.querySelector('#share-card-modal')", 'individual Ayah share dialog')
   await waitFor("document.querySelector('#share-card-preview')?.src", 'individual Ayah poster preview')
   const individualFooterText = await evaluate('window.__shareFillText')
+  const individualQrCount = await evaluate('window.__shareQrDraws.length')
   if (!individualFooterText.includes('https://ayat-hidayat.netlify.app/') ||
-      !individualFooterText.some((text) => text.includes('https://chat.whatsapp.com/G59zMmNWFcD20steVXYVvA'))) {
-    throw new Error('Individual Ayah poster is missing the website or WhatsApp group link.')
+      individualFooterText.some((text) => text.includes('https://chat.whatsapp.com/G59zMmNWFcD20steVXYVvA')) ||
+      individualQrCount < 1) {
+    throw new Error('Individual Ayah poster is missing the website or WhatsApp community QR.')
   }
-  console.log('PASS individual Ayah picture: website and WhatsApp group links verified')
+  console.log('PASS individual Ayah picture: website and WhatsApp community QR verified')
 
   await command('Page.navigate', { url: `${origin}/#/duas` })
   await waitFor("document.querySelector('[data-share-dua]')", 'individual Dua share action')
-  await evaluate(`(()=>{window.__duaShareFillText=[];const original=CanvasRenderingContext2D.prototype.fillText;CanvasRenderingContext2D.prototype.fillText=function(text,...args){window.__duaShareFillText.push(String(text));return original.call(this,text,...args)}})()`, false)
+  await evaluate(`(()=>{window.__duaShareFillText=[];window.__duaQrDraws=[];const originalFillText=CanvasRenderingContext2D.prototype.fillText;const originalDrawImage=CanvasRenderingContext2D.prototype.drawImage;CanvasRenderingContext2D.prototype.fillText=function(text,...args){window.__duaShareFillText.push(String(text));return originalFillText.call(this,text,...args)};CanvasRenderingContext2D.prototype.drawImage=function(image,...args){if(String(image.src||'').includes('whatsapp-community-qr.png'))window.__duaQrDraws.push(args);return originalDrawImage.call(this,image,...args)}})()`, false)
   await evaluate("document.querySelector('[data-share-dua]').click()", false)
   await waitFor("document.querySelector('#share-card-modal')", 'individual Dua share dialog')
   await waitFor("document.querySelector('#share-card-preview')?.src", 'individual Dua poster preview')
   const duaFooterText = await evaluate('window.__duaShareFillText')
+  const duaQrCount = await evaluate('window.__duaQrDraws.length')
   if (!duaFooterText.includes('https://ayat-hidayat.netlify.app/') ||
-      !duaFooterText.some((text) => text.includes('https://chat.whatsapp.com/G59zMmNWFcD20steVXYVvA'))) {
-    throw new Error('Individual Dua poster is missing the website or WhatsApp group link.')
+      duaFooterText.some((text) => text.includes('https://chat.whatsapp.com/G59zMmNWFcD20steVXYVvA')) ||
+      duaQrCount < 1) {
+    throw new Error('Individual Dua poster is missing the website or WhatsApp community QR.')
   }
-  console.log('PASS individual Dua picture: website and WhatsApp group links verified')
+  console.log('PASS individual Dua picture: website and WhatsApp community QR verified')
 
   if (runtimeErrors.length || consoleErrors.length) {
     throw new Error(`Browser export errors: ${JSON.stringify({ runtimeErrors, consoleErrors })}`)

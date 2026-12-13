@@ -476,6 +476,22 @@
   const whatsappUrl = `https://wa.me/${whatsappNumber}`
   const communityUrl = 'https://chat.whatsapp.com/G59zMmNWFcD20steVXYVvA'
   const websiteUrl = 'https://ayat-hidayat.netlify.app/'
+  let communityQrImagePromise = null
+  function loadCommunityQrImage() {
+    if (!communityQrImagePromise) {
+      communityQrImagePromise = new Promise((resolve, reject) => {
+        const image = new Image()
+        image.onload = () => resolve(image)
+        image.onerror = () => reject(new Error('Could not load the WhatsApp community QR code.'))
+        image.src = 'icons/whatsapp-community-qr.png'
+      })
+    }
+    return communityQrImagePromise
+  }
+  async function drawCommunityQr(context, x, y, size) {
+    const image = await loadCommunityQrImage()
+    context.drawImage(image, x, y, size, size)
+  }
   let locale = 'en'
   let renderId = 0
   let activeCollection = null
@@ -1237,7 +1253,12 @@
       context.fillStyle = '#596258'
       context.font = '400 14px "Noto Poster Sans", sans-serif'
       context.fillText(websiteUrl, canvas.width / 2, 1522)
-      context.fillText(`WhatsApp Group: ${communityUrl}`, canvas.width / 2, 1552)
+      await drawCommunityQr(context, canvas.width - 230, 1390, 150)
+      context.textAlign = 'right'
+      context.fillStyle = '#205b43'
+      context.font = '600 13px "Noto Poster Sans", sans-serif'
+      context.fillText('SCAN TO JOIN', canvas.width - 155, 1565)
+      context.textAlign = 'center'
       context.fillStyle = '#a1834b'
       context.font = '600 14px Georgia'
       context.fillText(`Page ${Math.floor(start / itemsPerPoster) + 1} of ${Math.ceil(collection.entries.length / itemsPerPoster)}`, canvas.width / 2, 1582)
@@ -1589,7 +1610,7 @@
     return layout
   }
 
-  function drawShareCard(canvas, record, theme) {
+  async function drawShareCard(canvas, record, theme) {
     const width = 1080
     const context = canvas.getContext('2d')
     const layout = buildShareCardLayout(record, width, context)
@@ -1714,12 +1735,11 @@
     context.fillStyle = palette.muted
     context.font = `400 15px ${shareCardFonts.english}`
     context.fillText(websiteUrl, width / 2, footerY + 28)
-    context.font = `400 13px ${shareCardFonts.english}`
-    context.fillText(`WhatsApp Group: ${communityUrl}`, width / 2, footerY + 52)
+    await drawCommunityQr(context, width - 205, footerY - 82, 130)
     return layout
   }
 
-  function drawDuaShareCard(canvas, record, theme) {
+  async function drawDuaShareCard(canvas, record, theme) {
     const dua = record.dua
     const width = 1080
     const height = 2200
@@ -1771,7 +1791,7 @@
     context.fillStyle = palette.muted
     context.font = `400 13px ${shareCardFonts.english}`
     context.fillText(websiteUrl, width / 2, height - 48)
-    context.fillText(`WhatsApp Group: ${communityUrl}`, width / 2, height - 26)
+    await drawCommunityQr(context, width - 175, height - 170, 120)
   }
 
   function shareableUrl(record) {
@@ -1793,8 +1813,8 @@
     try {
       if (document.fonts && document.fonts.ready) await document.fonts.ready
       if (!preview || !activeShareRecord || !document.getElementById('share-card-modal')) return
-      if (activeShareRecord.kind === 'dua') drawDuaShareCard(canvas, activeShareRecord, activeShareTheme)
-      else drawShareCard(canvas, activeShareRecord, activeShareTheme)
+      if (activeShareRecord.kind === 'dua') await drawDuaShareCard(canvas, activeShareRecord, activeShareTheme)
+      else await drawShareCard(canvas, activeShareRecord, activeShareTheme)
       activeShareCanvas = canvas
       preview.src = canvas.toDataURL('image/png')
       preview.alt = activeShareRecord.kind === 'dua' ? `${activeShareRecord.dua.title} dua share card preview` : `${activeShareRecord.surah.nameEnglish} ${copy[locale].ayahReference} share card preview`
